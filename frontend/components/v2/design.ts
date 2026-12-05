@@ -36,14 +36,14 @@ export type GnbId = (typeof GNB_OPTIONS)[number]["id"];
 export type LogoId = (typeof LOGO_OPTIONS)[number]["id"];
 export type ProcessId = (typeof PROCESS_OPTIONS)[number]["id"];
 
-// 모션 항목: 키는 html 의 data-m-<키 점→하이픈> 속성으로 반영된다. on 기본값은 시안 배지가 추천·권장이면 true, 선택이면 false
+// 모션 항목: 키는 html 의 data-m-<키 점→하이픈> 속성으로 반영된다. on 기본값은 사용자가 확정한 시안 선택 결과를 따른다
 export const MOTION_ITEMS = [
     { key: "home.hero", group: "홈", label: "메인 비주얼 제목 + 진행형 인디케이터", on: true },
     { key: "home.header", group: "홈", label: "헤더 배경 전환", on: true },
     { key: "home.products", group: "홈", label: "핵심 제품 카드", on: true },
-    { key: "home.stats", group: "홈", label: "숫자로 보는 대연", on: false },
+    { key: "home.stats", group: "홈", label: "숫자로 보는 대연", on: true },
     { key: "about.subvisual", group: "회사소개", label: "서브비주얼 진입 (서브 페이지 공통)", on: true },
-    { key: "about.ceo", group: "회사소개", label: "CEO 인사말 핵심 문구", on: false },
+    { key: "about.ceo", group: "회사소개", label: "CEO 인사말 핵심 문구", on: true },
     { key: "about.timeline", group: "회사소개", label: "연혁 타임라인", on: true },
     { key: "product.tabs", group: "제품", label: "규격 탭 + 표 전환", on: true },
     { key: "product.finder", group: "제품", label: "사이즈 빠른 찾기", on: true },
@@ -67,9 +67,9 @@ export type DesignState = {
 
 export const DEFAULT_STATE: DesignState = {
     splash: "a",
-    gnb: "a",
+    gnb: "a2",
     logo: "a",
-    process: "a",
+    process: "b",
     motion: Object.fromEntries(MOTION_ITEMS.map((m) => [m.key, m.on])) as Record<MotionKey, boolean>,
 };
 
