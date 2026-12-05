@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import type { Lang } from "../i18n";
 
 type HomeHeroProps = {
     slides: { src: string }[];
     title: string;
     description: string;
     interval?: number;
+    lang?: Lang;
 };
 
 // 홈 메인 비주얼: 슬라이드가 바뀔 때마다 제목이 단어 단위로 나타나고, 아래 막대가 다음 슬라이드까지 남은 시간을 채운다
-export default function HomeHero({ slides, title, description, interval = 5000 }: HomeHeroProps) {
+export default function HomeHero({ slides, title, description, interval = 5000, lang = "ko" }: HomeHeroProps) {
+    const en = lang === "en";
     const [index, setIndex] = useState(0);
 
     useEffect(() => {
@@ -39,14 +42,14 @@ export default function HomeHero({ slides, title, description, interval = 5000 }
                 </h1>
                 <p>{description}</p>
             </div>
-            <div className="v2-hero-dots" role="group" aria-label="슬라이드 선택">
+            <div className="v2-hero-dots" role="group" aria-label={en ? "Select slide" : "슬라이드 선택"}>
                 {slides.map((_, i) => (
                     <button
                         type="button"
                         key={i}
                         className={`${i === index ? "is-active" : ""}${i < index ? " is-done" : ""}`.trim()}
                         onClick={() => setIndex(i)}
-                        aria-label={`슬라이드 ${i + 1}`}
+                        aria-label={en ? `Slide ${i + 1}` : `슬라이드 ${i + 1}`}
                         aria-current={i === index ? "true" : undefined}
                     >
                         <i />

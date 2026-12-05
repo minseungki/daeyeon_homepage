@@ -18,6 +18,7 @@ export const GNB_OPTIONS = [
     { id: "c", label: "C안 전체 화면 메뉴", badge: "선택" },
 ] as const satisfies readonly Option<string>[];
 
+// 로고는 C안(관 단면 워드마크)으로 확정되어 시안 패널에서 뺐다. V2Logo 가 A~E 모양을 그대로 갖고 있어 목록은 남겨 둔다
 export const LOGO_OPTIONS = [
     { id: "a", label: "A안 조인트 D", badge: "추천" },
     { id: "b", label: "B안 링 & 파이프", badge: "권장" },
@@ -52,7 +53,6 @@ export const MOTION_ITEMS = [
     { key: "tech.qa", group: "기술", label: "품질보증 설비 탭", on: true },
     { key: "contact.map", group: "고객지원", label: "지도 로딩 스켈레톤", on: true },
     { key: "contact.contacts", group: "고객지원", label: "연락처 복사 + 토스트", on: true },
-    { key: "contact.pdf", group: "고객지원", label: "카다로그 다운로드 카드", on: false },
 ] as const;
 
 export type MotionKey = (typeof MOTION_ITEMS)[number]["key"];
@@ -60,7 +60,6 @@ export type MotionKey = (typeof MOTION_ITEMS)[number]["key"];
 export type DesignState = {
     splash: SplashId;
     gnb: GnbId;
-    logo: LogoId;
     process: ProcessId;
     motion: Record<MotionKey, boolean>;
 };
@@ -68,7 +67,6 @@ export type DesignState = {
 export const DEFAULT_STATE: DesignState = {
     splash: "a",
     gnb: "a2",
-    logo: "a",
     process: "b",
     motion: Object.fromEntries(MOTION_ITEMS.map((m) => [m.key, m.on])) as Record<MotionKey, boolean>,
 };
@@ -97,7 +95,6 @@ export function parseState(raw: string | null): DesignState {
     return {
         splash: pick(d.splash, SPLASH_OPTIONS, DEFAULT_STATE.splash),
         gnb: pick(d.gnb, GNB_OPTIONS, DEFAULT_STATE.gnb),
-        logo: pick(d.logo, LOGO_OPTIONS, DEFAULT_STATE.logo),
         process: pick(d.process, PROCESS_OPTIONS, DEFAULT_STATE.process),
         motion: Object.fromEntries(
             MOTION_ITEMS.map((item) => [item.key, typeof m[item.key] === "boolean" ? m[item.key] : item.on])
@@ -117,7 +114,6 @@ export function formatSelection(state: DesignState): string {
         "[대연 v2 시안 선택 결과]",
         `스플래시: ${labelOf(SPLASH_OPTIONS, state.splash)}`,
         `GNB: ${labelOf(GNB_OPTIONS, state.gnb)}`,
-        `로고: ${labelOf(LOGO_OPTIONS, state.logo)}`,
         `제조 공정도: ${labelOf(PROCESS_OPTIONS, state.process)}`,
         `모션 사용(${on.length}): ${on.length ? on.join(", ") : "없음"}`,
         `모션 미사용(${off.length}): ${off.length ? off.join(", ") : "없음"}`,

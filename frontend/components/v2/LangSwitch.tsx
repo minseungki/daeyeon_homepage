@@ -1,11 +1,17 @@
-import Link from "next/link";
+"use client";
 
-// KR → /v2/ko/, EN → /v2/en/ (영문 서브 페이지가 생기기 전까지는 항상 각 언어의 홈으로 이동)
-export default function LangSwitch({ current, className = "" }: { current: "ko" | "en"; className?: string }) {
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { PREFIX, UI, type Lang } from "./i18n";
+
+// KR ↔ EN: 지금 보고 있는 페이지의 다른 언어 페이지로 이동한다 (/v2/ko/about/ceo ↔ /v2/en/about/ceo)
+export default function LangSwitch({ current, className = "" }: { current: Lang; className?: string }) {
+    const pathname = usePathname().replace(/\/+$/, "");
+    const rest = pathname.startsWith(PREFIX[current]) ? pathname.slice(PREFIX[current].length) : "";
     return (
-        <span className={`v2-lang ${className}`.trim()} role="group" aria-label="언어 선택 / Language">
-            <Link href="/v2/ko" lang="ko" aria-current={current === "ko" ? "true" : undefined}>KR</Link>
-            <Link href="/v2/en" lang="en" aria-current={current === "en" ? "true" : undefined}>EN</Link>
+        <span className={`v2-lang ${className}`.trim()} role="group" aria-label={UI[current].langGroup}>
+            <Link href={PREFIX.ko + rest} lang="ko" aria-current={current === "ko" ? "true" : undefined}>KR</Link>
+            <Link href={PREFIX.en + rest} lang="en" aria-current={current === "en" ? "true" : undefined}>EN</Link>
         </span>
     );
 }

@@ -13,7 +13,6 @@
 @keyframes v2-pop { from { transform: scale(0); } }
 @keyframes v2-bounce { 40% { transform: scale(1.2); } }
 @keyframes v2-marker { to { transform: scaleX(1); } }
-@keyframes v2-nudge { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(3px); } }
 @keyframes v2-shimmer { to { transform: translateX(100%); } }
 
 /* ---------- 홈: 메인 비주얼 ---------- */
@@ -283,7 +282,7 @@ html:not([data-m-tech-certs="off"]) .cert-card.is-play { animation: v2-reveal 52
 .v2-lightbox img { max-width: min(90vw, 760px); max-height: 88vh; border-radius: 6px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.4); transform-origin: center; }
 .v2-lightbox-close { position: absolute; top: 16px; right: 16px; min-width: 44px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.18); color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
 
-/* ---------- 고객지원: 연락처 복사 + 토스트 · 카다로그 · 지도 스켈레톤 ---------- */
+/* ---------- 고객지원: 연락처 복사 + 토스트 · 지도 스켈레톤 ---------- */
 html[data-m-contact-contacts="off"] .v2-copy-wrap { display: none; }
 .v2-copy h2 { margin-bottom: 12px; color: var(--v2-navy); font-size: 20px; font-weight: 800; }
 .v2-copy h2 small { margin-left: 8px; color: var(--v2-muted); font-size: 13px; font-weight: 500; }
@@ -353,12 +352,12 @@ html:not([data-m-contact-map="off"]) .v2-map-loading::after {
     html .v2-hero-copy .v2-w, html .v2-hero-copy p, html .v2-hero-dots button.is-active i,
     html .sub-visual-inner h1, html .sub-visual-inner::after, html .sub-visual-inner p,
     html .history-container::before, html .history-list li, html .history-list li::before,
-    html .v2-products .product-item, html .cert-card, html .catalog-card, html .catalog-card .icon-arrow-up-right,
+    html .v2-products .product-item, html .cert-card,
     html .v2-dim-table tbody tr, html .v2-qa-list li, html .v2-flow-node .no, html .v2-flow-dot,
     html .v2-steps .node, html .v2-lightbox, html .v2-map-loading::after {
         animation: none !important;
     }
-    html .v2-products .product-item, html .cert-card, html .catalog-card, html .history-list li, html .v2-qa-list li {
+    html .v2-products .product-item, html .cert-card, html .history-list li, html .v2-qa-list li {
         opacity: 1 !important;
         transform: none !important;
     }
@@ -371,4 +370,107 @@ html:not([data-m-contact-map="off"]) .v2-map-loading::after {
     .v2-flow-photo .tag { opacity: 1; transform: none; }
     .v2-step-view img.on, .v2-qa-media img.on { transform: none; }
     .v2-finder .v2-table-box { scroll-behavior: auto; }
+}
+
+/* ---------- 고객지원: 문의안내의 담당자(국내·해외영업) 카드는 v2 에서 숨긴다 (v1 원본은 그대로) ---------- */
+.v2-stack .container-contact:has(.row-2) { display: none; }
+
+/* ---------- 고객지원: 문의 폼 (미국 페이지 샘플의 견적 폼) ---------- */
+@keyframes v2-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes v2-spin { to { transform: rotate(360deg); } }
+.v2-qf { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; padding-top: 20px; }
+.v2-qf-head h2 { margin-bottom: 12px; color: var(--v2-navy); font-size: 26px; font-weight: 800; }
+.v2-qf-head p { color: var(--v2-muted); font-size: 16px; line-height: 1.7; }
+.v2-qf-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 16px;
+    padding: 32px;
+    border: 1px solid var(--v2-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgb(0 52 102 / 0.06);
+}
+.v2-qf-field { display: grid; gap: 6px; align-content: start; }
+.v2-qf-field.full { grid-column: 1 / -1; }
+.v2-qf-field label { color: var(--v2-text); font-size: 14px; font-weight: 700; }
+.v2-qf-field label span { color: var(--v2-muted); font-weight: 500; }
+.v2-qf-field input, .v2-qf-field select, .v2-qf-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1.5px solid #c9d2de;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--v2-text);
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 150ms var(--v2-ease-out), box-shadow 150ms var(--v2-ease-out);
+}
+.v2-qf-field textarea { min-height: 120px; resize: vertical; }
+.v2-qf-field input:focus, .v2-qf-field select:focus, .v2-qf-field textarea:focus {
+    outline: none;
+    border-color: var(--v2-navy);
+    box-shadow: 0 0 0 3px rgb(0 52 102 / 0.15);
+}
+.v2-qf-field.is-invalid input { border-color: #b42318; animation: v2-shake 360ms var(--v2-ease-out); }
+.v2-qf-error { color: #b42318; font-size: 13px; }
+.v2-qf-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.v2-qf-foot small { color: var(--v2-muted); font-size: 13px; }
+.v2-qf-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 168px;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--v2-gold);
+    color: var(--v2-ink);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 120ms var(--v2-ease-out);
+}
+.v2-qf-submit:active { transform: scale(0.98); }
+.v2-qf-submit:focus-visible { outline: 3px solid var(--v2-navy); outline-offset: 2px; }
+.v2-qf-submit[disabled] { cursor: progress; }
+.v2-qf-submit .spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgb(11 26 44 / 0.25);
+    border-top-color: var(--v2-ink);
+    border-radius: 50%;
+    animation: v2-spin 800ms linear infinite;
+}
+.v2-qf-submit.is-loading .spinner { display: inline-block; }
+.v2-qf-submit.is-loading .label { opacity: 0.7; }
+.v2-qf-sent { grid-column: 1 / -1; }
+.v2-qf-sent:empty { display: none; }
+.v2-qf-sent p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #eef6f1;
+    color: #14532d;
+    font-size: 15px;
+    animation: v2-reveal-w 250ms var(--v2-ease-out);
+}
+.v2-qf-sent svg { flex: none; width: 26px; height: 26px; animation: v2-pop 400ms var(--v2-ease-pop); }
+@media (max-width: 900px) {
+    .v2-qf { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 600px) {
+    .v2-qf-form { grid-template-columns: 1fr; padding: 22px; }
+    .v2-qf-submit { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html .v2-qf-field.is-invalid input, html .v2-qf-sent p, html .v2-qf-sent svg { animation: none; }
+    html .v2-qf-submit .spinner { animation-duration: 2s; }
+    .v2-qf-submit, .v2-qf-field input, .v2-qf-field select, .v2-qf-field textarea { transition: none; }
 }

@@ -71,7 +71,6 @@ export default function DesignProvider({ children }: { children: React.ReactNode
         const root = document.documentElement;
         root.setAttribute("data-splash", state.splash);
         root.setAttribute("data-gnb", state.gnb);
-        root.setAttribute("data-logo", state.logo);
         root.setAttribute("data-process", state.process);
         MOTION_ITEMS.forEach((m) => root.setAttribute(motionAttr(m.key), state.motion[m.key] ? "on" : "off"));
     }, [state]);

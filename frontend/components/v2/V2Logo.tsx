@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { LogoId } from "./design";
+import type { Lang } from "./i18n";
 
 // 로고 시안 A~E (design-samples/로고시안.html). 색은 currentColor(주색)와 --acc(보조색)로 바뀐다
 function Mark({ id }: { id: Exclude<LogoId, "c"> }) {
@@ -43,7 +44,8 @@ function Mark({ id }: { id: Exclude<LogoId, "c"> }) {
 }
 
 // tone: dark = 어두운 배경 위(흰 글자), light = 밝은 배경 위(네이비 글자)
-export default function V2Logo({ id, tone = "dark" }: { id: LogoId; tone?: "dark" | "light" }) {
+// lang: en 이면 C안 아랫줄을 해외용 문구(PE Valves & Fittings)로 바꾼다
+export default function V2Logo({ id, tone = "dark", lang = "ko" }: { id: LogoId; tone?: "dark" | "light"; lang?: Lang }) {
     const style = {
         "--fg": tone === "dark" ? "#ffffff" : "#003466",
         // 보조색은 어두운 배경에서 시안 지정값(B·C 는 밝은 파랑)을 쓴다
@@ -53,7 +55,7 @@ export default function V2Logo({ id, tone = "dark" }: { id: LogoId; tone?: "dark
 
     if (id === "c") {
         return (
-            <span className="v2-logo v2-logo-word" style={style} role="img" aria-label="대연 DAEYOUN">
+            <span className="v2-logo v2-logo-word" style={style} role="img" aria-label={lang === "en" ? "DAEYOUN" : "대연 DAEYOUN"}>
                 <span className="v2-logo-row" aria-hidden="true">
                     DAEY
                     <svg className="v2-logo-o" viewBox="0 0 100 100">
@@ -62,7 +64,9 @@ export default function V2Logo({ id, tone = "dark" }: { id: LogoId; tone?: "dark
                     </svg>
                     UN
                 </span>
-                <span className="v2-logo-ko-line" aria-hidden="true">주식회사 대연</span>
+                {lang === "en"
+                    ? <span className="v2-logo-descriptor" aria-hidden="true">PE Valves &amp; Fittings</span>
+                    : <span className="v2-logo-ko-line" aria-hidden="true">주식회사 대연</span>}
             </span>
         );
     }

@@ -3,19 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { navGroups } from "@/components/Nav";
 import { asset } from "@/lib/asset";
 import { useDesign } from "./DesignProvider";
 import LangSwitch from "./LangSwitch";
+import { NAV_GROUPS, PREFIX as PREFIXES, UI, type Lang } from "./i18n";
 import V2Logo from "./V2Logo";
 
-// v2 국내 페이지 경로 접두사. navGroups 의 href 는 접두사 없는 형태다
-const PREFIX = "/v2/ko";
-const QUOTE_HREF = `${PREFIX}/contact/information`;
-
-// GNB 시안의 짧은 메뉴 이름·그룹 설명 (navGroups 와 같은 순서)
+// GNB 시안의 짧은 메뉴 이름 (navGroups 와 같은 순서, 국문·영문 공통)
 const SHORT = ["ABOUT", "PRODUCTS", "TECHNOLOGY", "CONTACT"];
-const DESC = ["회사와 사람, 걸어온 길", "PE 볼밸브와 이음관 규격", "생산부터 인증까지", "문의와 자료 받기"];
 
 function subscribeScroll(callback: () => void) {
     window.addEventListener("scroll", callback, { passive: true });
@@ -24,7 +19,12 @@ function subscribeScroll(callback: () => void) {
 
 const trim = (p: string) => p.replace(/\/+$/, "");
 
-export default function V2Header() {
+// lang 에 따라 경로 접두사(/v2/ko, /v2/en)와 메뉴·버튼 문구를 바꾼다. navGroups 의 href 는 접두사 없는 형태다
+export default function V2Header({ lang = "ko" }: { lang?: Lang }) {
+    const PREFIX = PREFIXES[lang];
+    const QUOTE_HREF = `${PREFIX}/contact/information`;
+    const t = UI[lang];
+    const navGroups = NAV_GROUPS[lang];
     const { state } = useDesign();
     const gnb = state.gnb;
     const pathname = trim(usePathname());
@@ -91,7 +91,7 @@ export default function V2Header() {
             type="button"
             className="v2-burger"
             onClick={toggleMenu}
-            aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+            aria-label={menuOpen ? t.menuClose : t.menuOpen}
             aria-expanded={menuOpen}
             aria-controls="v2-mobile-nav"
         >
@@ -103,13 +103,14 @@ export default function V2Header() {
     return (
         <header className={headClass} data-gnb={gnb}>
             <div className="v2-head-bar">
-                <Link href={PREFIX} className="v2-head-logo" aria-label="대연 홈으로" onClick={closeAll}>
-                    <V2Logo id={state.logo} tone={lightLogo ? "light" : "dark"} />
+                <Link href={PREFIX} className="v2-head-logo" aria-label={t.home} onClick={closeAll}>
+                    {/* 로고는 C안(관 단면 워드마크)으로 확정. 국문은 "주식회사 대연", 영문은 해외용 문구를 아랫줄에 쓴다 */}
+                    <V2Logo id="c" tone={lightLogo ? "light" : "dark"} lang={lang} />
                 </Link>
 
                 {/* A / A+ : 메가 패널 */}
                 {isMega && (
-                    <nav className="v2-ga-nav" aria-label="주 메뉴" onMouseLeave={closeMenu}>
+                    <nav className="v2-ga-nav" aria-label={t.mainNav} onMouseLeave={closeMenu}>
                         <ul className="v2-ga-menu">
                             {navGroups.map((g, i) => (
                                 <li key={g.label}>
@@ -133,14 +134,14 @@ export default function V2Header() {
 
                 {gnb === "a" && (
                     <div className="v2-util" onMouseEnter={closeMenu}>
-                        <LangSwitch current="ko" />
+                        <LangSwitch current={lang} />
                     </div>
                 )}
 
                 {gnb === "a2" && (
                     <div className="v2-util" onMouseEnter={closeMenu}>
-                        <LangSwitch current="ko" />
-                        <Link className="v2-quote" href={QUOTE_HREF} onClick={closeAll}>견적 문의</Link>
+                        <LangSwitch current={lang} />
+                        <Link className="v2-quote" href={QUOTE_HREF} onClick={closeAll}>{t.quote}</Link>
                     </div>
                 )}
 
@@ -175,8 +176,8 @@ export default function V2Header() {
                             />
                         </ul>
                         <div className="v2-util">
-                            <LangSwitch current="ko" />
-                            <Link className="v2-quote" href={QUOTE_HREF} onClick={closeAll}>견적 문의</Link>
+                            <LangSwitch current={lang} />
+                            <Link className="v2-quote" href={QUOTE_HREF} onClick={closeAll}>{t.quote}</Link>
                         </div>
                     </>
                 )}
@@ -190,7 +191,7 @@ export default function V2Header() {
                     {navGroups.map((g, i) => (
                         <div key={g.label} className={`v2-ga-col${focusIdx === i ? " on" : ""}`} onMouseEnter={() => focusMenu(i)}>
                             <h3>{g.label}</h3>
-                            <small>{DESC[i]}</small>
+                            <small>{t.menuDesc[i]}</small>
                             <ul>
                                 {g.items.map((it) => (
                                     <li key={it.href}>
@@ -214,7 +215,7 @@ export default function V2Header() {
                         onClick={closeAll}
                         style={{ "--v2-cta-img": `url("${asset("img/home/solution/content_02_list_02.jpg")}")` } as CSSProperties}
                     >
-                        <span><b>제품 카다로그</b>PDF 받기 →</span>
+                        <span><b>{t.catalogCta}</b>{t.catalogCtaSub}</span>
                     </Link>
                 </div>
             )}
@@ -237,8 +238,8 @@ export default function V2Header() {
                         ))}
                     </ul>
                     <div className="v2-gc-side">
-                        <LangSwitch current="ko" />
-                        <Link className="v2-quote" href={QUOTE_HREF} onClick={closeAll}>견적 문의</Link>
+                        <LangSwitch current={lang} />
+                        <Link className="v2-quote" href={QUOTE_HREF} onClick={closeAll}>{t.quote}</Link>
                     </div>
                 </div>
             )}
@@ -257,7 +258,7 @@ export default function V2Header() {
                         </details>
                     ))}
                     <div className="v2-drawer-util">
-                        <LangSwitch current="ko" />
+                        <LangSwitch current={lang} />
                     </div>
                 </div>
             )}

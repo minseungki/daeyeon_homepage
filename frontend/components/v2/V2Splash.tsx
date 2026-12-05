@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { asset } from "@/lib/asset";
 import { SPLASH_SESSION_KEY } from "./design";
 import { useDesign } from "./DesignProvider";
+import { UI, type Lang } from "./i18n";
 
 // 시안별 재생 시간(ms): 이 시간이 지나면 오버레이를 걷어 낸다
 const DURATION = { a: 2900, b: 2900, c: 2900 } as const;
@@ -11,7 +12,7 @@ const REDUCED_DURATION = 700;
 
 const BRAND = Array.from("DAEYOUN");
 
-export default function V2Splash() {
+export default function V2Splash({ lang = "ko" }: { lang?: Lang }) {
     const { state, splashNonce } = useDesign();
     const [run, setRun] = useState(0);
     const [visible, setVisible] = useState(false);
@@ -50,7 +51,7 @@ export default function V2Splash() {
 
     const variant = state.splash;
     return (
-        <div className={`v2-splash v2-splash-${variant}`} key={run} role="dialog" aria-label="대연 시작 화면">
+        <div className={`v2-splash v2-splash-${variant}`} key={run} role="dialog" aria-label={UI[lang].splash}>
             {variant === "a" && (
                 <>
                     <span className="v2-sp-pipe l" />
@@ -76,7 +77,7 @@ export default function V2Splash() {
                 <p className="v2-sp-tagline">Connecting the World</p>
                 {variant === "b" && <div className="v2-sp-bar" aria-hidden="true"><i /></div>}
             </div>
-            <button type="button" className="v2-sp-skip" onClick={() => setVisible(false)}>건너뛰기</button>
+            <button type="button" className="v2-sp-skip" onClick={() => setVisible(false)}>{UI[lang].skip}</button>
         </div>
     );
 }

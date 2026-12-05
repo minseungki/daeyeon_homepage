@@ -51,6 +51,7 @@
 .v2-logo-row { display: inline-flex; align-items: center; font-weight: 800; letter-spacing: 0.1em; line-height: 1; }
 .v2-logo-o { width: 0.8em; height: 0.8em; margin: 0 0.1em 0 0.02em; }
 .v2-logo-ko-line { font-size: 0.36em; font-weight: 700; letter-spacing: 0.5em; }
+.v2-logo-descriptor { font-size: max(10px, 0.34em); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
 
 /* ---------- 언어 전환 (KR·EN) ---------- */
 .v2-lang { display: flex; gap: 2px; font-size: 13px; font-weight: 700; }
@@ -574,35 +575,11 @@ html[data-m-home-header="off"] .v2-head::before { transition: none; }
 .v2-footer-info a { text-decoration: underline; text-underline-offset: 3px; }
 .v2-footer-copy { color: #666; font-size: 13px; }
 
-/* ---------- 영문 준비 중 안내 (/v2/en/) ---------- */
-.v2-en { min-height: 100vh; background: #f5f7fa; color: var(--v2-text); }
-.v2-en-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 32px; color: var(--v2-navy); }
-.v2-en-main { display: grid; justify-items: center; gap: 16px; max-width: 640px; margin: 0 auto; padding: 72px 24px; text-align: center; }
-.v2-en-kicker { color: var(--v2-accent); font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; }
-.v2-en-main h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
-.v2-en-desc { color: var(--v2-muted); }
-.v2-en-back {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 0 24px;
-    border-radius: 999px;
-    background: var(--v2-navy);
-    color: #fff;
-    font-weight: 700;
-    transition: transform 120ms var(--v2-ease-out);
-}
-.v2-en-back:active { transform: scale(0.98); }
-.v2-en-contact { display: grid; gap: 8px; margin-top: 24px; font-size: 14px; }
-.v2-en-contact div { display: flex; gap: 12px; justify-content: center; }
-.v2-en-contact dt { color: var(--v2-muted); font-weight: 700; }
-.v2-en-contact a { text-decoration: underline; text-underline-offset: 3px; }
-
 /* ---------- 동작 줄이기: 모든 모션을 끄고 완성 상태로 보인다 ---------- */
 @media (prefers-reduced-motion: reduce) {
     .v2-head::before, .v2-ga-ind, .v2-ga-panel, .v2-gb-drop, .v2-gb-menu > .v2-gb-pill,
     .v2-gc-overlay, .v2-gc-groups > li, .v2-gc-side, .v2-drawer, .v2-burger-bar,
-    .v2-burger-bar::before, .v2-burger-bar::after, .v2-quote, .v2-en-back, .v2-drawer summary::after {
+    .v2-burger-bar::before, .v2-burger-bar::after, .v2-quote, .v2-drawer summary::after {
         transition: none;
     }
     .v2-gc-groups > li, .v2-gc-side { opacity: 1; transform: none; }

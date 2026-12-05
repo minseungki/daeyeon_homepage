@@ -2,12 +2,25 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useDesign } from "../DesignProvider";
+import type { Lang } from "../i18n";
 
-const STATS = [
-    { to: 1000, unit: "만불", label: "수출의 탑 수상 (2014)" },
-    { to: 22, unit: "건", label: "국내외 인증 보유" },
-    { to: 2, unit: "곳", label: "아산 생산 공장" },
-];
+const STATS = {
+    ko: [
+        { to: 1000, unit: "만불", label: "수출의 탑 수상 (2014)" },
+        { to: 22, unit: "건", label: "국내외 인증 보유" },
+        { to: 2, unit: "곳", label: "아산 생산 공장" },
+    ],
+    en: [
+        { to: 10, unit: "M USD", label: "Export Tower Award (2014)" },
+        { to: 22, unit: "", label: "Domestic & global certifications" },
+        { to: 2, unit: "", label: "Factories in Asan, Korea" },
+    ],
+};
+
+const TEXT = {
+    ko: { heading: "숫자로 보는 대연", note: "※ 시안용 자리표시 수치입니다. 정식 오픈 전에 실제 값을 확인해야 합니다." },
+    en: { heading: "DAEYOUN at a Glance", note: "※ Placeholder figures for the design draft. Verify before launch." },
+};
 
 function CountUp({ to, unit }: { to: number; unit: string }) {
     const { state } = useDesign();
@@ -46,21 +59,22 @@ function CountUp({ to, unit }: { to: number; unit: string }) {
 }
 
 // 신규 섹션 (시안 선택안). 수치는 시안 값을 그대로 쓴 자리표시이며 정식 오픈 전에 사람이 확인해야 한다
-export default function HomeStats() {
+export default function HomeStats({ lang = "ko" }: { lang?: Lang }) {
+    const t = TEXT[lang];
     return (
-        <section className="v2-stats" aria-label="숫자로 보는 대연">
+        <section className="v2-stats" aria-label={t.heading}>
             <div className="container">
                 <p className="section-title">DAEYOUN IN NUMBERS</p>
-                <h2 className="section-heading">숫자로 보는 대연</h2>
+                <h2 className="section-heading">{t.heading}</h2>
                 <div className="v2-stats-grid">
-                    {STATS.map((s) => (
+                    {STATS[lang].map((s) => (
                         <div className="v2-stat" key={s.label}>
                             <CountUp to={s.to} unit={s.unit} />
                             <span className="v2-stat-label">{s.label}</span>
                         </div>
                     ))}
                 </div>
-                <p className="v2-stats-note">※ 시안용 자리표시 수치입니다. 정식 오픈 전에 실제 값을 확인해야 합니다.</p>
+                <p className="v2-stats-note">{t.note}</p>
             </div>
         </section>
     );

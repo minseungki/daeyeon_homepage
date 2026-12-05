@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Lang } from "../i18n";
 
 type Open = { src: string; alt: string };
 
 // v1 인증서 갤러리(.cert-card)에 클릭 확대를 덧입힌다. 썸네일 자리에서 그대로 커지는 FLIP 은 transform 으로만 처리한다.
 // 이 모션이 꺼져 있을 때는 아무 동작도 하지 않는다 (data-m-tech-certs 가 on 일 때만 동작)
-export default function CertLightbox() {
+export default function CertLightbox({ lang = "ko" }: { lang?: Lang }) {
+    const en = lang === "en";
     const [open, setOpen] = useState<Open | null>(null);
     const originRef = useRef<HTMLElement | null>(null);
     const imgRef = useRef<HTMLImageElement>(null);
@@ -28,7 +30,7 @@ export default function CertLightbox() {
                 if (isOn()) {
                     card.setAttribute("tabindex", "0");
                     card.setAttribute("role", "button");
-                    card.setAttribute("aria-label", `${card.querySelector("img")?.alt || "인증서"} 확대`);
+                    card.setAttribute("aria-label", en ? `Enlarge ${card.querySelector("img")?.alt || "certificate"}` : `${card.querySelector("img")?.alt || "인증서"} 확대`);
                 } else {
                     card.removeAttribute("tabindex");
                     card.removeAttribute("role");
@@ -61,7 +63,7 @@ export default function CertLightbox() {
                 c.removeAttribute("tabindex"); c.removeAttribute("role"); c.removeAttribute("aria-label");
             });
         };
-    }, []);
+    }, [en]);
 
     // 열릴 때: 썸네일 크기·위치에서 시작해 제자리로 커진다
     useEffect(() => {
@@ -117,7 +119,7 @@ export default function CertLightbox() {
             className="v2-lightbox"
             role="dialog"
             aria-modal="true"
-            aria-label="인증서 확대"
+            aria-label={en ? "Enlarged certificate" : "인증서 확대"}
             onClick={(e) => { if (e.target === e.currentTarget) close(); }}
             onKeyDown={(e) => {
                 if (e.key === "Escape") close();
@@ -127,7 +129,7 @@ export default function CertLightbox() {
         >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img ref={imgRef} src={open.src} alt={open.alt} />
-            <button type="button" className="v2-lightbox-close" ref={closeRef} onClick={close}>닫기</button>
+            <button type="button" className="v2-lightbox-close" ref={closeRef} onClick={close}>{en ? "Close" : "닫기"}</button>
         </div>
     );
 }
