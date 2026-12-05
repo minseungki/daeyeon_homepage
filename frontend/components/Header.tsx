@@ -8,7 +8,7 @@ export default function Header() {
         <header className="header">
             <div className="container header-inner">
                 <div className="logo">
-                    <Link href="/" aria-label={`${SITE.name} 홈으로`}>
+                    <Link href="/v1" aria-label={`${SITE.name} 홈으로`}>
                         <img src={asset("img/home/logo.png")} alt="DAEYOUN"/>
                     </Link>
                 </div>

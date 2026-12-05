@@ -4,10 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
-type NavItem = { href: string; label: string };
-type NavGroup = { label: string; items: NavItem[] };
+export type NavItem = { href: string; label: string };
+export type NavGroup = { label: string; items: NavItem[] };
 
-const groups: NavGroup[] = [
+// 사이트 버전 접두사 (v1 전체가 /v1 아래에 있다). navGroups 의 href 는 접두사 없는 형태로 유지한다
+const PREFIX = "/v1";
+
+export const navGroups: NavGroup[] = [
     { label: "ABOUT DAEYOUN", items: [
         { href: "/about/index", label: "회사소개" },
         { href: "/about/ceo", label: "CEO 인사말" },
@@ -54,16 +57,16 @@ export default function Nav() {
             {/* 데스크탑 GNB */}
             <nav className="nav">
                 <ul className="gnb">
-                    {groups.map((g) => (
+                    {navGroups.map((g) => (
                         <li key={g.label}>
-                            <Link href={g.items[0].href}>{g.label}</Link>
+                            <Link href={PREFIX + g.items[0].href}>{g.label}</Link>
                             <ul className="submenu">
                                 {g.items.map((it) => {
-                                    const active = pathname === it.href;
+                                    const active = pathname === PREFIX + it.href;
                                     return (
                                         <li key={it.href}>
                                             <Link
-                                                href={it.href}
+                                                href={PREFIX + it.href}
                                                 className={`navLink ${active ? "active" : ""}`}
                                                 aria-current={active ? "page" : undefined}
                                             >
@@ -93,7 +96,7 @@ export default function Nav() {
             {mobileOpen && (
                 <div className="mobile-nav" id="mobile-nav">
                     <ul className="mobile-gnb">
-                        {groups.map((g) => (
+                        {navGroups.map((g) => (
                             <li key={g.label} className="mobile-group">
                                 <button
                                     className={`mobile-group-btn ${openGroup === g.label ? "active" : ""}`}
@@ -108,8 +111,8 @@ export default function Nav() {
                                         {g.items.map((it) => (
                                             <li key={it.href}>
                                                 <Link
-                                                    href={it.href}
-                                                    className={pathname === it.href ? "active" : ""}
+                                                    href={PREFIX + it.href}
+                                                    className={pathname === PREFIX + it.href ? "active" : ""}
                                                     onClick={() => setMobileOpen(false)}
                                                 >
                                                     {it.label}

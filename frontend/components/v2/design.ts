@@ -1,0 +1,125 @@
+// v2 시안 전환 패널의 항목·선택지·기본값·한국어 라벨 정의 (시안 원본: design-samples/*.html)
+
+export const STORAGE_KEY = "dy_v2_design";
+export const SPLASH_SESSION_KEY = "dy_v2_splash";
+
+type Option<T extends string> = { id: T; label: string; badge: string };
+
+export const SPLASH_OPTIONS = [
+    { id: "a", label: "A안 이음 연결", badge: "추천" },
+    { id: "b", label: "B안 실버 스윕", badge: "무난" },
+    { id: "c", label: "C안 커튼 오픈", badge: "선택" },
+] as const satisfies readonly Option<string>[];
+
+export const GNB_OPTIONS = [
+    { id: "a", label: "A안 메가 패널 개선", badge: "추천" },
+    { id: "a2", label: "A+안 메가 패널 + KR·EN·견적 문의", badge: "절충" },
+    { id: "b", label: "B안 떠 있는 바 + 메뉴별 드롭다운", badge: "권장" },
+    { id: "c", label: "C안 전체 화면 메뉴", badge: "선택" },
+] as const satisfies readonly Option<string>[];
+
+export const LOGO_OPTIONS = [
+    { id: "a", label: "A안 조인트 D", badge: "추천" },
+    { id: "b", label: "B안 링 & 파이프", badge: "권장" },
+    { id: "c", label: "C안 관 단면 워드마크", badge: "선택" },
+    { id: "d", label: "D안 열린 볼밸브", badge: "권장" },
+    { id: "e", label: "E안 EF 소켓", badge: "선택" },
+] as const satisfies readonly Option<string>[];
+
+export const PROCESS_OPTIONS = [
+    { id: "a", label: "A안 파이프라인", badge: "추천" },
+    { id: "b", label: "B안 사진 섞인 파이프라인", badge: "권장" },
+] as const satisfies readonly Option<string>[];
+
+export type SplashId = (typeof SPLASH_OPTIONS)[number]["id"];
+export type GnbId = (typeof GNB_OPTIONS)[number]["id"];
+export type LogoId = (typeof LOGO_OPTIONS)[number]["id"];
+export type ProcessId = (typeof PROCESS_OPTIONS)[number]["id"];
+
+// 모션 항목: 키는 html 의 data-m-<키 점→하이픈> 속성으로 반영된다. on 기본값은 시안 배지가 추천·권장이면 true, 선택이면 false
+export const MOTION_ITEMS = [
+    { key: "home.hero", group: "홈", label: "메인 비주얼 제목 + 진행형 인디케이터", on: true },
+    { key: "home.header", group: "홈", label: "헤더 배경 전환", on: true },
+    { key: "home.products", group: "홈", label: "핵심 제품 카드", on: true },
+    { key: "home.stats", group: "홈", label: "숫자로 보는 대연", on: false },
+    { key: "about.subvisual", group: "회사소개", label: "서브비주얼 진입 (서브 페이지 공통)", on: true },
+    { key: "about.ceo", group: "회사소개", label: "CEO 인사말 핵심 문구", on: false },
+    { key: "about.timeline", group: "회사소개", label: "연혁 타임라인", on: true },
+    { key: "product.tabs", group: "제품", label: "규격 탭 + 표 전환", on: true },
+    { key: "product.finder", group: "제품", label: "사이즈 빠른 찾기", on: true },
+    { key: "tech.steps", group: "기술", label: "원스탑 솔루션 단계 흐름", on: true },
+    { key: "tech.certs", group: "기술", label: "인증서 갤러리 확대", on: true },
+    { key: "tech.qa", group: "기술", label: "품질보증 설비 탭", on: true },
+    { key: "contact.map", group: "고객지원", label: "지도 로딩 스켈레톤", on: true },
+    { key: "contact.contacts", group: "고객지원", label: "연락처 복사 + 토스트", on: true },
+    { key: "contact.pdf", group: "고객지원", label: "카다로그 다운로드 카드", on: false },
+] as const;
+
+export type MotionKey = (typeof MOTION_ITEMS)[number]["key"];
+
+export type DesignState = {
+    splash: SplashId;
+    gnb: GnbId;
+    logo: LogoId;
+    process: ProcessId;
+    motion: Record<MotionKey, boolean>;
+};
+
+export const DEFAULT_STATE: DesignState = {
+    splash: "a",
+    gnb: "a",
+    logo: "a",
+    process: "a",
+    motion: Object.fromEntries(MOTION_ITEMS.map((m) => [m.key, m.on])) as Record<MotionKey, boolean>,
+};
+
+// 모션 키 -> html data 속성 이름 (예: "home.hero" -> "data-m-home-hero")
+export function motionAttr(key: MotionKey): string {
+    return `data-m-${key.replace(".", "-")}`;
+}
+
+function pick<T extends string>(value: unknown, options: readonly Option<T>[], fallback: T): T {
+    return options.some((o) => o.id === value) ? (value as T) : fallback;
+}
+
+// localStorage 에서 읽은 값은 외부 입력이므로 허용 목록에 있는 값만 받고, 아니면 기본값으로 대체한다
+export function parseState(raw: string | null): DesignState {
+    if (!raw) return DEFAULT_STATE;
+    let data: unknown;
+    try {
+        data = JSON.parse(raw);
+    } catch {
+        return DEFAULT_STATE;
+    }
+    if (typeof data !== "object" || data === null) return DEFAULT_STATE;
+    const d = data as Record<string, unknown>;
+    const m = typeof d.motion === "object" && d.motion !== null ? (d.motion as Record<string, unknown>) : {};
+    return {
+        splash: pick(d.splash, SPLASH_OPTIONS, DEFAULT_STATE.splash),
+        gnb: pick(d.gnb, GNB_OPTIONS, DEFAULT_STATE.gnb),
+        logo: pick(d.logo, LOGO_OPTIONS, DEFAULT_STATE.logo),
+        process: pick(d.process, PROCESS_OPTIONS, DEFAULT_STATE.process),
+        motion: Object.fromEntries(
+            MOTION_ITEMS.map((item) => [item.key, typeof m[item.key] === "boolean" ? m[item.key] : item.on])
+        ) as Record<MotionKey, boolean>,
+    };
+}
+
+function labelOf<T extends string>(options: readonly Option<T>[], id: T): string {
+    return options.find((o) => o.id === id)?.label ?? id;
+}
+
+// "선택 결과 복사" 버튼이 클립보드에 넣는 한국어 텍스트
+export function formatSelection(state: DesignState): string {
+    const on = MOTION_ITEMS.filter((m) => state.motion[m.key]).map((m) => `${m.group} - ${m.label}`);
+    const off = MOTION_ITEMS.filter((m) => !state.motion[m.key]).map((m) => `${m.group} - ${m.label}`);
+    return [
+        "[대연 v2 시안 선택 결과]",
+        `스플래시: ${labelOf(SPLASH_OPTIONS, state.splash)}`,
+        `GNB: ${labelOf(GNB_OPTIONS, state.gnb)}`,
+        `로고: ${labelOf(LOGO_OPTIONS, state.logo)}`,
+        `제조 공정도: ${labelOf(PROCESS_OPTIONS, state.process)}`,
+        `모션 사용(${on.length}): ${on.length ? on.join(", ") : "없음"}`,
+        `모션 미사용(${off.length}): ${off.length ? off.join(", ") : "없음"}`,
+    ].join("\n");
+}
