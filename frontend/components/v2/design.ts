@@ -59,6 +59,7 @@ export const MOTION_ITEMS = [
     { key: "bench.grid", group: "벤치마킹", label: "홈 제품 원형 사진 격자", on: true },
     { key: "bench.hero", group: "벤치마킹", label: "홈 통 이미지 + 바로가기 패널 (OCI)", on: true },
     { key: "bench.heads", group: "벤치마킹", label: "홈 섹션 머리 통일 (OCI)", on: true },
+    { key: "bench.chat", group: "벤치마킹", label: "검색형 챗봇 (국문)", on: true },
 ] as const;
 
 export const BENCH_GROUP = "벤치마킹";

@@ -6,6 +6,7 @@ import V2Splash from "@/components/v2/V2Splash";
 import V2Header from "@/components/v2/V2Header";
 import V2Footer from "@/components/v2/V2Footer";
 import TableScrollHint from "@/components/TableScrollHint";
+import ChatBot from "@/components/v2/chat/ChatBot";
 import { rootMetadata } from "@/lib/seo";
 import { notoSansKr } from "@/lib/fonts";
 import { stylesheet } from "@/lib/asset";
@@ -35,6 +36,7 @@ export default function V2KoLayout({ children }: { children: React.ReactNode }) 
                     <V2Header />
                     <main className="v2-main">{children}</main>
                     <V2Footer />
+                    <ChatBot />
                     <DesignPanel />
                     <TableScrollHint />
                 </DesignProvider>
