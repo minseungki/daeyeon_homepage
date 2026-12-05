@@ -21,6 +21,11 @@ export default function SelectPage() {
                             <strong>새 디자인 시안</strong>
                             <span>시안을 바꿔 가며 비교할 수 있는 홈페이지</span>
                         </Link>
+                        <Link href="/v3" className="select-card">
+                            <span className="select-badge">v3</span>
+                            <strong>레거시 비교</strong>
+                            <span>기존 daeyoun.kr 과 v2 를 나란히 보기</span>
+                        </Link>
                     </div>
                 </div>
             </main>

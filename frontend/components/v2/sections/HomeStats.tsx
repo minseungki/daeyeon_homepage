@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useDesign } from "../DesignProvider";
 import type { Lang } from "../i18n";
@@ -62,10 +63,11 @@ function CountUp({ to, unit }: { to: number; unit: string }) {
 export default function HomeStats({ lang = "ko" }: { lang?: Lang }) {
     const t = TEXT[lang];
     return (
-        <section className="v2-stats" aria-label={t.heading}>
+        <section className="v2-stats v2-heads" aria-label={t.heading}>
             <div className="container">
                 <p className="section-title">DAEYOUN IN NUMBERS</p>
                 <h2 className="section-heading">{t.heading}</h2>
+                <Link className="v2-more" href={`/v2/${lang}/about/history`}>{lang === "en" ? "View more" : "자세히 보기"}<i aria-hidden="true">→</i></Link>
                 <div className="v2-stats-grid">
                     {STATS[lang].map((s) => (
                         <div className="v2-stat" key={s.label}>

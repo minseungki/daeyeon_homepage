@@ -8,7 +8,7 @@
     background: #04101f;
     color: #fff;
 }
-.select-inner { width: 100%; max-width: 720px; text-align: center; }
+.select-inner { width: 100%; max-width: 960px; text-align: center; }
 .select-logo { height: 40px; width: auto; filter: brightness(0) invert(1); margin-bottom: 32px; }
 .select-title { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
 .select-desc { font-size: 15px; color: rgba(255, 255, 255, 0.7); margin-bottom: 40px; }
@@ -35,7 +35,7 @@
     font-weight: 700;
 }
 @media (min-width: 640px) {
-    .select-grid { grid-template-columns: 1fr 1fr; }
+    .select-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
     .select-card { transition: none; }

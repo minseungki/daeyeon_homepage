@@ -53,7 +53,15 @@ export const MOTION_ITEMS = [
     { key: "tech.qa", group: "기술", label: "품질보증 설비 탭", on: true },
     { key: "contact.map", group: "고객지원", label: "지도 로딩 스켈레톤", on: true },
     { key: "contact.contacts", group: "고객지원", label: "연락처 복사 + 토스트", on: true },
+    // 벤치마킹 시안(KUPP·폴리텍·OCI 참고): 패널에서는 모션과 따로 묶어 보여 준다
+    { key: "bench.parts", group: "벤치마킹", label: "볼밸브 단면도 번호 + 재질표 연동", on: true },
+    { key: "bench.spec", group: "벤치마킹", label: "제품 사양 요약 카드", on: true },
+    { key: "bench.grid", group: "벤치마킹", label: "홈 제품 원형 사진 격자", on: true },
+    { key: "bench.hero", group: "벤치마킹", label: "홈 통 이미지 + 바로가기 패널 (OCI)", on: true },
+    { key: "bench.heads", group: "벤치마킹", label: "홈 섹션 머리 통일 (OCI)", on: true },
 ] as const;
+
+export const BENCH_GROUP = "벤치마킹";
 
 export type MotionKey = (typeof MOTION_ITEMS)[number]["key"];
 
@@ -108,8 +116,10 @@ function labelOf<T extends string>(options: readonly Option<T>[], id: T): string
 
 // "선택 결과 복사" 버튼이 클립보드에 넣는 한국어 텍스트
 export function formatSelection(state: DesignState): string {
-    const on = MOTION_ITEMS.filter((m) => state.motion[m.key]).map((m) => `${m.group} - ${m.label}`);
-    const off = MOTION_ITEMS.filter((m) => !state.motion[m.key]).map((m) => `${m.group} - ${m.label}`);
+    const motions = MOTION_ITEMS.filter((m) => m.group !== BENCH_GROUP);
+    const on = motions.filter((m) => state.motion[m.key]).map((m) => `${m.group} - ${m.label}`);
+    const off = motions.filter((m) => !state.motion[m.key]).map((m) => `${m.group} - ${m.label}`);
+    const bench = MOTION_ITEMS.filter((m) => m.group === BENCH_GROUP).map((m) => `${m.label}(${state.motion[m.key] ? "켬" : "끔"})`);
     return [
         "[대연 v2 시안 선택 결과]",
         `스플래시: ${labelOf(SPLASH_OPTIONS, state.splash)}`,
@@ -117,5 +127,6 @@ export function formatSelection(state: DesignState): string {
         `제조 공정도: ${labelOf(PROCESS_OPTIONS, state.process)}`,
         `모션 사용(${on.length}): ${on.length ? on.join(", ") : "없음"}`,
         `모션 미사용(${off.length}): ${off.length ? off.join(", ") : "없음"}`,
+        `벤치마킹 시안: ${bench.join(", ")}`,
     ].join("\n");
 }

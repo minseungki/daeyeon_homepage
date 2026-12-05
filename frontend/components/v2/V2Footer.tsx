@@ -1,4 +1,5 @@
 import { SITE } from "@/config/site";
+import Link from "next/link";
 import { asset } from "@/lib/asset";
 import type { Lang } from "./i18n";
 
@@ -29,6 +30,7 @@ export default function V2Footer({ lang = "ko" }: { lang?: Lang }) {
                     )}
                     <p>TEL : {SITE.company.tel} · FAX : {SITE.company.fax} · E-Mail : <a href={"mailto:" + SITE.company.email}>{SITE.company.email}</a></p>
                 </div>
+                <Link className="v2-footer-privacy" href={`/v2/${lang}/privacy`}>{en ? "Privacy Policy" : "개인정보처리방침"}</Link>
                 <p className="v2-footer-copy">Copyright © DAEYOUN Co.,Ltd. All rights reserved.</p>
             </div>
         </footer>

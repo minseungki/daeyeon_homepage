@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import {
-    GNB_OPTIONS, MOTION_ITEMS, PROCESS_OPTIONS, SPLASH_OPTIONS, formatSelection,
+    BENCH_GROUP, GNB_OPTIONS, MOTION_ITEMS, PROCESS_OPTIONS, SPLASH_OPTIONS, formatSelection,
     type DesignState,
 } from "./design";
 import { useDesign } from "./DesignProvider";
@@ -63,6 +63,22 @@ export default function DesignPanel() {
         if (key === "splash") replaySplash();
     };
 
+    const checkGroup = (legend: string, items: readonly (typeof MOTION_ITEMS)[number][]) => (
+        <fieldset className="v2-panel-group">
+            <legend>{legend}</legend>
+            {items.map((m) => (
+                <label key={m.key} className="v2-panel-check">
+                    <input
+                        type="checkbox"
+                        checked={state.motion[m.key]}
+                        onChange={(e) => setMotion(m.key, e.target.checked)}
+                    />
+                    <span><small>{m.group}</small>{m.label}</span>
+                </label>
+            ))}
+        </fieldset>
+    );
+
     return (
         <aside className={`v2-panel${open ? " is-open" : ""}`} aria-label="시안 전환 패널">
             <button
@@ -75,6 +91,9 @@ export default function DesignPanel() {
                 시안 전환 {open ? "닫기" : "열기"}
             </button>
             <div className="v2-panel-body" id="v2-panel-body" hidden={!open}>
+                {/* 벤치마킹 시안은 지금 검토 중인 항목이라 맨 위에 둔다 */}
+                {checkGroup("벤치마킹 시안 (켜기·끄기)", MOTION_ITEMS.filter((m) => m.group === BENCH_GROUP))}
+
                 {GROUPS.map((g) => (
                     <fieldset key={g.key} className="v2-panel-group">
                         <legend>{g.legend}</legend>
@@ -94,19 +113,7 @@ export default function DesignPanel() {
                     </fieldset>
                 ))}
 
-                <fieldset className="v2-panel-group">
-                    <legend>페이지별 모션 (켜기·끄기)</legend>
-                    {MOTION_ITEMS.map((m) => (
-                        <label key={m.key} className="v2-panel-check">
-                            <input
-                                type="checkbox"
-                                checked={state.motion[m.key]}
-                                onChange={(e) => setMotion(m.key, e.target.checked)}
-                            />
-                            <span><small>{m.group}</small>{m.label}</span>
-                        </label>
-                    ))}
-                </fieldset>
+                {checkGroup("페이지별 모션 (켜기·끄기)", MOTION_ITEMS.filter((m) => m.group !== BENCH_GROUP))}
 
                 <div className="v2-panel-actions">
                     <button type="button" onClick={replaySplash}>스플래시 다시 보기</button>

@@ -574,6 +574,18 @@ html[data-m-home-header="off"] .v2-head::before { transition: none; }
 .v2-footer-info { display: grid; gap: 6px; }
 .v2-footer-info a { text-decoration: underline; text-underline-offset: 3px; }
 .v2-footer-copy { color: #666; font-size: 13px; }
+.v2-footer-privacy { color: #ddd; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 개인정보처리방침 ---------- */
+.v2-privacy { max-width: 860px; margin: 0 auto; padding: 20px 0 80px; color: var(--v2-text); font-size: 15px; line-height: 1.8; }
+.v2-privacy-lead { margin-bottom: 36px; padding: 20px 24px; border-radius: 10px; background: #f4f7fb; }
+.v2-privacy section + section { margin-top: 32px; }
+.v2-privacy h2 { margin-bottom: 10px; color: var(--v2-navy); font-size: 18px; font-weight: 800; }
+.v2-privacy ul { padding-left: 20px; list-style: disc; }
+.v2-privacy p + p { margin-top: 6px; }
+.v2-privacy-officer { display: grid; gap: 0; border-top: 1px solid var(--v2-line); }
+.v2-privacy-officer div { display: grid; grid-template-columns: 120px 1fr; padding: 10px 4px; border-bottom: 1px solid var(--v2-line); }
+.v2-privacy-officer dt { color: var(--v2-muted); font-weight: 700; }
 
 /* ---------- 동작 줄이기: 모든 모션을 끄고 완성 상태로 보인다 ---------- */
 @media (prefers-reduced-motion: reduce) {
