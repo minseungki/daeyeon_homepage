@@ -88,7 +88,7 @@ export default function LegacyCompare() {
     const [sync, setSync] = useState(true);
     const leftRef = useRef<HTMLIFrameElement>(null);
     const rightRef = useRef<HTMLIFrameElement>(null);
-    const syncing = useRef(false);
+    const driver = useRef(-1);
 
     // 기본은 로컬·배포 모두 사본으로 본다. https 에서는 실제 사이트를 띄울 수 없으므로 http 일 때만 "실제 사이트"를 고를 수 있게 한다
     // 주소의 ?p= 로 처음 볼 페이지를 고를 수 있다
@@ -119,36 +119,38 @@ export default function LegacyCompare() {
     };
 
     // 스크롤 같이 움직이기: 같은 출처(사본 ↔ v2)일 때만 가능하다. 문서 높이가 달라서 비율로 맞춘다
+    // 사용자가 직접 조작한 칸(휠·터치·키·마우스)만 상대 칸을 움직인다. 양쪽이 서로 되받아 움직이면
+    // 짧은 레거시 문서 쪽 위치로 v2 가 끌려가 버벅이기 때문이다
     const bindSync = () => {
-        const frames = [leftRef.current, rightRef.current];
-        const docs = frames.map((f) => {
+        const frames = () => [leftRef.current, rightRef.current];
+        frames().forEach((f, i) => {
+            let win: (Window & { __v3Sync?: boolean }) | null = null;
             try {
-                return f?.contentDocument ?? null;
+                win = f?.contentWindow ?? null;
+                if (win) void win.document;
             } catch {
-                return null;
+                win = null;
             }
-        });
-        docs.forEach((doc, i) => {
-            const win = doc?.defaultView;
-            if (!win || (win as Window & { __v3Sync?: boolean }).__v3Sync) return;
-            (win as Window & { __v3Sync?: boolean }).__v3Sync = true;
-            win.addEventListener("scroll", () => {
-                const other = frames[1 - i]?.contentWindow;
-                if (!other || syncing.current || !document.querySelector(".v3[data-sync='on']")) return;
-                let otherDoc: Document;
+            if (!win || win.__v3Sync) return;
+            win.__v3Sync = true;
+            const own = win;
+            const drive = () => {
+                driver.current = i;
+            };
+            ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => own.addEventListener(t, drive, { passive: true }));
+            own.addEventListener("scroll", () => {
+                if (driver.current !== i || !document.querySelector(".v3[data-sync='on']")) return;
+                const other = frames()[1 - i]?.contentWindow;
+                if (!other) return;
+                let otherEl: HTMLElement;
                 try {
-                    otherDoc = other.document;
+                    otherEl = other.document.documentElement;
                 } catch {
                     return;
                 }
-                const max = doc!.documentElement.scrollHeight - win.innerHeight;
-                const ratio = max > 0 ? win.scrollY / max : 0;
-                const otherMax = otherDoc.documentElement.scrollHeight - other.innerHeight;
-                syncing.current = true;
-                other.scrollTo(0, ratio * otherMax);
-                requestAnimationFrame(() => {
-                    syncing.current = false;
-                });
+                const max = own.document.documentElement.scrollHeight - own.innerHeight;
+                const ratio = max > 0 ? own.scrollY / max : 0;
+                other.scrollTo({ top: ratio * (otherEl.scrollHeight - other.innerHeight), behavior: "instant" });
             }, { passive: true });
         });
     };
