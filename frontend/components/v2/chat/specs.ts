@@ -68,6 +68,17 @@ const sizeKey = (s: string) => compact(s).replace(/[x×]/g, "*").replace(/mm/g, 
 
 type Size = { key: string; pair: boolean; label: string };
 
+// 한글로 말한 규격(오십파이, 육십삼 미리, 이백이십오)을 숫자로 바꾼다.
+// 십·백이 들어간 말이 낱말 앞에서 시작하고 뒤에 다른 글자가 붙지 않을 때만 바꾼다 (이음관·사용·백색은 그대로)
+const KO_DIGIT: Record<string, number> = { 일: 1, 이: 2, 삼: 3, 사: 4, 오: 5, 육: 6, 칠: 7, 팔: 8, 구: 9 };
+const koPart = (part: string | undefined, unit: number) => (part ? (part.length === 2 ? KO_DIGIT[part[0]] : 1) * unit : 0);
+export function koreanNumbers(q: string): string {
+    return q.replace(
+        /(?<![가-힣])([일이삼사오육칠팔구]?백)?([일이삼사오육칠팔구]?십)?([일이삼사오육칠팔구])?(?=미리|밀리|파이|짜리|에서|이랑|하고|으로|로|도|mm|[^가-힣]|$)/g,
+        (m, h?: string, t?: string, o?: string) => (h || t ? String(koPart(h, 100) + koPart(t, 10) + (o ? KO_DIGIT[o] : 0)) : m),
+    );
+}
+
 // 질문에서 규격 하나를 뽑는다. 각도(90°, 45도)·퍼지 수·PE100·SDR 숫자는 규격으로 보지 않는다
 function parseSize(q: string): Size | null {
     const s = q.toLowerCase()
@@ -79,7 +90,7 @@ function parseSize(q: string): Size | null {
         const key = `${pair[1].replace(/\s/g, "")}*${pair[2].replace(/\s/g, "")}`;
         return { key, pair: true, label: key.replace("*", "×") };
     }
-    const inch = s.match(/(\d+\s*\d\/\d|\d\/\d|\d+[¼½¾]?|[¼½¾])\s*(?:"|”|인치|inch)/);
+    const inch = s.match(/(\d+\s*\d\/\d|\d\/\d|\d+[¼½¾]?|[¼½¾])\s*(?:"|”|인치|inch|in(?![a-z]))/);
     if (inch) {
         const n = inch[1].replace(/\s+/g, "");
         return { key: `${n}"`, pair: false, label: `${n}인치` };

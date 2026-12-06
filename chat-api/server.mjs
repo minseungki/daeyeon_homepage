@@ -61,14 +61,33 @@ const SCHEMA = {
 };
 
 // 작은 모델이 EF·HF 를 자주 바꿔 고른다. 질문에 계열을 가리키는 말이 분명하면 같은 이름의 다른 계열 제품으로 바로잡는다
-const FAMILY_WORDS = { ef: /전기|ef/i, hf: /열융착|열로|열판|맞대기|버트|hf/i };
+const FAMILY_WORDS = { ef: /전기|ef|electro/i, hf: /열융착|열로|열판|맞대기|버트|hf|butt/i };
+// 볼밸브 종류는 퍼지 수·꼬마 낱말로 정한다 (모델이 1퍼지·꼬마를 2퍼지로 자주 고른다)
+const VALVE_WORDS = [
+    ["bv-short", /꼬마|숏|short/i],
+    ["bv-nopurge", /노퍼지|퍼지\s*없|no\s*purge/i],
+    ["bv-1purge", /1\s*퍼지|원퍼지|퍼지\s*(하나|한\s*개|1)|(one|single|1)\s*purge/i],
+    ["bv-2purge", /2\s*퍼지|투퍼지|퍼지\s*(둘|두\s*개|2)|(two|double|2)\s*purge/i],
+];
 function fixProduct(q, product) {
-    if (/커플러|커플링|소켓/.test(q)) return "ef-socket";
+    if (/커플러|커플링|소켓|coupler|coupling|socket/i.test(q)) return "ef-socket";
+    if (product?.startsWith("bv-") || /밸브|valve/i.test(q)) {
+        const hit = VALVE_WORDS.find(([, re]) => re.test(q));
+        if (hit) return hit[0];
+    }
     if (!product || product.startsWith("bv-")) return product;
     const want = Object.keys(FAMILY_WORDS).filter((f) => FAMILY_WORDS[f].test(q));
     if (want.length !== 1 || product.startsWith(want[0] + "-")) return product;
+    // 플랜지 어댑터는 HF 만 있다. 플랜지라고 하지 않았는데 전기(EF)로 잇는 것이면 소켓이다
+    if (product === "hf-flange" && want[0] === "ef" && !/플랜지|flange/i.test(q)) return "ef-socket";
     const swapped = want[0] + product.slice(2);
     return swapped in PRODUCTS ? swapped : product;
+}
+
+// 관경이 두 개면 큰 쪽을 앞에 둔다 (치수표가 "160×110" 꼴이다). "160에서 110" 을 모델이 "110x160" 으로 뒤집어 내는 일이 있다
+function fixSize(size) {
+    const m = size.match(/^(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)(.*)$/i);
+    return m && Number(m[1]) < Number(m[2]) ? `${m[2]}x${m[1]}${m[3]}` : size;
 }
 
 async function classify(q, timeoutMs = OLLAMA_TIMEOUT_MS) {
@@ -88,7 +107,7 @@ async function classify(q, timeoutMs = OLLAMA_TIMEOUT_MS) {
     const size = String(out.size || "").trim().slice(0, 20);
     return {
         product: fixProduct(q, out.product in PRODUCTS ? out.product : null),
-        size: /\d/.test(size) ? size : "",
+        size: /\d/.test(size) ? fixSize(size) : "",
         topic: out.topic in TOPICS ? out.topic : null,
     };
 }

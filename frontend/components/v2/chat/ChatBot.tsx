@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ENTRIES, type Entry } from "./knowledge";
 import { search } from "./search";
-import { PRODUCT_GROUPS, lookupSpec, productInfo, sizeGroups, specById, specFor, type SpecAnswer, type SpecResult } from "./specs";
+import { PRODUCT_GROUPS, koreanNumbers, lookupSpec,productInfo, sizeGroups, specById, specFor, type SpecAnswer, type SpecResult } from "./specs";
 
 // 챗봇 시안: 사이트에 있는 내용(knowledge.ts)과 치수표(spec-tables.json)에서 찾아 보여 준다
 // 상품 → 원하는 내용 → 규격을 버튼으로 고르는 단계 안내형이고, 입력칸에 직접 물어봐도 된다 (규격 조회 → 일반 답변 순으로 찾는다)
@@ -106,7 +106,7 @@ function SpecView({ a, onNavigate }: { a: SpecAnswer; onNavigate: () => void }) 
                     <ul className="v2-chat-ranges">{a.summary.map((s) => <li key={s.caption}><small>{s.caption}</small>{s.range}</li>)}</ul>
                 </>
             )}
-            {a.nearby && !a.hf && <p>{a.sizeLabel} 규격은 찾지 못했습니다. 가까운 규격: {a.nearby.join(", ")}</p>}
+            {a.nearby && !a.hf && <p>{a.sizeLabel} 규격은 찾지 못했습니다.{a.nearby.length ? ` 가까운 규격: ${a.nearby.join(", ")}` : ""}</p>}
             <Link className="v2-chat-link" href={BASE + a.path} onClick={onNavigate}>치수표 페이지 보기</Link>
         </div>
     );
@@ -195,13 +195,14 @@ export default function ChatBot() {
         });
     };
 
-    const answerText = (q: string): NewMsg[] | Promise<NewMsg[]> => {
+    const answerText = (raw: string): NewMsg[] | Promise<NewMsg[]> => {
+        const q = koreanNumbers(raw);
         const spec = lookupSpec(q);
         if (spec) return [{ from: "spec", result: spec }];
         const hits = search(q);
         const local: NewMsg[] = hits.length
             ? [{ from: "bot", entry: hits[0].entry, related: hits.slice(1).map((h) => h.entry) }]
-            : [{ from: "miss", text: q }];
+            : [{ from: "miss", text: raw }];
         // v2: 규격 숫자가 있는데 치수 조회가 못 찾았으면 일반 답변보다 API 해석을 먼저 본다
         if (ver === "v1" || (hits.length && !/\d|미리|밀리|파이/.test(q))) return local;
         return askApi(q, local);
