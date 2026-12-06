@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<!-- 배포용 사본: 원본은 저장소의 design-samples/chatbot.html. 이미지 경로와 상단 메뉴만 다르다 -->
+<!-- 배포용 사본: 원본은 저장소의 design-samples/chatbot.html. 이미지 경로와 상단 메뉴(사이트 선택·v1·v2·v3 링크)만 다르다 -->
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -993,7 +993,13 @@
 
     <header class="topbar">
         <div class="topbar-inner">
-            <a class="topbar-brand" href="chatbot.html">DAEYOUN</a>
+            <a class="topbar-brand" href="../">DAEYOUN</a>
+            <nav aria-label="시안 바로가기">
+                <a href="../v1/">v1 기존</a>
+                <a href="../v2/">v2 시안</a>
+                <a href="../v3/">v3 비교</a>
+                <a href="chatbot.html" aria-current="page">챗봇 시안</a>
+            </nav>
         </div>
     </header>
 
