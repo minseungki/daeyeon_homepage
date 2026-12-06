@@ -4,15 +4,27 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ENTRIES, type Entry } from "./knowledge";
 import { search } from "./search";
-import { PRODUCT_GROUPS, lookupSpec, productInfo, sizeGroups, specFor, type SpecAnswer, type SpecResult } from "./specs";
+import { PRODUCT_GROUPS, lookupSpec, productInfo, sizeGroups, specById, specFor, type SpecAnswer, type SpecResult } from "./specs";
 
-// 챗봇 시안: 서버·AI 모델 없이 사이트에 있는 내용(knowledge.ts)과 치수표(spec-tables.json)에서 찾아 보여 준다
+// 챗봇 시안: 사이트에 있는 내용(knowledge.ts)과 치수표(spec-tables.json)에서 찾아 보여 준다
 // 상품 → 원하는 내용 → 규격을 버튼으로 고르는 단계 안내형이고, 입력칸에 직접 물어봐도 된다 (규격 조회 → 일반 답변 순으로 찾는다)
+// 챗봇 버전 (대화창 위에서 고르고 localStorage 에 남긴다)
+//   v1 기본: 브라우저 안에서만 찾는다 (서버 호출 없음)
+//   v2 AI: v1 으로 못 찾은 질문을 챗봇 API(chat-api/, 로컬 AI 모델)에 제품·규격·주제 해석만 맡기고, 답은 같은 데이터에서 꺼낸다
 // 켜고 끄기는 시안 패널의 data-m-bench-chat (v2-sections.css). 국문 v2 에만 붙어 있다
 // 모션: 대화창 열기·닫기, 새 메시지 등장, 답변 전 타이핑 표시, 칩 누름 반응 (동작 줄이기 설정이면 모두 끈다)
 const BASE = "/v2/ko";
 const CLOSE_MS = 160;
 const TYPING_MS = 500;
+const CHAT_API = "https://daeyeon-chat.duckdns.org/daeyeon-chat/ask";
+const CHAT_API_TIMEOUT_MS = 10000;
+const VERSION_KEY = "dy_chat_ver";
+type ChatVer = "v1" | "v2";
+const VERSIONS: { id: ChatVer; label: string; sub: string; note: string }[] = [
+    { id: "v1", label: "v1 기본", sub: "상품과 규격을 골라 찾아보세요", note: "챗봇 시안입니다. 입력한 내용은 저장하거나 전송하지 않습니다." },
+    { id: "v2", label: "v2 AI", sub: "편하게 물어보시면 AI가 찾아 드려요", note: "챗봇 시안입니다. 사이트에서 못 찾은 질문만 해석을 위해 서버로 보내며, 저장하지 않습니다." },
+];
+const savedVersion = (): ChatVer => (typeof window !== "undefined" && localStorage.getItem(VERSION_KEY) === "v1" ? "v1" : "v2");
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const byId = (id: string) => ENTRIES.find((e) => e.id === id)!;
 
@@ -100,12 +112,40 @@ function SpecView({ a, onNavigate }: { a: SpecAnswer; onNavigate: () => void }) 
     );
 }
 
+// 브라우저 검색이 못 찾은 질문을 API 에 보내 { product, size, topic } 으로 받는다. 실패·시간 초과·해석 못 함이면 fallback
+async function askApi(q: string, fallback: NewMsg[]): Promise<NewMsg[]> {
+    const miss = fallback;
+    try {
+        const res = await fetch(CHAT_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ q: q.slice(0, 200) }),
+            signal: AbortSignal.timeout(CHAT_API_TIMEOUT_MS),
+        });
+        if (!res.ok) return miss;
+        const r: { product: string | null; size: string; topic: string | null } = await res.json();
+        // 규격까지 말했으면 치수, 아니면 일반 답변, 제품만 알면 그 제품의 단계 안내
+        if (r.product && r.size) {
+            const spec = specById(r.product, r.size);
+            if (spec) return [{ from: "spec", result: spec }];
+        }
+        const entry = ENTRIES.find((e) => e.id === r.topic);
+        if (entry) return [{ from: "bot", entry, related: [] }];
+        if (r.product && productInfo(r.product)) return [intentPrompt(r.product)];
+        return miss;
+    } catch {
+        return miss;
+    }
+}
+
 export default function ChatBot() {
     const [open, setOpen] = useState(false);
     const [closing, setClosing] = useState(false);
     const [typing, setTyping] = useState(false);
     const [msgs, setMsgs] = useState<Msg[]>([]);
     const [text, setText] = useState("");
+    const [ver, setVer] = useState<ChatVer>(savedVersion);
+    const verInfo = VERSIONS.find((v) => v.id === ver)!;
     const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
     const seq = useRef(0);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -138,8 +178,8 @@ export default function ChatBot() {
         }, reduced() ? 0 : CLOSE_MS);
     };
 
-    // 사용자 말은 바로, 답은 타이핑 표시를 잠깐 보여 준 뒤에 붙인다
-    const say = (userText: string, replies: NewMsg[]) => {
+    // 사용자 말은 바로, 답은 타이핑 표시를 잠깐 보여 준 뒤에 붙인다 (API 를 기다리는 동안에도 타이핑 표시)
+    const say = (userText: string, replies: NewMsg[] | Promise<NewMsg[]>) => {
         // 첫 안내는 대화가 비어 있을 때 화면에만 그려 두므로, 첫 선택 때 기록에 넣는다
         setMsgs((m) => [
             ...(m.length === 0 ? [{ ...welcome(), id: ++seq.current } as Msg] : []),
@@ -147,18 +187,29 @@ export default function ChatBot() {
             { id: ++seq.current, from: "user", text: userText },
         ]);
         setTyping(true);
-        later(() => {
+        // 타이핑 표시는 최소 TYPING_MS 동안 보이고, API 답이 늦으면 그때까지 이어진다
+        const minWait = new Promise<void>((done) => later(done, reduced() ? 0 : TYPING_MS));
+        void Promise.all([replies, minWait]).then(([list]) => {
             setTyping(false);
-            setMsgs((m) => [...m, ...replies.map((r) => ({ ...r, id: ++seq.current }) as Msg)]);
-        }, reduced() ? 0 : TYPING_MS);
+            setMsgs((m) => [...m, ...list.map((r) => ({ ...r, id: ++seq.current }) as Msg)]);
+        });
     };
 
-    const answerText = (q: string): NewMsg[] => {
+    const answerText = (q: string): NewMsg[] | Promise<NewMsg[]> => {
         const spec = lookupSpec(q);
         if (spec) return [{ from: "spec", result: spec }];
         const hits = search(q);
-        if (hits.length) return [{ from: "bot", entry: hits[0].entry, related: hits.slice(1).map((h) => h.entry) }];
-        return [{ from: "miss", text: q }];
+        const local: NewMsg[] = hits.length
+            ? [{ from: "bot", entry: hits[0].entry, related: hits.slice(1).map((h) => h.entry) }]
+            : [{ from: "miss", text: q }];
+        // v2: 규격 숫자가 있는데 치수 조회가 못 찾았으면 일반 답변보다 API 해석을 먼저 본다
+        if (ver === "v1" || (hits.length && !/\d|미리|밀리|파이/.test(q))) return local;
+        return askApi(q, local);
+    };
+
+    const chooseVersion = (v: ChatVer) => {
+        setVer(v);
+        localStorage.setItem(VERSION_KEY, v);
     };
 
     const ask = (question: string, picked?: Entry) => {
@@ -224,7 +275,14 @@ export default function ChatBot() {
                     <header className="v2-chat-head">
                         <div>
                             <h2 id="v2-chat-title">대연 안내</h2>
-                            <p>상품과 규격을 골라 찾아보세요</p>
+                            <p>{verInfo.sub}</p>
+                            <div className="v2-chat-ver" role="radiogroup" aria-label="챗봇 버전">
+                                {VERSIONS.map((v) => (
+                                    <button key={v.id} type="button" role="radio" aria-checked={ver === v.id} onClick={() => chooseVersion(v.id)}>
+                                        {v.label}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                         <div className="v2-chat-head-actions">
                             {msgs.length > 0 && <button type="button" className="v2-chat-close" onClick={() => setMsgs([])}>처음으로</button>}
@@ -304,7 +362,7 @@ export default function ChatBot() {
                         />
                         <button type="submit" disabled={!text.trim() || typing}>보내기</button>
                     </form>
-                    <p className="v2-chat-note">챗봇 시안입니다. 입력한 내용은 저장하거나 전송하지 않습니다.</p>
+                    <p className="v2-chat-note">{verInfo.note}</p>
                 </section>
             )}
             <button

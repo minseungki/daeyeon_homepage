@@ -845,6 +845,22 @@ html:not([data-m-bench-chat="off"]) .v2-wide-inner { padding-bottom: 132px; }
 }
 /* 챗봇 v2 단계 안내·규격 조회 결과 */
 .v2-chat-head-actions { display: flex; gap: 6px; flex-shrink: 0; }
+/* 챗봇 버전 고르기 (v1 기본 / v2 AI) */
+.v2-chat-ver { display: inline-flex; margin-top: 10px; padding: 2px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 999px; }
+.v2-chat-ver button {
+    min-height: 28px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgb(255 255 255 / 0.85);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.v2-chat-ver button[aria-checked="true"] { background: #fff; color: var(--v2-navy); }
+.v2-chat-ver button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .v2-chat-msg.is-wide { max-width: 100%; width: 100%; }
 .v2-chat-group { margin-top: 10px; }
 .v2-chat-group > small { display: block; margin: 0 0 6px 2px; color: var(--v2-muted); font-size: 12px; font-weight: 700; }

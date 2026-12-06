@@ -1,0 +1,21 @@
+# /etc/systemd/system/daeyeon-chat-api.service
+[Unit]
+Description=Daeyeon v2 chatbot API (Ollama question classifier)
+After=network-online.target ollama.service
+Wants=ollama.service
+
+[Service]
+ExecStart=/usr/bin/node /srv/daeyeon-chat/server.mjs
+Environment=PORT=18100
+Environment=CHAT_MODEL=qwen2.5:3b
+Restart=always
+RestartSec=3
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

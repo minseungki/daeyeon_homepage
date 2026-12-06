@@ -252,6 +252,13 @@ export function sizeGroups(id: string): { caption: string; table: number; labels
     }));
 }
 
+// 챗봇 API(chat-api)가 해석해 준 제품 id·규격 글자로 치수를 찾는다
+export function specById(id: string, sizeText: string): SpecResult | null {
+    const p = PRODUCTS.find((x) => x.id === id);
+    if (!p) return null;
+    return { kind: "answers", answers: [answer(p, parseSize(sizeText))] };
+}
+
 export function specFor(id: string, table: number, label: string): SpecAnswer | null {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return null;
