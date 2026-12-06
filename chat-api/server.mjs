@@ -61,7 +61,7 @@ const SCHEMA = {
 };
 
 // 작은 모델이 EF·HF 를 자주 바꿔 고른다. 질문에 계열을 가리키는 말이 분명하면 같은 이름의 다른 계열 제품으로 바로잡는다
-const FAMILY_WORDS = { ef: /전기|ef|electro/i, hf: /열융착|열로|열판|맞대기|버트|hf|butt/i };
+const FAMILY_WORDS = { ef: /전기|\bef\b|electr/i, hf: /열융착|열로|열판|맞대기|버트|\bhf\b|butt|heat/i };
 // 볼밸브 종류는 퍼지 수·꼬마 낱말로 정한다 (모델이 1퍼지·꼬마를 2퍼지로 자주 고른다)
 const VALVE_WORDS = [
     ["bv-short", /꼬마|숏|short/i],

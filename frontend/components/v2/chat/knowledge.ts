@@ -1,4 +1,5 @@
 import { SITE } from "@/config/site";
+import type { Lang } from "../i18n";
 
 // 검색형 챗봇(시안)의 답변 데이터. 사이트에 이미 있는 내용만 옮겼다 (출처 페이지를 link 로 함께 보여 준다)
 // keys: 이 답변을 찾게 할 낱말. 질문을 붙여 쓴 형태로 비교하므로 띄어쓰기는 상관없다
@@ -134,3 +135,132 @@ export const ENTRIES: Entry[] = [
         link: { label: "사용설명서", path: "/tech/manual" },
     },
 ];
+
+// 영문 페이지(/v2/en) 챗봇 답변. 국문과 같은 id·같은 내용을 옮긴 초벌 번역이다 (영문 사이트 문구와 같은 수준)
+// 영문 keys 는 낱말 앞부분이 맞으면 잡는다 ("certif" → certificate, certification). 짧은 약어는 다른 낱말 속에서 잡히지 않는다
+const EN_ADDRESS = "23, Dosong-ro, Dogo-myeon, Asan-si, Chungcheongnam-do, Korea";
+const intl = (n: string) => `+82-${n.replace(/^0/, "")}`;
+
+export const ENTRIES_EN: Entry[] = [
+    {
+        id: "valve-pressure",
+        q: "What is the working pressure of PE ball valves?",
+        keys: ["ball valve", "valve", "pressure", "bar", "PE80", "PE100"],
+        a: "PE ball valves are rated at 4 bar (PE80) and 10 bar (PE100) for gas, and 16 bar for water.",
+        link: { label: "Ball Valve Features", path: "/product/ball-valve-strength" },
+    },
+    {
+        id: "valve-temp",
+        q: "What temperature range can the ball valves handle?",
+        keys: ["ball valve", "valve", "temperature", "temp", "℃", "cold", "freez"],
+        a: "PE ball valves operate from -29℃ to 60℃.",
+        link: { label: "Ball Valve Features", path: "/product/ball-valve-strength" },
+    },
+    {
+        id: "valve-size",
+        q: "What sizes do the ball valves come in?",
+        keys: ["ball valve", "valve", "size", "dimension", "diameter", "mm"],
+        a: "PE ball valves are made in sizes from 20mm to 500mm. Dimensions for each size are listed in the dimension tables.",
+        link: { label: "Ball Valve Dimensions", path: "/product/ball-valve-dimension" },
+    },
+    {
+        id: "valve-standard",
+        q: "What standard are the ball valves made to, and how are they installed?",
+        keys: ["ball valve", "valve", "standard", "KS M", "10933", "install", "fusion", "1/4", "turn"],
+        a: "PE ball valves are manufactured to KS M ISO 10933. They are installed by butt fusion or electrofusion (EF) socket fusion, and open and close with a 1/4 turn.",
+        link: { label: "Ball Valve Features", path: "/product/ball-valve-strength" },
+    },
+    {
+        id: "ef-spec",
+        q: "What material and maximum pressure are EF fittings?",
+        keys: ["EF", "electrofusion", "material", "pressure", "MDPE", "HDPE", "bar"],
+        a: "EF (electrofusion) fittings are made of MDPE for gas and HDPE for water, with a maximum working pressure of 10 bar for gas and 16 bar for water. Fusion uses a one-touch automatic setting.",
+        link: { label: "EF Fitting Features", path: "/product/ef-coupling-strength" },
+    },
+    {
+        id: "ef-size",
+        q: "Where can I find EF fitting dimensions?",
+        keys: ["EF", "electrofusion", "dimension", "size", "mm", "socket", "coupler", "reducer", "elbow"],
+        a: "EF fittings come in several types (socket, elbow, tee, reducer and more), and each type has its own dimension table.",
+        link: { label: "EF Fitting Dimensions", path: "/product/ef-coupling-dimension" },
+    },
+    {
+        id: "hf",
+        q: "What types of HF (butt fusion) fittings do you make?",
+        keys: ["HF", "butt", "heat fusion", "elbow", "tee", "reducer", "end cap", "flange", "adapter"],
+        a: "HF (butt fusion) fittings include 90° elbows, 45° elbows, end caps, tees, reducers and flange adapters, from 32mm up to 400mm (flange adapters).",
+        link: { label: "HF Fitting Dimensions", path: "/product/hf-normal-coupling-dimension" },
+    },
+    {
+        id: "first-ef",
+        q: "What kind of company is DAEYOUN?",
+        keys: ["company", "daeyoun", "about", "who are", "founded", "1984", "first"],
+        a: "DAEYOUN, founded in 1984, manufactures PE pipe fittings for gas and water. In 1994 it developed Korea's first electrofusion (EF) fittings, and it now holds about 80% of the Korean market.",
+        link: { label: "About Us", path: "/about/index" },
+    },
+    {
+        id: "history",
+        q: "What are the company's key milestones?",
+        keys: ["history", "milestone", "founded", "when", "year", "established"],
+        a: "Founded in 1984; developed Korea's first EF fittings in 1994; PE ball valves passed Korea Gas Safety Corporation testing in 1998; received the US$10 Million Export Tower award in 2014; moved to the Asan plant in 2018; opened Asan Plant 2 in 2019.",
+        link: { label: "History", path: "/about/history" },
+    },
+    {
+        id: "cert",
+        q: "What certifications do you have?",
+        keys: ["certif", "KS M", "ASTM", "ISO", "TUV", "approved", "accredit"],
+        a: "We hold Korean and international certifications including KS (KS M 3515 for gas, KS M 3411 for water, KS M ISO 10933 and 8085), ISO 9002 and 14001, TUV and the EM mark. The full list is on the Certificates page.",
+        link: { label: "Certificates", path: "/tech/certificate" },
+    },
+    {
+        id: "export",
+        q: "Do you export overseas?",
+        keys: ["export", "overseas", "abroad", "international", "USA", "America", "China", "Japan", "Australia", "India", "countr", "distribut"],
+        a: "Yes. We export to 28 countries, including the United States, China, Japan, Australia and India. In Korea, we supply city gas companies, K-water and local governments.",
+        link: { label: "Export Partners", path: "/about/export" },
+    },
+    {
+        id: "catalog",
+        q: "Can I get a catalog or approval documents?",
+        keys: ["catalog", "catalogue", "brochure", "PDF", "download", "approval", "drawing", "document"],
+        a: "Product catalogs (Korean and English) and approval documents (Korean) are available as PDF downloads.",
+        link: { label: "Catalogs & Approvals", path: "/contact/catalog" },
+    },
+    {
+        id: "quote",
+        q: "How do I request a quote?",
+        keys: ["quot", "price", "pricing", "cost", "order", "purchase", "buy", "sample", "how much"],
+        a: "Prices and lead times depend on size and quantity, so this chatbot does not quote them. Send us the product, size and quantity through the contact form and our team will reply.",
+        link: { label: "Contact Information", path: "/contact/information" },
+    },
+    {
+        id: "contact",
+        q: "What are your phone number and email?",
+        keys: ["phone", "telephone", "call", "email", "e-mail", "fax", "contact"],
+        a: `Phone ${intl(c.tel)}, fax ${intl(c.fax)}, email ${c.email}.`,
+        link: { label: "Contact Information", path: "/contact/information" },
+    },
+    {
+        id: "location",
+        q: "Where is the company located?",
+        keys: ["location", "locat", "address", "where", "visit", "map", "Asan", "direction", "factory"],
+        a: `We are at ${EN_ADDRESS}. A map is on the Location page.`,
+        link: { label: "Location", path: "/about/location" },
+    },
+    {
+        id: "quality",
+        q: "How do you manage quality?",
+        keys: ["quality", "inspect", "test", "QA", "defect", "tensile", "x-ray", "xray"],
+        a: "We test with a 250-ton full-tensile testing machine (the only one among Korean PE valve and fitting makers), a 20–100℃ hot hydrostatic pressure tester, and X-ray equipment that inspects valves up to 630mm. Critical items are 100% inspected.",
+        link: { label: "Quality Assurance", path: "/tech/quality-assurance-system" },
+    },
+    {
+        id: "manual",
+        q: "How do I install (fuse) the fittings?",
+        keys: ["install", "manual", "guide", "how to", "procedure", "weld", "fusion method"],
+        a: "EF fitting installation goes in this order: cut the pipe, clean the pipe, scrape the fusion zone, clean the fitting and pipe, clamp, fuse, cool and inspect. Precautions for each step are on the User Manual page.",
+        link: { label: "User Manual", path: "/tech/manual" },
+    },
+];
+
+export const entriesFor = (lang: Lang) => (lang === "en" ? ENTRIES_EN : ENTRIES);

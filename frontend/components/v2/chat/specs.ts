@@ -1,4 +1,5 @@
 import DATA from "./spec-tables.json";
+import type { Lang } from "../i18n";
 
 // 규격 조회: 질문에서 제품과 규격(40mm, 63*40, 2인치, 30A)을 뽑아 치수표의 해당 행을 그대로 보여 준다
 // 숫자는 화면 치수표에서 뽑은 spec-tables.json 값만 쓴다 (scripts/extract-spec-tables.py 로 갱신)
@@ -13,6 +14,7 @@ type Product = {
     id: string;
     family: Family;
     name: string;
+    en: string;            // 영문 페이지 챗봇에 보이는 이름
     aliases: string[];
     page: string;          // spec-tables.json 의 page
     path: string;          // v2 페이지 경로
@@ -29,37 +31,40 @@ const none = () => false;
 
 // aliases 는 띄어쓰기를 뺀 소문자로 비교한다. 앞에 있는 제품이 먼저 잡힌다 (서비스티가 티보다 먼저)
 const PRODUCTS: Product[] = [
-    { id: "bv-nopurge", family: "bv", name: "PE 볼밸브 노퍼지 타입", aliases: ["노퍼지", "nopurge", "무퍼지", "0퍼지"], page: "ball-valve-dimension", path: BV, pick: title("NO - 퍼지") },
-    { id: "bv-1purge", family: "bv", name: "PE 볼밸브 1퍼지 타입", aliases: ["1퍼지", "원퍼지", "1purge"], page: "ball-valve-dimension", path: BV, pick: title("1 - 퍼지") },
-    { id: "bv-2purge", family: "bv", name: "PE 볼밸브 2퍼지 타입", aliases: ["2퍼지", "투퍼지", "2purge"], page: "ball-valve-dimension", path: BV, pick: title("2 - 퍼지") },
-    { id: "bv-short", family: "bv", name: "PE 볼밸브 꼬마타입(Short)", aliases: ["꼬마", "숏타입", "short"], page: "ball-valve-dimension", path: BV, pick: title("Short") },
-    { id: "bv-std", family: "bv", name: "PE 볼밸브 스탠다드", aliases: ["볼밸브", "밸브", "ballvalve", "valve", "스탠다드", "스텐다드"], page: "ball-valve-dimension", path: BV, pick: title("스텐다드") },
-    { id: "ef-tapping", family: "ef", name: "EF 서비스티(탭핑 티)", aliases: ["서비스티", "탭핑티", "태핑티", "tappingtee", "tapping"], page: "ef-coupling-dimension", path: EF, pick: cap("Tapping Tee") },
-    { id: "ef-stopper", family: "ef", name: "EF 스톱퍼 새들", aliases: ["스톱퍼", "스토퍼", "stopper", "새들"], page: "ef-coupling-dimension", path: EF, pick: cap("Stopper") },
-    { id: "ef-combination", family: "ef", name: "EF 조합형 이음관", aliases: ["조합형", "combination"], page: "ef-coupling-dimension", path: EF, pick: cap("Combination") },
-    { id: "ef-socket", family: "ef", name: "EF 소켓", aliases: ["소켓", "커플러", "커플링", "coupler", "socket"], page: "ef-coupling-dimension", path: EF, pick: (t) => t.caption.includes("EF Coupler") },
-    { id: "ef-elbow90", family: "ef", name: "EF 90° 엘보", aliases: ["90엘보", "90°엘보", "90도엘보"], page: "ef-coupling-dimension", path: EF, pick: cap("90° Elbow") },
-    { id: "ef-elbow45", family: "ef", name: "EF 45° 엘보", aliases: ["45엘보", "45°엘보", "45도엘보"], page: "ef-coupling-dimension", path: EF, pick: cap("45° Elbow") },
-    { id: "ef-reducer", family: "ef", name: "EF 레듀셔", aliases: ["레듀셔", "레듀서", "리듀서", "리듀샤", "레듀샤", "reducer"], page: "ef-coupling-dimension", path: EF, pick: cap("Reducer") },
-    { id: "ef-endcap", family: "ef", name: "EF 엔드캡", aliases: ["엔드캡", "endcap", "캡"], page: "ef-coupling-dimension", path: EF, pick: cap("End Cap") },
-    { id: "ef-tee", family: "ef", name: "EF 티(TEE)", aliases: ["tee", "티"], page: "ef-coupling-dimension", path: EF, pick: cap("EF TEE") },
-    { id: "hf-elbow90", family: "hf", name: "HF 90° 엘보", aliases: ["90엘보", "90°엘보", "90도엘보"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "90° Elbow" },
-    { id: "hf-elbow45", family: "hf", name: "HF 45° 엘보", aliases: ["45엘보", "45°엘보", "45도엘보"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "45° Elbow" },
-    { id: "hf-reducer", family: "hf", name: "HF 레듀셔", aliases: ["레듀셔", "레듀서", "리듀서", "리듀샤", "레듀샤", "reducer"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "Reducer" },
-    { id: "hf-endcap", family: "hf", name: "HF 엔드캡", aliases: ["엔드캡", "endcap", "캡"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "End Cap" },
-    { id: "hf-flange", family: "hf", name: "HF 플랜지 어댑터", aliases: ["플랜지", "어댑터", "flange", "adapter"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "Flange Adapter" },
-    { id: "hf-tee", family: "hf", name: "HF 티(TEE)", aliases: ["tee", "티"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "TEE" },
+    { id: "bv-nopurge", family: "bv", name: "PE 볼밸브 노퍼지 타입", en: "PE Ball Valve No-Purge Type", aliases: ["노퍼지", "nopurge", "무퍼지", "0퍼지", "0purge"], page: "ball-valve-dimension", path: BV, pick: title("NO - 퍼지") },
+    { id: "bv-1purge", family: "bv", name: "PE 볼밸브 1퍼지 타입", en: "PE Ball Valve 1-Purge Type", aliases: ["1퍼지", "원퍼지", "1purge", "1-purge", "onepurge", "singlepurge"], page: "ball-valve-dimension", path: BV, pick: title("1 - 퍼지") },
+    { id: "bv-2purge", family: "bv", name: "PE 볼밸브 2퍼지 타입", en: "PE Ball Valve 2-Purge Type", aliases: ["2퍼지", "투퍼지", "2purge", "2-purge", "twopurge", "doublepurge"], page: "ball-valve-dimension", path: BV, pick: title("2 - 퍼지") },
+    { id: "bv-short", family: "bv", name: "PE 볼밸브 꼬마타입(Short)", en: "PE Ball Valve Short Type", aliases: ["꼬마", "숏타입", "short"], page: "ball-valve-dimension", path: BV, pick: title("Short") },
+    { id: "bv-std", family: "bv", name: "PE 볼밸브 스탠다드", en: "PE Ball Valve Standard", aliases: ["볼밸브", "밸브", "ballvalve", "valve", "스탠다드", "스텐다드"], page: "ball-valve-dimension", path: BV, pick: title("스텐다드") },
+    { id: "ef-tapping", family: "ef", name: "EF 서비스티(탭핑 티)", en: "EF Tapping Tee", aliases: ["서비스티", "탭핑티", "태핑티", "tappingtee", "tapping", "servicetee"], page: "ef-coupling-dimension", path: EF, pick: cap("Tapping Tee") },
+    { id: "ef-stopper", family: "ef", name: "EF 스톱퍼 새들", en: "EF Stopper Saddle", aliases: ["스톱퍼", "스토퍼", "stopper", "새들", "saddle"], page: "ef-coupling-dimension", path: EF, pick: cap("Stopper") },
+    { id: "ef-combination", family: "ef", name: "EF 조합형 이음관", en: "EF Combination Coupler", aliases: ["조합형", "combination"], page: "ef-coupling-dimension", path: EF, pick: cap("Combination") },
+    { id: "ef-socket", family: "ef", name: "EF 소켓", en: "EF Socket (Coupler)", aliases: ["소켓", "커플러", "커플링", "coupler", "socket"], page: "ef-coupling-dimension", path: EF, pick: (t) => t.caption.includes("EF Coupler") },
+    { id: "ef-elbow90", family: "ef", name: "EF 90° 엘보", en: "EF 90° Elbow", aliases: ["90엘보", "90°엘보", "90도엘보", "90elbow", "elbow90", "90degreeelbow"], page: "ef-coupling-dimension", path: EF, pick: cap("90° Elbow") },
+    { id: "ef-elbow45", family: "ef", name: "EF 45° 엘보", en: "EF 45° Elbow", aliases: ["45엘보", "45°엘보", "45도엘보", "45elbow", "elbow45", "45degreeelbow"], page: "ef-coupling-dimension", path: EF, pick: cap("45° Elbow") },
+    { id: "ef-reducer", family: "ef", name: "EF 레듀셔", en: "EF Reducer", aliases: ["레듀셔", "레듀서", "리듀서", "리듀샤", "레듀샤", "reducer"], page: "ef-coupling-dimension", path: EF, pick: cap("Reducer") },
+    { id: "ef-endcap", family: "ef", name: "EF 엔드캡", en: "EF End Cap", aliases: ["엔드캡", "endcap", "캡", "cap"], page: "ef-coupling-dimension", path: EF, pick: cap("End Cap") },
+    { id: "ef-tee", family: "ef", name: "EF 티(TEE)", en: "EF Tee", aliases: ["tee", "티"], page: "ef-coupling-dimension", path: EF, pick: cap("EF TEE") },
+    { id: "hf-elbow90", family: "hf", name: "HF 90° 엘보", en: "HF 90° Elbow", aliases: ["90엘보", "90°엘보", "90도엘보", "90elbow", "elbow90", "90degreeelbow"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "90° Elbow" },
+    { id: "hf-elbow45", family: "hf", name: "HF 45° 엘보", en: "HF 45° Elbow", aliases: ["45엘보", "45°엘보", "45도엘보", "45elbow", "elbow45", "45degreeelbow"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "45° Elbow" },
+    { id: "hf-reducer", family: "hf", name: "HF 레듀셔", en: "HF Reducer", aliases: ["레듀셔", "레듀서", "리듀서", "리듀샤", "레듀샤", "reducer"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "Reducer" },
+    { id: "hf-endcap", family: "hf", name: "HF 엔드캡", en: "HF End Cap", aliases: ["엔드캡", "endcap", "캡", "cap"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "End Cap" },
+    { id: "hf-flange", family: "hf", name: "HF 플랜지 어댑터", en: "HF Flange Adapter", aliases: ["플랜지", "어댑터", "flange", "adapter"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "Flange Adapter" },
+    { id: "hf-tee", family: "hf", name: "HF 티(TEE)", en: "HF Tee", aliases: ["tee", "티"], page: "hf-normal-coupling-dimension", path: HF, pick: none, hfTitle: "TEE" },
 ];
 
 const FAMILY_WORDS: Record<Family, string[]> = {
     bv: ["볼밸브", "밸브", "valve"],
-    ef: ["ef", "e/f", "전기융착", "전자식", "전기"],
-    hf: ["hf", "h/f", "열융착", "버트", "일반이음관"],
+    ef: ["ef", "e/f", "전기융착", "전자식", "전기", "electrofusion", "electro"],
+    hf: ["hf", "h/f", "열융착", "버트", "일반이음관", "buttfusion", "butt", "heatfusion"],
 };
 
 // 압력·인증·가격처럼 치수가 아닌 질문은 일반 답변(knowledge.ts)으로 넘긴다
-const NOT_SPEC = ["압력", "bar", "온도", "인증", "가격", "단가", "견적", "재질", "시공", "융착방법", "카탈로그", "카다로그", "승인원"];
-const SPEC_WORDS = ["치수", "규격", "사이즈", "크기", "size", "mm", "파이", "인치", "길이", "높이", "외경"];
+const NOT_SPEC = [
+    "압력", "bar", "온도", "인증", "가격", "단가", "견적", "재질", "시공", "융착방법", "카탈로그", "카다로그", "승인원",
+    "pressure", "temperature", "certif", "price", "quot", "material", "install", "catalog", "approval",
+];
+const SPEC_WORDS = ["치수", "규격", "사이즈", "크기", "size", "mm", "파이", "인치", "길이", "높이", "외경", "dimension", "inch", "diameter", "length"];
 const MAX_ROWS = 8;
 
 const compact = (s: string) => s.toLowerCase().replace(/\s+/g, "");
@@ -82,9 +87,9 @@ export function koreanNumbers(q: string): string {
 // 질문에서 규격 하나를 뽑는다. 각도(90°, 45도)·퍼지 수·PE100·SDR 숫자는 규격으로 보지 않는다
 function parseSize(q: string): Size | null {
     const s = q.toLowerCase()
-        .replace(/(90|45)\s*(°|도)/g, " ")
-        .replace(/(90|45)\s*엘보/g, " ")
-        .replace(/[0-2]\s*퍼지|pe\s*\d+|sdr\s*\d+/g, " ");
+        .replace(/(90|45)\s*(°|도|deg(?:ree)?s?)/g, " ")
+        .replace(/(90|45)\s*(엘보|elbow)|elbow\s*(90|45)/g, " ")
+        .replace(/[0-2]\s*-?\s*(퍼지|purge)|pe\s*\d+|sdr\s*\d+/g, " ");
     const pair = s.match(/(\d+(?:\.\d+)?\s*a?)\s*(?:mm)?\s*[x×*]\s*(\d+(?:\.\d+)?\s*a?)/);
     if (pair) {
         const key = `${pair[1].replace(/\s/g, "")}*${pair[2].replace(/\s/g, "")}`;
@@ -122,7 +127,7 @@ function findProducts(q: string): Product[] {
     // 볼밸브 세부 타입이 잡혔으면 스탠다드는 뺀다
     if (result.some((p) => p.family === "bv" && p.id !== "bv-std")) return result.filter((p) => p.id !== "bv-std");
     // 엘보를 각도 없이 물으면 90°·45° 둘 다 보여 준다
-    if (!result.length && c.includes("엘보")) {
+    if (!result.length && (c.includes("엘보") || c.includes("elbow"))) {
         return PRODUCTS.filter((p) => p.id.includes("elbow") && (!families.length || families.includes(p.family)));
     }
     return result;
@@ -167,25 +172,26 @@ function nearest(labels: string[], size: Size): string[] {
 }
 
 export type SpecAnswer = {
+    id: string;
     product: string;
     path: string;
     sizeLabel?: string;
     tables: SpecTable[];                       // 찾은 치수 행
     hf?: { available: boolean; sizes: string[] }; // HF: 생산 규격 여부
-    summary?: { caption: string; range: string }[]; // 규격 없이 제품만 물었을 때
+    summary?: { caption: string; first: string; last: string; count: number }[]; // 규격 없이 제품만 물었을 때. caption 이 빈 값이면 HF 생산 규격
     nearby?: string[];                          // 그 규격이 없을 때 가까운 규격
 };
 
 export type SpecResult =
     | { kind: "answers"; answers: SpecAnswer[] }
-    | { kind: "which"; sizeLabel: string; products: string[] }; // 규격만 있고 제품이 없을 때
+    | { kind: "which"; sizeLabel: string; products: string[] }; // 규격만 있고 제품이 없을 때. products 는 제품 id
 
 function answer(p: Product, size: Size | null): SpecAnswer {
     const data = pageData(p);
-    const base: SpecAnswer = { product: p.name, path: p.path, sizeLabel: size?.label, tables: [] };
+    const base: SpecAnswer = { id: p.id, product: p.name, path: p.path, sizeLabel: size?.label, tables: [] };
     if (p.hfTitle) {
         const list = data.sizes.find((s) => s.title === p.hfTitle)?.sizes ?? [];
-        if (!size) return { ...base, summary: [{ caption: "생산 규격", range: `${list[0]} ~ ${list[list.length - 1]} (${list.length}종)` }] };
+        if (!size) return { ...base, summary: [{ caption: "", first: list[0], last: list[list.length - 1], count: list.length }] };
         const hits = list.filter((l) => (size.pair ? sizeKey(l) === size.key : sizeKey(l) === size.key || sizeKey(l).split("*")[0] === size.key));
         return { ...base, hf: { available: hits.length > 0, sizes: hits }, nearby: hits.length ? undefined : nearest(list, size) };
     }
@@ -193,7 +199,7 @@ function answer(p: Product, size: Size | null): SpecAnswer {
     if (!size) {
         return {
             ...base,
-            summary: tables.map((t) => ({ caption: t.caption, range: `${t.rows[0][0]} ~ ${t.rows[t.rows.length - 1][0]} (${t.rows.length}종)` })),
+            summary: tables.map((t) => ({ caption: t.caption, first: t.rows[0][0], last: t.rows[t.rows.length - 1][0], count: t.rows.length })),
         };
     }
     const found: SpecTable[] = [];
@@ -220,14 +226,17 @@ export function lookupSpec(query: string): SpecResult | null {
         const has = PRODUCTS.filter((p) => {
             const a = answer(p, size);
             return a.tables.length > 0 || a.hf?.available;
-        }).map((p) => p.name);
+        }).map((p) => p.id);
         return { kind: "which", sizeLabel: size.label, products: has };
     }
     return null;
 }
 
 // ---------- 챗봇 v2(단계 안내)용: 제품 목록 → 규격 목록 → 선택한 규격의 치수 ----------
-const FAMILY_LABEL: Record<Family, string> = { bv: "PE 볼밸브", ef: "EF 이음관 (전기융착)", hf: "HF 이음관 (열융착)" };
+const FAMILY_LABEL: Record<Lang, Record<Family, string>> = {
+    ko: { bv: "PE 볼밸브", ef: "EF 이음관 (전기융착)", hf: "HF 이음관 (열융착)" },
+    en: { bv: "PE Ball Valves", ef: "EF Fittings (Electrofusion)", hf: "HF Fittings (Butt Fusion)" },
+};
 
 const DISPLAY_ORDER = [
     "bv-std", "bv-nopurge", "bv-1purge", "bv-2purge", "bv-short",
@@ -235,26 +244,30 @@ const DISPLAY_ORDER = [
     "hf-elbow90", "hf-elbow45", "hf-endcap", "hf-tee", "hf-reducer", "hf-flange",
 ];
 
-export type ProductInfo = { id: string; name: string; family: Family; path: string };
+export type ProductInfo = { id: string; name: string; en: string; family: Family; path: string };
 
-export const PRODUCT_GROUPS: { family: Family; label: string; products: ProductInfo[] }[] = (["bv", "ef", "hf"] as Family[]).map((f) => ({
+export const productGroups = (lang: Lang): { family: Family; label: string; products: ProductInfo[] }[] => (["bv", "ef", "hf"] as Family[]).map((f) => ({
     family: f,
-    label: FAMILY_LABEL[f],
+    label: FAMILY_LABEL[lang][f],
     // 버튼은 치수표 페이지에 나오는 순서로 (PRODUCTS 는 검색에서 긴 이름을 먼저 잡으려고 순서가 다르다)
     products: PRODUCTS.filter((p) => p.family === f)
         .sort((a, b) => DISPLAY_ORDER.indexOf(a.id) - DISPLAY_ORDER.indexOf(b.id))
-        .map((p) => ({ id: p.id, name: p.name, family: p.family, path: p.path })),
+        .map((p) => ({ id: p.id, name: p.name, en: p.en, family: p.family, path: p.path })),
 }));
 
-export const productInfo = (id: string): ProductInfo | undefined => PRODUCT_GROUPS.flatMap((g) => g.products).find((p) => p.id === id);
+export const productInfo = (id: string): ProductInfo | undefined => productGroups("ko").flatMap((g) => g.products).find((p) => p.id === id);
+export const productName = (id: string, lang: Lang) => {
+    const p = productInfo(id);
+    return p ? (lang === "en" ? p.en : p.name) : id;
+};
 
-// 표마다 규격 목록. HF 는 생산 규격 목록 하나
+// 표마다 규격 목록. HF 는 생산 규격 목록 하나 (caption 이 빈 값)
 export function sizeGroups(id: string): { caption: string; table: number; labels: string[] }[] {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return [];
     if (p.hfTitle) {
         const list = pageData(p).sizes.find((s) => s.title === p.hfTitle)?.sizes ?? [];
-        return [{ caption: "생산 규격", table: 0, labels: list }];
+        return [{ caption: "", table: 0, labels: list }];
     }
     return pageData(p).tables.filter(p.pick).map(normalize).map((t, i) => ({
         caption: t.caption,
@@ -273,7 +286,7 @@ export function specById(id: string, sizeText: string): SpecResult | null {
 export function specFor(id: string, table: number, label: string): SpecAnswer | null {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p) return null;
-    const base: SpecAnswer = { product: p.name, path: p.path, sizeLabel: label, tables: [] };
+    const base: SpecAnswer = { id: p.id, product: p.name, path: p.path, sizeLabel: label, tables: [] };
     if (p.hfTitle) return { ...base, hf: { available: true, sizes: [label] } };
     const t = pageData(p).tables.filter(p.pick).map(normalize)[table];
     if (!t) return null;
