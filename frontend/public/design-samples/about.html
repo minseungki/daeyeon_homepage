@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>회사소개 추천안 | 대연 모션 샘플</title>
+    <link rel="stylesheet" href="assets/samples.css">
+    <style>
+        /* ---------- 1. 서브비주얼 (모든 서브 페이지 공통) ---------- */
+        .sub-visual {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+
+        .sub-visual .bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.5)), url("../img/about/company_bg.jpg") center / cover;
+            transform: scale(1.1);
+        }
+
+        .sub-visual .inner { position: relative; }
+
+        .sub-visual h3 {
+            margin: 0;
+            font-size: clamp(26px, 4vw, 46px);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            margin-right: -0.12em;
+        }
+
+        .sub-visual .ch {
+            opacity: 0;
+            transform: translateY(0.5em);
+        }
+
+        .sub-visual .rule {
+            display: block;
+            width: 48px;
+            height: 2px;
+            margin: 16px auto 12px;
+            background: var(--accent-soft);
+            transform: scaleX(0);
+        }
+
+        .sub-visual p {
+            margin: 0;
+            font-size: clamp(12px, 1.3vw, 16px);
+            opacity: 0;
+        }
+
+        .is-play .sub-visual .bg { animation: zoom-out 1800ms var(--ease-expo) forwards; }
+        .is-play .sub-visual .ch { animation: rise 520ms var(--ease-expo) forwards; animation-delay: calc(200ms + var(--i) * 70ms); }
+        .is-play .sub-visual .rule { animation: draw-x 500ms var(--ease-out) 650ms forwards; }
+        .is-play .sub-visual p { animation: fade-08 600ms var(--ease-out) 850ms forwards; }
+
+        @keyframes zoom-out { to { transform: scale(1); } }
+        @keyframes draw-x { to { transform: scaleX(1); } }
+        @keyframes fade-08 { to { opacity: 0.85; } }
+
+        /* ---------- 2. 연혁 타임라인 ---------- */
+        .timeline {
+            position: relative;
+            margin: 0;
+            padding: 0 0 0 28px;
+            list-style: none;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            left: 6px;
+            width: 2px;
+            background: var(--navy);
+            transform: scaleY(0);
+            transform-origin: top center;
+        }
+
+        .is-play .timeline::before { animation: draw-y 1400ms var(--ease-out) forwards; }
+
+        @keyframes draw-y { to { transform: scaleY(1); } }
+
+        .timeline li {
+            position: relative;
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 12px;
+            padding: 10px 0;
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: -27px;
+            top: 17px;
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--navy);
+            border-radius: 50%;
+            background: #fff;
+            transform: scale(0);
+        }
+
+        .is-play .timeline li {
+            animation: slide-in 520ms var(--ease-expo) forwards;
+            animation-delay: calc(150ms + var(--i) * 230ms);
+        }
+
+        .is-play .timeline li::before {
+            animation: pop 360ms var(--ease-pop) forwards;
+            animation-delay: calc(150ms + var(--i) * 230ms);
+        }
+
+        @keyframes slide-in { to { opacity: 1; transform: none; } }
+        @keyframes pop { to { transform: scale(1); } }
+
+        .timeline .year {
+            color: var(--navy);
+            font-size: 18px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timeline p { margin: 2px 0 0; font-size: 14px; }
+
+        /* ---------- 3. CEO 인사말 마커 ---------- */
+        .greeting {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        @media (max-width: 560px) {
+            .greeting { grid-template-columns: 1fr; }
+        }
+
+        .greeting img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .greeting h4 {
+            margin: 0 0 10px;
+            font-size: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .greeting p {
+            margin: 0;
+            color: #3a4452;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .marker {
+            padding: 0 2px;
+            background: linear-gradient(transparent 55%, var(--marker) 55% 95%, transparent 95%) no-repeat;
+            background-size: 0% 100%;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+
+        .is-play .marker { animation: marker 800ms var(--ease-out) 400ms forwards; }
+        .is-play .marker + .marker { animation-delay: 1100ms; }
+
+        @keyframes marker { to { background-size: 100% 100%; } }
+
+        .sign {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="topbar-brand" href="index.html">DAEYOUN</a>
+            <nav aria-label="샘플 목록">
+                <a href="index.html">개요</a>
+                <a href="splash.html">스플래시</a>
+                <a href="home.html">홈</a>
+                <a href="about.html">회사소개</a>
+                <a href="product.html">제품</a>
+                <a href="tech.html">기술</a>
+                <a href="contact.html">고객지원</a>
+                <a href="chatbot.html">챗봇</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <h1>회사소개 추천안</h1>
+            <p>서브비주얼 모션은 회사소개·제품·기술·고객지원 모든 서브 페이지에 공통으로 적용하는 안입니다. 연혁과 CEO 인사말은 회사소개 그룹에만 해당합니다.</p>
+        </header>
+
+        <section class="demos">
+            <article class="demo wide" data-demo="subvisual">
+                <div class="demo-head">
+                    <h2>서브비주얼 진입 (서브 페이지 공통) <span class="badge must">추천</span></h2>
+                    <p>배경 사진이 살짝 줌아웃되면서 제목 글자가 차례로 올라오고, 짧은 선이 그려진 뒤 설명이 나타납니다. 지금은 숨겨져 있는 설명 문구(message)도 함께 보여 주는 안입니다.</p>
+                </div>
+                <div class="stage" style="min-height:300px">
+                    <div class="sub-visual">
+                        <div class="bg"></div>
+                        <div class="inner">
+                            <h3 data-split="ch">회사연혁</h3>
+                            <span class="rule"></span>
+                            <p>끊임없는 도전과 혁신으로 배관 산업의 역사를 써 내려갑니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-foot"><code>약 1.5초 · 배경 줌아웃 + 44 스플릿 레터 + 라인 드로우</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo" data-demo="timeline">
+                <div class="demo-head">
+                    <h2>연혁 타임라인 <span class="badge rec">권장</span></h2>
+                    <p>세로선이 위에서부터 그려지고, 연도 점이 톡 찍히면서 항목이 하나씩 들어옵니다. 실제 페이지에서는 연도 묶음마다 화면에 들어올 때 재생합니다.</p>
+                </div>
+                <div class="stage stage-pad" style="background:#fff">
+                    <ul class="timeline" data-stagger>
+                        <li><span class="year">2019</span><p>아산 제 2공장 설립</p></li>
+                        <li><span class="year">2018</span><p>아산공장으로 이전 등록</p></li>
+                        <li><span class="year">2014</span><p>1,000만불 수출의 탑 수상</p></li>
+                        <li><span class="year">2011</span><p>아르헨티나 가스 EF 이음관 인증서 획득</p></li>
+                        <li><span class="year">2010</span><p>EF 이음관 TUV 인증서 획득</p></li>
+                    </ul>
+                </div>
+                <div class="demo-foot"><code>라인 드로우 scaleY + 항목 스태거 + 점 팝</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo" data-demo="ceo">
+                <div class="demo-head">
+                    <h2>CEO 인사말 핵심 문구 <span class="badge opt">선택</span></h2>
+                    <p>긴 인사말 가운데 꼭 읽혀야 할 문장 한두 개에만 형광펜이 그어집니다. 여러 곳에 쓰면 효과가 사라지므로 페이지당 두 곳까지만 권장합니다.</p>
+                </div>
+                <div class="stage stage-pad" style="background:#fff">
+                    <div class="greeting">
+                        <img src="../img/about/greeting_img_01.jpg" alt="">
+                        <div>
+                            <h4>고객과의 약속을 지키는 기업</h4>
+                            <p>대연은 가스용·수도용 PE 배관 부속을 만들어 왔습니다. <span class="marker">고객과의 약속을 최우선으로 생각하며</span> 축적된 기술과 경험으로 제품을 생산합니다. 앞으로도 <span class="marker">안전하고 완벽한 제품만을 고집하는 기업</span>이 되도록 노력하겠습니다.</p>
+                            <p class="sign">대표이사 김영식</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-foot"><code>50 마커 하이라이트 800ms</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="assets/samples.js"></script>
+</body>
+</html>

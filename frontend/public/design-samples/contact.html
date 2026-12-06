@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>고객지원 추천안 | 대연 모션 샘플</title>
+    <link rel="stylesheet" href="assets/samples.css">
+    <style>
+        .stage.white { background: #fff; }
+
+        /* ---------- 1. 지도 스켈레톤 ---------- */
+        .map {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #e9edf2;
+        }
+
+        .map .skeleton {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: #e9edf2;
+            transition: opacity 300ms var(--ease-out);
+        }
+
+        .map .skeleton::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.6) 50%, transparent 70%);
+            transform: translateX(-100%);
+            animation: shimmer 1.3s linear infinite;
+        }
+
+        .map .skeleton span {
+            position: relative;
+            z-index: 1;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @keyframes shimmer { to { transform: translateX(100%); } }
+
+        .map .loaded {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 46%, var(--navy) 0 7px, transparent 8px),
+                linear-gradient(rgb(0 52 102 / 0.06), rgb(0 52 102 / 0.06)),
+                url("../img/about/visual_about.jpg") center / cover;
+            opacity: 0;
+            transition: opacity 400ms var(--ease-out);
+        }
+
+        .map.ready .skeleton { opacity: 0; }
+        .map.ready .skeleton::after { animation: none; }
+        .map.ready .loaded { opacity: 1; }
+
+        .map-note {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ---------- 2. 연락처 복사 + 토스트 ---------- */
+        .contacts {
+            display: grid;
+            gap: 8px;
+        }
+
+        .contact-row {
+            display: grid;
+            grid-template-columns: 56px 1fr auto;
+            align-items: center;
+            gap: 12px;
+            min-height: 52px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out), transform 100ms var(--ease-out);
+        }
+
+        .contact-row:hover { border-color: var(--navy); background: #f6f9fd; }
+        .contact-row:active { transform: scale(0.99); }
+
+        .contact-row .k { color: var(--muted); font-size: 13px; font-weight: 700; }
+        .contact-row .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+        .contact-row .act { color: var(--navy); font-size: 12px; font-weight: 700; }
+
+        .toast {
+            position: absolute;
+            left: 50%;
+            bottom: 18px;
+            z-index: 4;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: var(--navy-ink);
+            color: #fff;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translate(-50%, 12px);
+            transition: opacity 180ms var(--ease-in), transform 180ms var(--ease-in);
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+            transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+        }
+
+        /* ---------- 3. 카탈로그 PDF 카드 ---------- */
+        .pdfs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 560px) {
+            .pdfs { grid-template-columns: 1fr; }
+        }
+
+        .pdf {
+            display: grid;
+            gap: 4px;
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            text-decoration: none;
+            transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out), border-color 250ms var(--ease-out);
+        }
+
+        .pdf:hover,
+        .pdf:focus-visible {
+            transform: translateY(-3px);
+            border-color: var(--navy);
+            box-shadow: 0 12px 26px rgb(0 52 102 / 0.12);
+        }
+
+        .pdf small { color: var(--muted); font-size: 12px; font-weight: 700; }
+        .pdf b { font-size: 16px; }
+
+        .pdf .dl {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .pdf .arrow {
+            display: inline-block;
+            transition: transform 250ms var(--ease-out);
+        }
+
+        .pdf:hover .arrow,
+        .pdf:focus-visible .arrow { animation: nudge 900ms var(--ease-out) infinite; }
+
+        @keyframes nudge {
+            0%, 100% { transform: translateY(0); }
+            40% { transform: translateY(3px); }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="topbar-brand" href="index.html">DAEYOUN</a>
+            <nav aria-label="샘플 목록">
+                <a href="index.html">개요</a>
+                <a href="splash.html">스플래시</a>
+                <a href="home.html">홈</a>
+                <a href="about.html">회사소개</a>
+                <a href="product.html">제품</a>
+                <a href="tech.html">기술</a>
+                <a href="contact.html">고객지원</a>
+                <a href="chatbot.html">챗봇</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <h1>고객지원 추천안</h1>
+            <p>문의안내·찾아오시는 길·카다로그 화면은 연락처와 자료를 빨리 가져가는 곳입니다. 기다림과 복사 같은 작은 행동에 피드백을 주는 데 집중했습니다.</p>
+        </header>
+
+        <section class="demos">
+            <article class="demo" data-demo="map">
+                <div class="demo-head">
+                    <h2>지도 로딩 스켈레톤 <span class="badge must">추천</span></h2>
+                    <p>카카오 지도는 SDK를 받은 뒤에 그려져서 잠깐 빈칸이 보입니다. 그동안 같은 크기의 회색 판 위로 빛이 지나가게 하고, 지도가 준비되면 부드럽게 바꿉니다. 홈 하단과 찾아오시는 길 두 곳에 쓰입니다.</p>
+                </div>
+                <div class="stage white stage-pad">
+                    <div class="map" aria-busy="true">
+                        <div class="skeleton"><span>지도를 불러오는 중</span></div>
+                        <div class="loaded" role="img" aria-label="본사 위치 지도 (샘플 이미지)"></div>
+                    </div>
+                    <p class="map-note">샘플에서는 1.8초 뒤 준비된 것으로 가정합니다. 지도 자리에는 임시 사진을 넣었습니다.</p>
+                </div>
+                <div class="demo-foot"><code>02 스켈레톤 + 03 시머 1.3초 주기</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo" data-demo="contacts">
+                <div class="demo-head">
+                    <h2>연락처 복사 + 토스트 <span class="badge rec">권장</span></h2>
+                    <p>PC에서는 전화·팩스·이메일을 누르면 복사되고 아래에 짧은 알림이 뜹니다. 모바일에서는 전화는 바로 걸기, 이메일은 메일 앱 열기로 동작하게 합니다.</p>
+                </div>
+                <div class="stage white stage-pad">
+                    <div class="contacts">
+                        <button class="contact-row" type="button" data-copy="041-546-9966"><span class="k">Tel</span><span class="v">041-546-9966</span><span class="act">복사</span></button>
+                        <button class="contact-row" type="button" data-copy="041-546-9965"><span class="k">Fax</span><span class="v">041-546-9965/9923</span><span class="act">복사</span></button>
+                        <button class="contact-row" type="button" data-copy="충남 아산시 도고면 도송로 23(오암리)"><span class="k">주소</span><span class="v">충남 아산시 도고면 도송로 23</span><span class="act">복사</span></button>
+                    </div>
+                    <div class="toast" role="status" aria-live="polite"></div>
+                </div>
+                <div class="demo-foot"><code>22 토스트 250ms 등장 · 2초 유지</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo wide" data-demo="pdf">
+                <div class="demo-head">
+                    <h2>카다로그·승인원 다운로드 카드 <span class="badge opt">선택</span></h2>
+                    <p>마우스를 올리거나 키보드로 이동하면 카드가 살짝 뜨고, 다운로드 화살표가 아래로 톡톡 움직여 받을 수 있는 자료임을 알려 줍니다.</p>
+                </div>
+                <div class="stage white stage-pad" style="min-height:0">
+                    <div class="pdfs" data-stagger>
+                        <a class="pdf reveal-item" href="#"><small>PDF</small><b>대연 제품 카다로그</b><span class="dl">다운로드 <span class="arrow" aria-hidden="true">↓</span></span></a>
+                        <a class="pdf reveal-item" href="#"><small>PDF</small><b>제품 승인원 (2021)</b><span class="dl">다운로드 <span class="arrow" aria-hidden="true">↓</span></span></a>
+                    </div>
+                </div>
+                <div class="demo-foot"><code>호버 리프트 250ms + 화살표 넛지</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="assets/samples.js"></script>
+    <script>
+        (function () {
+            var P = window.DemoPlayers;
+
+            P.map = function (demo) {
+                var map = demo.querySelector(".map");
+                clearTimeout(demo._t);
+                map.classList.remove("ready");
+                map.setAttribute("aria-busy", "true");
+                demo._t = setTimeout(function () {
+                    map.classList.add("ready");
+                    map.setAttribute("aria-busy", "false");
+                }, 1800);
+            };
+
+            var toastTimer = null;
+            function toast(stage, msg) {
+                var el = stage.querySelector(".toast");
+                el.textContent = msg;
+                el.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
+            }
+
+            document.querySelectorAll(".contact-row").forEach(function (row) {
+                row.addEventListener("click", function () {
+                    var text = row.dataset.copy;
+                    var stage = row.closest(".stage");
+                    var label = row.querySelector(".k").textContent;
+                    var done = function () { toast(stage, label + " 정보를 복사했습니다"); };
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(text).then(done, function () { toast(stage, "복사하지 못했습니다. 직접 선택해 주세요"); });
+                    } else {
+                        done();
+                    }
+                });
+            });
+
+            P.contacts = function (demo) {
+                toast(demo.querySelector(".stage"), "연락처를 누르면 복사됩니다");
+            };
+
+            document.querySelectorAll(".pdf").forEach(function (a) {
+                a.addEventListener("click", function (e) { e.preventDefault(); });
+            });
+        })();
+    </script>
+</body>
+</html>

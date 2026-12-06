@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>로고 리뉴얼 시안 | 대연</title>
+    <style>
+        :root {
+            --navy: #003466;
+            --navy-deep: #04101f;
+            --pe-yellow: #f2b705;
+            --blue: #2d6fd6;
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --line: #e2e7ee;
+            --text: #141a22;
+            --muted: #5b6573;
+            --radius: 14px;
+            --latin: "Avenir Next", "Futura", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+            --korean: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+            font-family: var(--korean);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            word-break: keep-all;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--navy-deep);
+            color: #fff;
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 1180px;
+            height: 60px;
+            margin: 0 auto;
+            padding: 0 20px;
+            overflow-x: auto;
+        }
+
+        .topbar b { flex: none; letter-spacing: 0.18em; }
+
+        .topbar a {
+            flex: none;
+            padding: 8px 12px;
+            border-radius: 999px;
+            color: rgb(255 255 255 / 0.75);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .topbar a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 48px 20px 96px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: clamp(26px, 3.6vw, 38px);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .lead {
+            margin: 0;
+            max-width: 70ch;
+            color: var(--muted);
+        }
+
+        h2 {
+            margin: 56px 0 14px;
+            font-size: 22px;
+            letter-spacing: -0.01em;
+            scroll-margin-top: 76px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+        }
+
+        /* ---------- 현재 로고 진단 ---------- */
+        .current {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+            gap: 0;
+            overflow: hidden;
+        }
+
+        @media (max-width: 760px) {
+            .current { grid-template-columns: 1fr; }
+        }
+
+        .current .show {
+            display: grid;
+            place-items: center;
+            min-height: 180px;
+            padding: 24px;
+            background: #fff;
+            border-right: 1px solid var(--line);
+        }
+
+        .current .show img { max-width: 100%; height: auto; }
+
+        .current ul {
+            margin: 0;
+            padding: 22px 24px 22px 42px;
+            color: #3a4452;
+            font-size: 15px;
+        }
+
+        .current li + li { margin-top: 8px; }
+
+        /* ---------- 시안 카드 ---------- */
+        .concept { overflow: hidden; }
+
+        .concept-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 10px;
+            padding: 22px 24px 4px;
+        }
+
+        .concept-head h3 {
+            margin: 0;
+            font-size: 19px;
+            letter-spacing: -0.01em;
+        }
+
+        .badge {
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge.must { background: #e3edff; color: #1d4ea8; }
+        .badge.rec { background: #e6f4ec; color: #1d6b42; }
+        .badge.opt { background: #eef0f3; color: #4b5563; }
+
+        .concept > p {
+            margin: 0;
+            padding: 0 24px 18px;
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 80ch;
+        }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            border-top: 1px solid var(--line);
+        }
+
+        @media (max-width: 760px) {
+            .tiles { grid-template-columns: 1fr; }
+        }
+
+        .tile {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 190px;
+            padding: 36px 24px 40px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tile:nth-child(odd) { border-right: 1px solid var(--line); }
+
+        @media (max-width: 760px) {
+            .tile:nth-child(odd) { border-right: 0; }
+        }
+
+        .tile.dark {
+            --fg: #ffffff;
+            --tile-bg: var(--navy-deep);
+            background: var(--navy-deep);
+            color: #fff;
+        }
+
+        .tile.navy {
+            --fg: #ffffff;
+            --tile-bg: var(--navy);
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .tile .cap {
+            position: absolute;
+            left: 14px;
+            bottom: 10px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .tile.dark .cap,
+        .tile.navy .cap { color: rgb(255 255 255 / 0.55); }
+
+        /* ---------- 로크업 ---------- */
+        .lockup {
+            --fg: var(--navy);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55em;
+            color: var(--fg);
+            font-size: 30px;
+        }
+
+        .tile.dark .lockup,
+        .tile.navy .lockup { --fg: #ffffff; }
+
+        .lockup svg.mark {
+            flex: none;
+            width: 1.9em;
+            height: 1.9em;
+        }
+
+        .lockup .words {
+            display: grid;
+            gap: 0.12em;
+            line-height: 1;
+        }
+
+        .ko {
+            font-family: var(--korean);
+            font-size: 1.15em;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .en-sub {
+            font-family: var(--latin);
+            font-size: 0.4em;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            opacity: 0.8;
+        }
+
+        .en {
+            font-family: var(--latin);
+            font-size: 1em;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+        }
+
+        .descriptor {
+            font-family: var(--latin);
+            font-size: max(11px, 0.37em);
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+
+        /* 워드마크형 (시안 C) */
+        .wordmark {
+            --fg: var(--navy);
+            display: inline-grid;
+            justify-items: start;
+            gap: 0.3em;
+            color: var(--fg);
+            font-size: 40px;
+        }
+
+        .tile.dark .wordmark,
+        .tile.navy .wordmark { --fg: #ffffff; }
+
+        .wordmark .row {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--latin);
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            line-height: 1;
+        }
+
+        .wordmark .o {
+            width: 0.8em;
+            height: 0.8em;
+            margin: 0 0.1em 0 0.02em;
+        }
+
+        .wordmark .ko-line {
+            font-family: var(--korean);
+            font-size: 0.36em;
+            font-weight: 700;
+            letter-spacing: 0.5em;
+        }
+
+        /* ---------- 파비콘 크기 ---------- */
+        .sizes {
+            display: flex;
+            align-items: flex-end;
+            gap: 22px;
+        }
+
+        .sizes figure {
+            display: grid;
+            justify-items: center;
+            gap: 8px;
+            margin: 0;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .app-icon {
+            display: grid;
+            place-items: center;
+            border-radius: 22%;
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .app-icon svg { width: 66%; height: 66%; --fg: #fff; }
+
+        .fav {
+            display: grid;
+            place-items: center;
+            color: var(--navy);
+        }
+
+        .fav svg { width: 100%; height: 100%; }
+
+        /* ---------- 미국 페이지 미리보기 ---------- */
+        .us {
+            overflow: hidden;
+        }
+
+        .us-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 16px 28px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .us-header .lockup { font-size: 19px; }
+        .us-header .descriptor { letter-spacing: 0.12em; }
+
+        .us-nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-family: var(--latin);
+            font-size: 14px;
+            font-weight: 600;
+            color: #2b3542;
+        }
+
+        .us-nav .cta {
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: var(--navy);
+            color: #fff;
+        }
+
+        @media (max-width: 760px) {
+            .us-nav span:not(.cta) { display: none; }
+        }
+
+        .us-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            min-height: 320px;
+        }
+
+        @media (max-width: 760px) {
+            .us-hero { grid-template-columns: 1fr; }
+        }
+
+        .us-hero .copy {
+            display: grid;
+            align-content: center;
+            gap: 14px;
+            padding: 36px 28px;
+            background: var(--navy-deep);
+            color: #fff;
+            font-family: var(--latin);
+        }
+
+        .us-hero h3 {
+            margin: 0;
+            font-size: clamp(24px, 3vw, 36px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+        }
+
+        .us-hero p {
+            margin: 0;
+            max-width: 42ch;
+            color: rgb(255 255 255 / 0.75);
+            font-size: 15px;
+        }
+
+        .us-hero .photo {
+            min-height: 220px;
+            background: url("../img/home/banner/visual_banner_01.jpg") center / cover;
+        }
+
+        .us-cert {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 26px;
+            padding: 16px 28px;
+            background: #fff;
+            font-family: var(--latin);
+            font-size: 13px;
+            font-weight: 700;
+            color: #3a4452;
+            letter-spacing: 0.04em;
+        }
+
+        /* ---------- 표 ---------- */
+        .guide {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .guide th,
+        .guide td {
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .guide thead th { background: #eef2f7; }
+        .guide tbody tr + tr td { border-top: 1px solid var(--line); }
+        .table-wrap { overflow-x: auto; }
+
+        .swatches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 20px 24px;
+        }
+
+        .swatch {
+            display: grid;
+            grid-template-columns: 44px auto;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .swatch i {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+        }
+
+        .swatch b { display: block; font-size: 14px; }
+        .swatch code { color: var(--muted); }
+
+        .note {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 심볼 정의: 색은 currentColor(주색)와 --acc(보조색)로 바뀐다 -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <!-- A. 조인트 D: 세로 기둥과 D 곡선 사이를 띄워 '연결부'를, 가운데 원으로 '관의 단면'을 표현 -->
+            <symbol id="mark-a" viewBox="0 0 64 64">
+                <rect x="8" y="10" width="11" height="44" rx="1.5" fill="currentColor"/>
+                <path d="M24 15.5 H33 A16.5 16.5 0 0 1 33 48.5 H24" fill="none" stroke="currentColor" stroke-width="11"/>
+                <circle cx="33" cy="32" r="5.5" style="fill: var(--acc, #f2b705)"/>
+            </symbol>
+
+            <!-- B. 링 & 파이프: 지금 타원 엠블럼을 이어받아, 관(가로 막대)을 감싸는 이음관(링)으로 단순화 -->
+            <symbol id="mark-b" viewBox="0 0 64 64">
+                <rect x="3" y="27" width="58" height="10" rx="5" style="fill: var(--acc, #2d6fd6)"/>
+                <ellipse cx="32" cy="32" rx="16" ry="24" fill="none" stroke="currentColor" stroke-width="7"/>
+                <rect x="43.5" y="27" width="11" height="10" style="fill: var(--acc, #2d6fd6); stroke: var(--tile-bg, #fff); stroke-width: 2"/>
+                <rect x="42" y="28" width="14" height="8" style="fill: var(--acc, #2d6fd6)"/>
+            </symbol>
+
+            <!-- C. 관 단면 O: 두꺼운 관벽 + 얇은 내부 라이너 -->
+            <symbol id="mark-c" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="22"/>
+                <circle cx="50" cy="50" r="19" fill="none" style="stroke: var(--acc, #2d6fd6)" stroke-width="5"/>
+            </symbol>
+            <!-- D. 열린 볼밸브: 볼(원)과 관통 구멍(보어), 관과 나란한 노란 레버 = 열림 상태 -->
+            <symbol id="mark-d" viewBox="0 0 64 64">
+                <path d="M10 36 A22 22 0 1 0 54 36 A22 22 0 1 0 10 36 Z M15 31 H49 V41 H15 Z" fill="currentColor" fill-rule="evenodd"/>
+                <rect x="27" y="7" width="8" height="9" style="fill: var(--acc, #f2b705)"/>
+                <rect x="27" y="4" width="31" height="7" rx="3.5" style="fill: var(--acc, #f2b705)"/>
+            </symbol>
+
+            <!-- E. EF 소켓: 두 관이 만나는 자리를 노란 슬리브가 감싸고, 위로 통전 단자 두 개 -->
+            <symbol id="mark-e" viewBox="0 0 64 64">
+                <rect x="3" y="27" width="58" height="12" rx="2" fill="currentColor"/>
+                <rect x="17" y="19" width="30" height="28" rx="6" style="fill: var(--acc, #f2b705)"/>
+                <rect x="31" y="19" width="2" height="28" fill="currentColor" opacity="0.35"/>
+                <rect x="21" y="10" width="6" height="9" rx="1.5" fill="currentColor"/>
+                <rect x="37" y="10" width="6" height="9" rx="1.5" fill="currentColor"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <b>DAEYOUN</b>
+            <a href="#current">현재 로고</a>
+            <a href="#a">A안</a>
+            <a href="#b">B안</a>
+            <a href="#c">C안</a>
+            <a href="#d">D안</a>
+            <a href="#e">E안</a>
+            <a href="#us">미국 페이지 적용</a>
+            <a href="#guide">해외용 가이드</a>
+        </div>
+    </header>
+
+    <main class="page">
+        <h1>로고 리뉴얼 시안 5종</h1>
+        <p class="lead">국내용(한글 포함)과 미국 등 해외용(영문 전용) 로크업을 한 세트로 제안합니다. 모든 안이 지금 쓰는 네이비(#003466)를 주색으로 이어 가고, 작은 크기(파비콘 16px)에서도 알아볼 수 있는 단순한 심볼을 목표로 했습니다.</p>
+
+        <h2 id="current">현재 로고 진단</h2>
+        <div class="panel current">
+            <div class="show"><img src="../img/home/footer_logo.gif" alt="현재 대연 로고"></div>
+            <ul>
+                <li>타원 엠블럼 안에 DAEYOUN 글자가 작게 들어가 있어, 파비콘이나 모바일 헤더 크기로 줄이면 글자가 뭉개집니다.</li>
+                <li>엠블럼, (주)대연, www.daeyoun.kr 세 요소가 한 이미지로 묶여 있어 상황에 맞게 떼어 쓰기 어렵습니다.</li>
+                <li>한글과 (주) 표기가 들어 있어 미국 페이지에는 그대로 쓸 수 없습니다.</li>
+                <li>GIF·PNG 이미지라 고해상도 화면에서 흐려집니다. 새 로고는 SVG로 두는 것을 권합니다.</li>
+            </ul>
+        </div>
+
+        <!-- ========== A안 ========== -->
+        <h2 id="a">A안. 조인트 D</h2>
+        <article class="panel concept">
+            <div class="concept-head"><h3>대연의 D를 '이음'으로 <span class="badge must">추천</span></h3></div>
+            <p>D의 세로 기둥과 곡선 사이를 살짝 띄워 두 관이 이어지는 부분을 표현하고, 가운데에는 관의 단면을 노란 점으로 넣었습니다. 노란색은 가스용 PE관에 흔히 쓰는 색이라 업계 사람에게는 바로 읽힙니다. 심볼 하나만으로도 파비콘과 앱 아이콘이 됩니다.</p>
+            <div class="tiles">
+                <div class="tile">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-a"/></svg><span class="words"><span class="ko">대연</span><span class="en-sub">DAEYOUN</span></span></span>
+                    <span class="cap">국내용 가로형</span>
+                </div>
+                <div class="tile">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-a"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                    <span class="cap">해외용 가로형</span>
+                </div>
+                <div class="tile dark">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-a"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                    <span class="cap">어두운 배경 (헤더·스플래시)</span>
+                </div>
+                <div class="tile">
+                    <div class="sizes">
+                        <figure><span class="app-icon" style="width:72px;height:72px"><svg aria-hidden="true"><use href="#mark-a"/></svg></span>앱 아이콘</figure>
+                        <figure><span class="fav" style="width:32px;height:32px"><svg aria-hidden="true"><use href="#mark-a"/></svg></span>32px</figure>
+                        <figure><span class="fav" style="width:16px;height:16px"><svg aria-hidden="true"><use href="#mark-a"/></svg></span>16px</figure>
+                    </div>
+                    <span class="cap">작은 크기</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- ========== B안 ========== -->
+        <h2 id="b">B안. 링 &amp; 파이프</h2>
+        <article class="panel concept">
+            <div class="concept-head"><h3>지금 엠블럼을 현대적으로 정리 <span class="badge rec">권장</span></h3></div>
+            <p>지금 로고의 타원 링을 그대로 이어받되, 안의 글자를 빼고 관(파란 막대)을 감싼 이음관 모양으로 바꿨습니다. 오른쪽에서 관이 링 앞을 지나가 입체감이 생깁니다. 기존 거래처에게 익숙한 인상을 지키면서 바꾸고 싶을 때 맞는 안입니다.</p>
+            <div class="tiles">
+                <div class="tile">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-b"/></svg><span class="words"><span class="ko">대연</span><span class="en-sub">DAEYOUN</span></span></span>
+                    <span class="cap">국내용 가로형</span>
+                </div>
+                <div class="tile">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-b"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                    <span class="cap">해외용 가로형</span>
+                </div>
+                <div class="tile navy" style="--acc: #7eb3ff">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-b"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                    <span class="cap">네이비 배경</span>
+                </div>
+                <div class="tile">
+                    <div class="sizes">
+                        <figure><span class="app-icon" style="width:72px;height:72px;--acc:#7eb3ff;--tile-bg:#003466"><svg aria-hidden="true"><use href="#mark-b"/></svg></span>앱 아이콘</figure>
+                        <figure><span class="fav" style="width:32px;height:32px"><svg aria-hidden="true"><use href="#mark-b"/></svg></span>32px</figure>
+                        <figure><span class="fav" style="width:16px;height:16px"><svg aria-hidden="true"><use href="#mark-b"/></svg></span>16px</figure>
+                    </div>
+                    <span class="cap">작은 크기</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- ========== C안 ========== -->
+        <h2 id="c">C안. 관 단면 워드마크</h2>
+        <article class="panel concept">
+            <div class="concept-head"><h3>심볼 없이 글자로만 <span class="badge opt">선택</span></h3></div>
+            <p>DAEYOUN의 O를 관의 단면(두꺼운 관벽과 내부 라이너)으로 바꾼 글자형 로고입니다. 가장 간결하고 해외에서 회사 이름을 빨리 기억시키기 좋습니다. 다만 파비콘에는 O 하나만 떼어 써야 해서 심볼의 힘은 A안보다 약합니다.</p>
+            <div class="tiles">
+                <div class="tile">
+                    <span class="wordmark"><span class="row">DAEY<svg class="o" aria-hidden="true"><use href="#mark-c"/></svg>UN</span><span class="ko-line">주식회사 대연</span></span>
+                    <span class="cap">국내용</span>
+                </div>
+                <div class="tile">
+                    <span class="wordmark"><span class="row">DAEY<svg class="o" aria-hidden="true"><use href="#mark-c"/></svg>UN</span><span class="descriptor" style="font-size:0.3em">PE Valves &amp; Fittings</span></span>
+                    <span class="cap">해외용</span>
+                </div>
+                <div class="tile dark" style="--acc: #7eb3ff">
+                    <span class="wordmark"><span class="row">DAEY<svg class="o" aria-hidden="true"><use href="#mark-c"/></svg>UN</span><span class="descriptor" style="font-size:0.3em">PE Valves &amp; Fittings</span></span>
+                    <span class="cap">어두운 배경</span>
+                </div>
+                <div class="tile">
+                    <div class="sizes">
+                        <figure><span class="app-icon" style="width:72px;height:72px;--acc:#7eb3ff"><svg aria-hidden="true"><use href="#mark-c"/></svg></span>앱 아이콘</figure>
+                        <figure><span class="fav" style="width:32px;height:32px"><svg aria-hidden="true"><use href="#mark-c"/></svg></span>32px</figure>
+                        <figure><span class="fav" style="width:16px;height:16px"><svg aria-hidden="true"><use href="#mark-c"/></svg></span>16px</figure>
+                    </div>
+                    <span class="cap">작은 크기</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- ========== D안 ========== -->
+        <h2 id="d">D안. 열린 볼밸브</h2>
+        <article class="panel concept">
+            <div class="concept-head"><h3>주력 제품을 그대로 심볼로 <span class="badge rec">권장</span></h3></div>
+            <p>대연의 주력인 PE 볼밸브를 정면에서 본 모양입니다. 둥근 볼 가운데 관이 지나는 구멍을 뚫고, 레버를 관과 나란히 둬 "열린 밸브"를 표현했습니다. 밸브를 아는 사람에게는 한눈에 읽히고, 모르는 사람에게도 원과 가로선만 남는 단순한 모양이라 16px에서도 형태가 유지됩니다.</p>
+            <div class="tiles">
+                <div class="tile">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-d"/></svg><span class="words"><span class="ko">대연</span><span class="en-sub">DAEYOUN</span></span></span>
+                    <span class="cap">국내용 가로형</span>
+                </div>
+                <div class="tile">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-d"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                    <span class="cap">해외용 가로형</span>
+                </div>
+                <div class="tile dark">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-d"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                    <span class="cap">어두운 배경 (헤더·스플래시)</span>
+                </div>
+                <div class="tile">
+                    <div class="sizes">
+                        <figure><span class="app-icon" style="width:72px;height:72px"><svg aria-hidden="true"><use href="#mark-d"/></svg></span>앱 아이콘</figure>
+                        <figure><span class="fav" style="width:32px;height:32px"><svg aria-hidden="true"><use href="#mark-d"/></svg></span>32px</figure>
+                        <figure><span class="fav" style="width:16px;height:16px"><svg aria-hidden="true"><use href="#mark-d"/></svg></span>16px</figure>
+                    </div>
+                    <span class="cap">작은 크기</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- ========== E안 ========== -->
+        <h2 id="e">E안. EF 소켓</h2>
+        <article class="panel concept">
+            <div class="concept-head"><h3>이음관의 연결 순간을 심볼로 <span class="badge opt">선택</span></h3></div>
+            <p>두 관이 맞닿는 자리를 노란 슬리브(EF 이음관)가 감싸고, 위로 통전 단자 두 개가 올라온 모양입니다. 대연의 또 다른 주력인 EF 이음관과 "잇는다"는 뜻을 함께 담았습니다. 가운데 옅은 선이 두 관의 경계입니다. 작게 줄이면 십자 모양으로 보여 다른 회사 로고와 헷갈릴 일이 적습니다.</p>
+            <div class="tiles">
+                <div class="tile">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-e"/></svg><span class="words"><span class="ko">대연</span><span class="en-sub">DAEYOUN</span></span></span>
+                    <span class="cap">국내용 가로형</span>
+                </div>
+                <div class="tile">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-e"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                    <span class="cap">해외용 가로형</span>
+                </div>
+                <div class="tile dark">
+                    <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-e"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                    <span class="cap">어두운 배경 (헤더·스플래시)</span>
+                </div>
+                <div class="tile">
+                    <div class="sizes">
+                        <figure><span class="app-icon" style="width:72px;height:72px"><svg aria-hidden="true"><use href="#mark-e"/></svg></span>앱 아이콘</figure>
+                        <figure><span class="fav" style="width:32px;height:32px"><svg aria-hidden="true"><use href="#mark-e"/></svg></span>32px</figure>
+                        <figure><span class="fav" style="width:16px;height:16px"><svg aria-hidden="true"><use href="#mark-e"/></svg></span>16px</figure>
+                    </div>
+                    <span class="cap">작은 크기</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- ========== 미국 페이지 적용 ========== -->
+        <h2 id="us">미국 페이지에 적용한 모습 (A안)</h2>
+        <div class="panel us">
+            <div class="us-header">
+                <span class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark-a"/></svg><span class="words"><span class="en">DAEYOUN</span><span class="descriptor">PE Valves &amp; Fittings</span></span></span>
+                <nav class="us-nav" aria-label="미국 페이지 메뉴 예시"><span>Products</span><span>Certifications</span><span>Company</span><span class="cta">Request a Quote</span></nav>
+            </div>
+            <div class="us-hero">
+                <div class="copy">
+                    <h3>PE ball valves and electrofusion fittings for gas and water lines</h3>
+                    <p>Designed, molded and tested in-house in Asan, Korea. Certified to ASTM and EN standards.</p>
+                </div>
+                <div class="photo" role="img" aria-label="대연 아산 공장 전경"></div>
+            </div>
+            <div class="us-cert"><span>ASTM</span><span>ASME B16.40</span><span>EN 1555</span><span>ISO 9001</span><span>ISO 14001</span><span>CE</span></div>
+        </div>
+        <p class="note">미국 페이지 문구는 로고가 실제 화면에서 어떻게 보이는지 확인하기 위한 예시입니다. 인증 목록은 인증서 페이지에 있는 항목에서 골랐습니다.</p>
+
+        <!-- ========== 해외용 가이드 ========== -->
+        <h2 id="guide">해외용 로고 사용 가이드</h2>
+        <div class="panel table-wrap">
+            <table class="guide">
+                <thead>
+                    <tr><th>항목</th><th>국내용</th><th>해외용 (미국 등)</th><th>이유</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>회사명</td><td>대연 + DAEYOUN 보조</td><td>DAEYOUN만</td><td>한글은 해외 사용자가 읽지 못하고, 로고 폭만 늘어납니다.</td></tr>
+                    <tr><td>(주) 표기</td><td>로고에서 빼고 푸터에 표기</td><td>로고에서 빼고 푸터에 DAEYOUN Co., Ltd.</td><td>법인 표기는 로고가 아니라 회사 정보 영역에 두는 것이 일반적입니다.</td></tr>
+                    <tr><td>업종 설명</td><td>필요 없음</td><td>PE Valves &amp; Fittings</td><td>해외에서는 회사 이름만으로 무엇을 만드는지 알 수 없어서, 처음 보는 바이어에게 업종을 바로 알려 줍니다.</td></tr>
+                    <tr><td>도메인</td><td>로고에서 빼기</td><td>로고에서 빼기</td><td>주소는 헤더·푸터·명함에 따로 둡니다.</td></tr>
+                    <tr><td>파일 형식</td><td colspan="2">SVG (웹), PDF·AI (인쇄), PNG 512px (SNS·메일 서명)</td><td>고해상도 화면과 인쇄에서 흐려지지 않습니다.</td></tr>
+                    <tr><td>최소 크기</td><td colspan="2">가로형 120px 이상, 심볼 단독 16px 이상</td><td>이보다 작으면 설명 문구와 심볼 디테일이 뭉개집니다.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>색 구성</h2>
+        <div class="panel swatches">
+            <span class="swatch"><i style="background:#003466"></i><span><b>Daeyoun Navy</b><code>#003466 · 주색 (현재 색 유지)</code></span></span>
+            <span class="swatch"><i style="background:#04101f"></i><span><b>Deep Navy</b><code>#04101f · 어두운 배경</code></span></span>
+            <span class="swatch"><i style="background:#f2b705"></i><span><b>PE Yellow</b><code>#f2b705 · A안 보조색</code></span></span>
+            <span class="swatch"><i style="background:#2d6fd6"></i><span><b>Line Blue</b><code>#2d6fd6 · B·C안 보조색</code></span></span>
+        </div>
+        <p class="note">이 시안은 방향을 고르기 위한 것입니다. 글자는 시스템 글꼴(Avenir Next 등)로 그려서 컴퓨터마다 조금 다르게 보일 수 있습니다. 확정되면 디자이너가 글자를 윤곽선으로 다듬고, 쓰기 전에 상표 등록 여부(국내 KIPRIS, 미국 USPTO)를 확인해야 합니다.</p>
+    </main>
+</body>
+</html>

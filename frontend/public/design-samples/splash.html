@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>스플래시 추천안 | 대연 모션 샘플</title>
+    <link rel="stylesheet" href="assets/samples.css">
+    <style>
+        /* 스플래시 뒤에 깔린 홈 메인 비주얼 축소판 */
+        .mock-hero {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-content: center;
+            padding: 0 24px;
+            background: linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)), url("../img/home/banner/visual_banner_01.jpg") center / cover;
+            color: #fff;
+            text-align: center;
+        }
+
+        .mock-hero h3 {
+            margin: 0 0 8px;
+            font-size: clamp(22px, 3.4vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .mock-hero p {
+            margin: 0;
+            font-size: clamp(12px, 1.3vw, 15px);
+            opacity: 0.8;
+        }
+
+        .mock-hero .w {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(6px);
+        }
+
+        .splash {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            background: var(--navy-deep);
+            color: #fff;
+        }
+
+        .splash-inner {
+            display: grid;
+            justify-items: center;
+            gap: 14px;
+            text-align: center;
+        }
+
+        .brand {
+            margin: 0;
+            font-size: clamp(30px, 5.4vw, 60px);
+            font-weight: 900;
+            letter-spacing: 0.22em;
+            line-height: 1;
+            /* letter-spacing 끝 여백 보정 */
+            margin-right: -0.22em;
+        }
+
+        .tagline {
+            margin: 0;
+            font-size: clamp(11px, 1.2vw, 14px);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: rgb(255 255 255 / 0.6);
+        }
+
+        .skip {
+            position: absolute;
+            right: 16px;
+            bottom: 14px;
+            z-index: 3;
+            padding: 6px 12px;
+            border: 1px solid rgb(255 255 255 / 0.25);
+            border-radius: 999px;
+            background: transparent;
+            color: rgb(255 255 255 / 0.75);
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0;
+        }
+
+        .is-play .skip { animation: fade 300ms var(--ease-out) 400ms forwards, fade-out 200ms var(--ease-in) var(--end) forwards; }
+
+        @keyframes fade-out { to { opacity: 0; visibility: hidden; } }
+        @keyframes blur-in { to { opacity: 1; filter: blur(0); transform: none; } }
+
+        /* ========== A. 이음 연결 ========== */
+        .opt-a { --end: 2300ms; }
+
+        .pipe {
+            position: absolute;
+            top: 50%;
+            height: 6px;
+            width: 50%;
+            margin-top: -3px;
+            background: linear-gradient(180deg, #8ea0b6, var(--silver) 40%, #6f8299);
+            transform: scaleX(0);
+        }
+
+        .pipe.l { left: 0; transform-origin: left center; border-radius: 0 3px 3px 0; }
+        .pipe.r { right: 0; transform-origin: right center; border-radius: 3px 0 0 3px; }
+
+        .joint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 46px;
+            height: 46px;
+            margin: -23px 0 0 -23px;
+            border: 3px solid var(--accent-soft);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        .opt-a .brand .ch,
+        .opt-a .logo {
+            opacity: 0;
+            transform: translateY(0.4em);
+        }
+
+        .opt-a .tagline {
+            opacity: 0;
+            filter: blur(8px);
+        }
+
+        .opt-a.is-play .pipe { animation: pipe-in 620ms var(--ease-expo) forwards, pipe-out 300ms var(--ease-in) 1000ms forwards; }
+        .opt-a.is-play .joint { animation: joint 520ms var(--ease-pop) 560ms forwards, pipe-out 300ms var(--ease-in) 1000ms forwards; }
+        .opt-a.is-play .logo { animation: rise 600ms var(--ease-expo) 1050ms forwards; }
+        .opt-a.is-play .brand .ch { animation: rise 560ms var(--ease-expo) forwards; animation-delay: calc(1150ms + var(--i) * 45ms); }
+        .opt-a.is-play .tagline { animation: blur-in 700ms var(--ease-out) 1550ms forwards; }
+        .opt-a.is-play .splash { animation: fade-out 500ms var(--ease-in) var(--end) forwards; }
+        .opt-a.is-play .mock-hero .w { animation: blur-in 700ms var(--ease-out) forwards; animation-delay: calc(2550ms + var(--i) * 90ms); }
+
+        @keyframes pipe-in { to { transform: scaleX(1); } }
+        @keyframes pipe-out { to { opacity: 0; } }
+        @keyframes joint {
+            0% { opacity: 0; transform: scale(0.4); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .logo {
+            height: 34px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        /* ========== B. 실버 스윕 ========== */
+        .opt-b { --end: 2200ms; }
+
+        .opt-b .brand {
+            background: linear-gradient(120deg, #9aa7b8 0 38%, var(--silver) 45%, var(--silver-core) 50%, var(--silver) 55%, #9aa7b8 62% 100%);
+            background-size: 260% 100%;
+            background-position: 100% 0;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0;
+        }
+
+        .bar {
+            width: 160px;
+            height: 2px;
+            margin-top: 18px;
+            background: rgb(255 255 255 / 0.12);
+            overflow: hidden;
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: rgb(255 255 255 / 0.75);
+            transform: scaleX(0);
+            transform-origin: left center;
+        }
+
+        .opt-b .tagline { opacity: 0; }
+
+        .opt-b.is-play .brand { animation: fade 400ms var(--ease-out) 100ms forwards, sweep 1300ms cubic-bezier(0.45, 0, 0.55, 1) 450ms forwards; }
+        .opt-b.is-play .tagline { animation: fade 500ms var(--ease-out) 900ms forwards; }
+        .opt-b.is-play .bar i { animation: fill 1900ms cubic-bezier(0.4, 0, 0.2, 1) 200ms forwards; }
+        .opt-b.is-play .splash { animation: slide-up 650ms cubic-bezier(0.7, 0, 0.2, 1) var(--end) forwards; }
+        .opt-b.is-play .mock-hero .w { animation: blur-in 700ms var(--ease-out) forwards; animation-delay: calc(2500ms + var(--i) * 90ms); }
+
+        @keyframes sweep { to { background-position: 0 0; } }
+        @keyframes fill { to { transform: scaleX(1); } }
+        @keyframes slide-up { to { transform: translateY(-100%); } }
+
+        /* ========== C. 커튼 오픈 ========== */
+        .opt-c { --end: 2000ms; }
+
+        .opt-c .splash { background: transparent; }
+
+        .curtain {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 50.5%;
+            background: var(--navy-deep);
+        }
+
+        .curtain.top { top: 0; }
+        .curtain.bottom { bottom: 0; }
+
+        .opt-c .splash-inner { position: relative; }
+
+        .opt-c .brand { perspective: 500px; }
+
+        .opt-c .brand .ch {
+            opacity: 0;
+            transform: rotateX(-90deg);
+            transform-origin: 50% 100%;
+        }
+
+        .opt-c .tagline { opacity: 0; }
+
+        .opt-c .mock-hero { transform: scale(1.08); }
+
+        .opt-c.is-play .brand .ch { animation: flip-in 520ms var(--ease-out) forwards; animation-delay: calc(150ms + var(--i) * 60ms); }
+        .opt-c.is-play .tagline { animation: fade 500ms var(--ease-out) 800ms forwards; }
+        .opt-c.is-play .splash-inner { animation: fade-out 300ms var(--ease-in) 1750ms forwards; }
+        .opt-c.is-play .curtain.top { animation: curtain-up 800ms cubic-bezier(0.7, 0, 0.2, 1) var(--end) forwards; }
+        .opt-c.is-play .curtain.bottom { animation: curtain-down 800ms cubic-bezier(0.7, 0, 0.2, 1) var(--end) forwards; }
+        .opt-c.is-play .mock-hero { animation: settle 1400ms var(--ease-expo) var(--end) forwards; }
+        .opt-c.is-play .mock-hero .w { animation: blur-in 700ms var(--ease-out) forwards; animation-delay: calc(2450ms + var(--i) * 90ms); }
+
+        @keyframes flip-in { to { opacity: 1; transform: rotateX(0); } }
+        @keyframes curtain-up { to { transform: translateY(-100%); } }
+        @keyframes curtain-down { to { transform: translateY(100%); } }
+        @keyframes settle { to { transform: scale(1); } }
+
+        /* 건너뛰기 누르면 즉시 끝 상태로 */
+        .demo.is-skipped .splash,
+        .demo.is-skipped .curtain,
+        .demo.is-skipped .skip { display: none; }
+        .demo.is-skipped .mock-hero { transform: none; animation: none; }
+        .demo.is-skipped .mock-hero .w { opacity: 1; filter: none; transform: none; animation: none; }
+
+        .notes {
+            margin-top: 40px;
+            padding: 22px 24px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+        }
+
+        .notes h2 { margin: 0 0 10px; font-size: 18px; }
+        .notes ul { margin: 0; padding-left: 20px; color: var(--muted); }
+        .notes li + li { margin-top: 6px; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="topbar-brand" href="index.html">DAEYOUN</a>
+            <nav aria-label="샘플 목록">
+                <a href="index.html">개요</a>
+                <a href="splash.html">스플래시</a>
+                <a href="home.html">홈</a>
+                <a href="about.html">회사소개</a>
+                <a href="product.html">제품</a>
+                <a href="tech.html">기술</a>
+                <a href="contact.html">고객지원</a>
+                <a href="chatbot.html">챗봇</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <h1>홈 진입 스플래시 추천안 3종</h1>
+            <p>지금 스플래시는 약 3.7초 동안 로고, 글자, 진행 바가 차례로 나옵니다. 아래 세 안은 모두 2.5초 안팎에서 끝나고, 스플래시가 걷힌 뒤 메인 비주얼 제목이 블러 리빌로 이어지도록 맞췄습니다. 오른쪽 아래 건너뛰기를 누르면 바로 메인으로 넘어갑니다.</p>
+        </header>
+
+        <section class="demos">
+            <article class="demo wide opt-a" data-demo="splash">
+                <div class="demo-head">
+                    <h2>A안. 이음 연결 <span class="badge must">추천</span></h2>
+                    <p>양쪽에서 들어온 배관이 가운데서 만나고, 이음 링이 톡 맞물린 뒤 로고가 올라옵니다. "Connecting the World" 슬로건과 EF 이음관 제품을 한 장면으로 보여 줍니다.</p>
+                </div>
+                <div class="stage ratio">
+                    <div class="mock-hero"><h3 data-split="word">Connecting the World</h3><p>대연은 안전과 혁신, 신뢰를 통해 세상을 이어줍니다.</p></div>
+                    <div class="splash">
+                        <span class="pipe l"></span><span class="pipe r"></span><span class="joint"></span>
+                        <div class="splash-inner">
+                            <img class="logo" src="../img/home/logo.png" alt="">
+                            <p class="brand" data-split="ch">DAEYOUN</p>
+                            <p class="tagline">Connecting the World</p>
+                        </div>
+                    </div>
+                    <button class="skip" type="button">건너뛰기</button>
+                </div>
+                <div class="demo-foot"><code>약 2.8초 · scaleX 라인 + 팝(43) + 44 스플릿 레터 + 46 블러 리빌</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo opt-b" data-demo="splash">
+                <div class="demo-head">
+                    <h2>B안. 실버 스윕 <span class="badge rec">무난</span></h2>
+                    <p>워드마크 위로 금속 광택 같은 빛이 한 번 지나가고, 진행 바가 다 차면 화면이 위로 걷힙니다. 지금 구성과 가장 비슷해서 바꾸는 부담이 적습니다.</p>
+                </div>
+                <div class="stage ratio">
+                    <div class="mock-hero"><h3 data-split="word">Connecting the World</h3><p>대연은 안전과 혁신, 신뢰를 통해 세상을 이어줍니다.</p></div>
+                    <div class="splash">
+                        <div class="splash-inner">
+                            <p class="brand">DAEYOUN</p>
+                            <p class="tagline">Connecting the World</p>
+                            <div class="bar" role="progressbar" aria-label="불러오는 중" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+                        </div>
+                    </div>
+                    <button class="skip" type="button">건너뛰기</button>
+                </div>
+                <div class="demo-foot"><code>약 2.9초 · 45 그라데이션 스윕 + 13 진행 바</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo opt-c" data-demo="splash">
+                <div class="demo-head">
+                    <h2>C안. 커튼 오픈 <span class="badge opt">선택</span></h2>
+                    <p>글자가 바닥에서 세워지듯 나타난 뒤, 화면이 위아래로 갈라지며 메인 비주얼이 살짝 줌아웃되어 드러납니다. 가장 힘 있는 안이지만 움직임도 가장 큽니다.</p>
+                </div>
+                <div class="stage ratio">
+                    <div class="mock-hero"><h3 data-split="word">Connecting the World</h3><p>대연은 안전과 혁신, 신뢰를 통해 세상을 이어줍니다.</p></div>
+                    <div class="splash">
+                        <span class="curtain top"></span><span class="curtain bottom"></span>
+                        <div class="splash-inner">
+                            <p class="brand" data-split="ch">DAEYOUN</p>
+                            <p class="tagline">Connecting the World</p>
+                        </div>
+                    </div>
+                    <button class="skip" type="button">건너뛰기</button>
+                </div>
+                <div class="demo-foot"><code>약 2.8초 · 48 3D 플립 + 커튼 리빌</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+        </section>
+
+        <section class="notes">
+            <h2>세 안 공통으로 같이 바꾸면 좋은 점</h2>
+            <ul>
+                <li>전체 길이를 3.7초에서 2.5초 안팎으로 줄이고, 건너뛰기 버튼을 둡니다. 처음 방문자도 오래 기다리지 않게 합니다.</li>
+                <li>지금처럼 세션당 한 번만 보여 줍니다(sessionStorage 유지). 서브 페이지로 바로 들어온 경우에는 띄우지 않는 것을 권장합니다.</li>
+                <li>시스템에서 동작 줄이기를 켠 사용자에게는 스플래시 없이 바로 메인을 보여 줍니다.</li>
+                <li>스플래시가 걷힌 직후 메인 비주얼 제목이 블러 리빌로 이어져야, 두 장면이 따로 노는 느낌이 없어집니다.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="assets/samples.js"></script>
+    <script>
+        document.querySelectorAll(".skip").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                btn.closest(".demo").classList.add("is-skipped");
+            });
+        });
+        window.DemoPlayers.splash = function (demo) {
+            demo.classList.remove("is-skipped");
+        };
+    </script>
+</body>
+</html>

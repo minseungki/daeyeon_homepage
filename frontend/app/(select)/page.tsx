@@ -5,7 +5,7 @@ export default function SelectPage() {
     return (
         <>
             <link rel="stylesheet" href={stylesheet("select.css")}/>
-            {/* 상단 헤더: 사이트 선택 화면과 챗봇 시안 페이지를 오가는 링크 */}
+            {/* 상단 헤더: 사이트 선택 화면과 디자인 샘플 페이지를 오가는 링크 */}
             <header className="select-header">
                 <Link href="/" className="select-header-brand">DAEYOUN</Link>
                 <nav aria-label="시안 바로가기">
@@ -13,7 +13,7 @@ export default function SelectPage() {
                     <Link href="/v2">v2 시안</Link>
                     <Link href="/v3">v3 비교</Link>
                     {/* public/design-samples 의 정적 HTML 이라 next/link 대신 a 를 쓴다 */}
-                    <a href={asset("design-samples/chatbot.html")}>챗봇 시안</a>
+                    <a href={asset("design-samples/index.html")}>디자인 샘플</a>
                 </nav>
             </header>
             <main className="select-page">

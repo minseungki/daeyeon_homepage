@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>제품 추천안 | 대연 모션 샘플</title>
+    <link rel="stylesheet" href="assets/samples.css">
+    <style>
+        .stage.white { background: #fff; }
+
+        /* ---------- 1. 규격 탭 인디케이터 ---------- */
+        .tabs {
+            position: relative;
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .tabs button {
+            min-height: 44px;
+            padding: 0 18px;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 200ms var(--ease-out);
+        }
+
+        .tabs button[aria-selected="true"] { color: var(--navy); }
+
+        .tab-ink {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 1px;
+            height: 3px;
+            background: var(--navy);
+            border-radius: 2px;
+            transform-origin: left center;
+            transition: transform 280ms var(--ease-out);
+        }
+
+        .dim-table {
+            width: 100%;
+            margin-top: 14px;
+            border-collapse: collapse;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dim-table th,
+        .dim-table td {
+            padding: 9px 12px;
+            text-align: center;
+        }
+
+        .dim-table thead th {
+            background: var(--navy);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .dim-table tbody tr:nth-child(even) { background: #f5f8fc; }
+
+        .dim-table tbody tr {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        .dim-table.on tbody tr {
+            animation: rise 360ms var(--ease-out) forwards;
+            animation-delay: calc(var(--i) * 35ms);
+        }
+
+        .table-box {
+            max-height: 300px;
+            overflow: auto;
+        }
+
+        @media (max-width: 560px) {
+            .tabs button { padding: 0 10px; white-space: nowrap; font-size: 14px; }
+            .dim-table th,
+            .dim-table td { padding: 8px 6px; }
+        }
+
+        .dim-table thead th { position: sticky; top: 0; }
+
+        /* ---------- 2. 사이즈 빠른 찾기 ---------- */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .chip {
+            min-height: 34px;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--text);
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 100ms var(--ease-out);
+        }
+
+        .chip:hover { border-color: var(--navy); }
+        .chip:active { transform: scale(0.96); }
+
+        .chip[aria-pressed="true"] {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+
+        .finder .table-box { max-height: 220px; scroll-behavior: smooth; }
+
+        .finder .dim-table tbody tr { opacity: 1; transform: none; }
+
+        .finder .dim-table tbody tr.hit td {
+            animation: hit 1600ms var(--ease-out);
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        @keyframes hit {
+            0%, 30% { background: rgb(126 179 255 / 0.45); }
+            100% { background: rgb(126 179 255 / 0.18); }
+        }
+
+        .finder .dim-table tbody tr.hit td { background: rgb(126 179 255 / 0.18); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .finder .table-box { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="topbar-brand" href="index.html">DAEYOUN</a>
+            <nav aria-label="샘플 목록">
+                <a href="index.html">개요</a>
+                <a href="splash.html">스플래시</a>
+                <a href="home.html">홈</a>
+                <a href="about.html">회사소개</a>
+                <a href="product.html">제품</a>
+                <a href="tech.html">기술</a>
+                <a href="contact.html">고객지원</a>
+                <a href="chatbot.html">챗봇</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <h1>제품 페이지 추천안</h1>
+            <p>제품 페이지는 치수표를 찾아보는 화면이라 장식보다 찾기 쉬움에 초점을 맞췄습니다. 표 데이터는 EF 이음관 주요치수(소켓) 실제 값입니다.</p>
+        </header>
+
+        <section class="demos">
+            <article class="demo" data-demo="tabs">
+                <div class="demo-head">
+                    <h2>규격 탭 + 표 전환 <span class="badge must">추천</span></h2>
+                    <p>KR·US·JP 규격 표를 한 자리에서 탭으로 바꿔 봅니다. 밑줄이 선택한 탭으로 미끄러지고, 표 행은 짧게 순서대로 나타납니다. 표 머리는 스크롤해도 위에 붙어 있습니다.</p>
+                </div>
+                <div class="stage white stage-pad">
+                    <div class="tabs" role="tablist" aria-label="규격 선택">
+                        <button type="button" role="tab" aria-selected="true" data-key="kr">KR (mm)</button>
+                        <button type="button" role="tab" aria-selected="false" data-key="us">US (inch)</button>
+                        <button type="button" role="tab" aria-selected="false" data-key="jp">JP (A)</button>
+                        <span class="tab-ink" aria-hidden="true"></span>
+                    </div>
+                    <div class="table-box" role="tabpanel">
+                        <table class="dim-table"><thead><tr><th>규격</th><th>A</th><th>B</th></tr></thead><tbody></tbody></table>
+                    </div>
+                </div>
+                <div class="demo-foot"><code>35 탭 인디케이터 280ms + 행 스태거 35ms</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo finder" data-demo="finder">
+                <div class="demo-head">
+                    <h2>사이즈 빠른 찾기 <span class="badge rec">권장</span></h2>
+                    <p>KR 규격은 21개 행이라 원하는 사이즈를 찾으려면 한참 내려가야 합니다. 위의 사이즈 칩을 누르면 해당 행으로 부드럽게 스크롤되고 잠깐 강조됩니다.</p>
+                </div>
+                <div class="stage white stage-pad">
+                    <div class="chips" role="group" aria-label="사이즈 바로가기"></div>
+                    <div class="table-box">
+                        <table class="dim-table"><thead><tr><th>규격</th><th>A</th><th>B</th></tr></thead><tbody></tbody></table>
+                    </div>
+                    <p class="sr-only" role="status" aria-live="polite"></p>
+                </div>
+                <div class="demo-foot"><code>34 칩 + 행 강조 1.6초</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="assets/samples.js"></script>
+    <script>
+        (function () {
+            // EF 이음관 주요치수 - 소켓 (frontend/app/(views)/product/ef-coupling-dimension/table.ts)
+            var DATA = {
+                kr: [["20mm","33.1","76"],["25mm","39","78"],["32mm","47.2","82"],["40mm","56","88"],["50mm","66","98"],["63mm","87","118"],["75mm","99.5","128"],["90mm","117","141"],["110mm","141","151"],["125mm","156","163"],["140mm","176","165"],["160mm","203","196"],["180mm","225","207"],["200mm","252","223"],["225mm","279.8","260"],["250mm","312","258"],["280mm","352","276"],["315mm","391","300"],["355mm","440","318"],["400mm","493","330"],["500mm","617.9","400"]],
+                us: [["1/2\"CTS","28","77"],["3/4\"IPS","44.646","72"],["1\"CTS","44.464","73"],["1\"IPS","48.434","84"],["1¼\"IPS","61","90"],["2\"IPS","81","118"],["3\"IPS","115","143"],["4\"IPS","142","158"],["6\"IPS","203","198"],["8\"IPS","261","230"],["10\"IPS","328","257"],["12\"IPS","396","287"]],
+                jp: [["30A","60.4","88"],["40A","66.45","100"],["50A","83.55","118"],["65A","99.6","128"],["75A","116.7","140"],["100A","144.85","158"],["125A","177.1","166"],["150A","206.05","198"],["200A","273.6","232"],["250A","324.6","254"]]
+            };
+
+            function fill(tbody, rows) {
+                tbody.innerHTML = "";
+                rows.forEach(function (r, i) {
+                    var tr = document.createElement("tr");
+                    tr.style.setProperty("--i", i);
+                    tr.innerHTML = "<td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td>";
+                    tbody.appendChild(tr);
+                });
+            }
+
+            var P = window.DemoPlayers;
+
+            P.tabs = function (demo) {
+                var tabs = demo.querySelectorAll("[role=tab]");
+                var ink = demo.querySelector(".tab-ink");
+                var table = demo.querySelector(".dim-table");
+                var box = demo.querySelector(".table-box");
+
+                function select(btn) {
+                    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === btn ? "true" : "false"); });
+                    // 밑줄: 폭과 위치를 transform으로만 옮긴다
+                    ink.style.transform = "translateX(" + btn.offsetLeft + "px) scaleX(" + btn.offsetWidth + ")";
+                    var rows = DATA[btn.dataset.key];
+                    fill(table.querySelector("tbody"), rows);
+                    box.scrollTop = 0;
+                    table.classList.remove("on");
+                    void table.offsetWidth;
+                    table.classList.add("on");
+                }
+
+                tabs.forEach(function (t) {
+                    t.onclick = function () { select(t); };
+                });
+                select(tabs[0]);
+            };
+
+            P.finder = function (demo) {
+                var chips = demo.querySelector(".chips");
+                var tbody = demo.querySelector("tbody");
+                var box = demo.querySelector(".table-box");
+                var status = demo.querySelector("[role=status]");
+                fill(tbody, DATA.kr);
+                box.scrollTop = 0;
+                chips.innerHTML = "";
+                ["63mm", "110mm", "160mm", "250mm", "400mm"].forEach(function (size) {
+                    var b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "chip";
+                    b.textContent = size;
+                    b.setAttribute("aria-pressed", "false");
+                    b.onclick = function () {
+                        chips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+                        var rows = Array.from(tbody.rows);
+                        rows.forEach(function (r) { r.classList.remove("hit"); });
+                        var row = rows.find(function (r) { return r.cells[0].textContent === size; });
+                        if (!row) {
+                            return;
+                        }
+                        void row.offsetWidth;
+                        row.classList.add("hit");
+                        box.scrollTop = row.offsetTop - 40;
+                        status.textContent = size + " 행: A " + row.cells[1].textContent + ", B " + row.cells[2].textContent;
+                    };
+                    chips.appendChild(b);
+                });
+            };
+        })();
+    </script>
+</body>
+</html>

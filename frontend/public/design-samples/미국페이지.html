@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DAEYOUN | PE Ball Valves and Electrofusion Fittings</title>
+    <meta name="description" content="DAEYOUN designs and manufactures PE ball valves, electrofusion and heat-fusion fittings for gas and water distribution. ASTM, EN and ISO certified.">
+    <style>
+        :root {
+            --navy: #003466;
+            --navy-deep: #04101f;
+            --navy-ink: #0b1a2c;
+            --yellow: #f2b705;
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --line: #e2e7ee;
+            --text: #141a22;
+            --muted: #56606e;
+            --ease-out: cubic-bezier(0.2, 0, 0, 1);
+            --ease-in: cubic-bezier(0.4, 0, 1, 1);
+            --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --radius: 12px;
+            --header-h: 72px;
+            font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+
+        body {
+            margin: 0;
+            background: var(--surface);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section { padding: 96px 0; }
+
+        @media (max-width: 767px) {
+            .section { padding: 64px 0; }
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            font-size: clamp(28px, 3.4vw, 40px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .section-lead {
+            margin: 0 0 40px;
+            max-width: 62ch;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--yellow);
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 16px;
+            top: -60px;
+            z-index: 100;
+            padding: 10px 14px;
+            background: var(--yellow);
+            color: var(--navy-ink);
+            font-weight: 700;
+            border-radius: 8px;
+        }
+
+        .skip-link:focus { top: 12px; }
+
+        /* ---------- 버튼 ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 0 24px;
+            border: 1.5px solid transparent;
+            border-radius: 999px;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 100ms var(--ease-out);
+        }
+
+        .btn:active { transform: translateY(1px) scale(0.98); }
+
+        .btn-primary { background: var(--yellow); color: var(--navy-ink); }
+        .btn-primary:hover { background: #ffc61a; }
+
+        .btn-ghost { border-color: rgb(255 255 255 / 0.45); color: #fff; }
+        .btn-ghost:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); }
+
+        /* ---------- 헤더 (GNB A+안: 투명 → 흰색, 메가 패널, 유틸 영역) ---------- */
+        .site-header {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 50;
+            height: var(--header-h);
+            color: #fff;
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            box-shadow: 0 1px 0 var(--line);
+            opacity: 0;
+            transition: opacity 250ms var(--ease-out);
+        }
+
+        .site-header.solid,
+        .site-header.open { color: var(--text); }
+        .site-header.solid::before,
+        .site-header.open::before { opacity: 1; }
+
+        .header-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 100%;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .site-header.solid .logo,
+        .site-header.open .logo { color: var(--navy); }
+
+        .logo svg { width: 38px; height: 38px; }
+
+        .logo .words { display: grid; gap: 3px; line-height: 1; }
+        .logo b { font-size: 19px; font-weight: 800; letter-spacing: 0.14em; }
+        .logo small { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.75; }
+
+        .gnav {
+            position: relative;
+            display: flex;
+            align-self: stretch;
+            margin-left: auto;
+        }
+
+        .gnav > a {
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            color: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .gnav-ind {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 1px;
+            height: 3px;
+            background: var(--navy);
+            opacity: 0;
+            transform-origin: left center;
+            transition: transform 300ms var(--ease-expo), opacity 200ms;
+        }
+
+        .site-header.open .gnav-ind { opacity: 1; }
+
+        .util {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-left: 6px;
+            padding-left: 18px;
+            border-left: 1px solid rgb(255 255 255 / 0.3);
+            transition: border-color 250ms var(--ease-out);
+        }
+
+        .site-header.solid .util,
+        .site-header.open .util { border-color: var(--line); }
+
+        .lang { display: flex; font-size: 13px; font-weight: 700; }
+
+        .lang a {
+            padding: 8px 6px;
+            color: inherit;
+            opacity: 0.6;
+            text-decoration: none;
+        }
+
+        .lang a + a::before { content: "/"; margin-right: 8px; opacity: 0.5; }
+        .lang a[aria-current],
+        .lang a:hover { opacity: 1; }
+
+        .util .btn { min-height: 42px; padding: 0 18px; font-size: 14px; }
+
+        .mega {
+            position: absolute;
+            top: var(--header-h);
+            left: 0;
+            right: 0;
+            border-top: 1px solid var(--line);
+            background: #fff;
+            color: var(--text);
+            box-shadow: 0 18px 30px rgb(4 16 31 / 0.12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity 180ms var(--ease-in), transform 180ms var(--ease-in), visibility 0s 180ms;
+        }
+
+        .site-header.open .mega {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out), visibility 0s;
+        }
+
+        .mega-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) 1.15fr;
+            gap: 0 8px;
+            padding-top: 22px;
+            padding-bottom: 26px;
+        }
+
+        .mega-col {
+            padding: 10px 12px;
+            border-radius: 10px;
+            transition: background 200ms var(--ease-out);
+        }
+
+        .mega-col.on { background: #f3f6fa; }
+
+        .mega-col h3 {
+            margin: 0 0 2px;
+            color: var(--navy);
+            font-size: 14px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .mega-col small {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+
+        .mega-col ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+
+        .mega-col a {
+            display: block;
+            padding: 5px 0;
+            color: var(--text);
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .mega-col a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+
+        .mega-cta {
+            display: grid;
+            align-content: end;
+            min-height: 180px;
+            padding: 16px;
+            border-radius: 12px;
+            background: linear-gradient(transparent 30%, rgb(4 16 31 / 0.85)), url("../img/home/solution/content_02_list_02.jpg") center / cover;
+            color: #fff;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .mega-cta b { display: block; font-size: 16px; }
+
+        .menu-btn { display: none; }
+
+        .m-nav { display: none; }
+
+        @media (max-width: 960px) {
+            .gnav, .lang, .mega { display: none; }
+            .util { margin-left: auto; padding-left: 0; border-left: 0; }
+
+            .menu-btn {
+                display: inline-grid;
+                place-items: center;
+                min-width: 44px;
+                height: 44px;
+                padding: 0 14px;
+                border: 1px solid currentColor;
+                border-radius: 999px;
+                background: none;
+                color: inherit;
+                font: inherit;
+                font-size: 13px;
+                cursor: pointer;
+            }
+
+            .site-header.menu-open { color: #fff; }
+            .site-header.menu-open::before { opacity: 1; background: var(--navy-deep); box-shadow: none; }
+            .site-header.menu-open .logo { color: #fff; }
+
+            .site-header.menu-open .m-nav {
+                position: absolute;
+                top: var(--header-h);
+                left: 0;
+                right: 0;
+                display: block;
+                max-height: calc(100dvh - var(--header-h));
+                padding: 4px 24px 28px;
+                overflow-y: auto;
+                background: var(--navy-deep);
+                animation: drop-in 260ms var(--ease-out);
+            }
+
+            .m-nav details { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+            .m-nav summary { display: flex; justify-content: space-between; padding: 16px 0; font-weight: 700; cursor: pointer; list-style: none; }
+            .m-nav summary::-webkit-details-marker { display: none; }
+            .m-nav summary::after { content: "+"; color: var(--yellow); transition: transform 200ms var(--ease-out); }
+            .m-nav details[open] summary::after { transform: rotate(45deg); }
+            .m-nav details a { display: block; padding: 9px 0 9px 12px; color: rgb(255 255 255 / 0.75); text-decoration: none; }
+            .m-nav .m-lang { display: flex; gap: 18px; margin: 20px 0 0; font-size: 14px; }
+            .m-nav .m-lang a { color: rgb(255 255 255 / 0.6); text-decoration: none; }
+            .m-nav .m-lang a[aria-current] { color: #fff; font-weight: 700; }
+        }
+
+        @keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } }
+
+        @media (max-width: 480px) {
+            .util { gap: 8px; }
+            .util .btn { padding: 0 14px; font-size: 13px; }
+            .util .q-long { display: none; }
+            .logo small { display: none; }
+            .logo b { font-size: 17px; letter-spacing: 0.1em; }
+        }
+
+        /* ---------- 히어로 ---------- */
+        .hero {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            min-height: 100dvh;
+            background: var(--navy-deep);
+            color: #fff;
+        }
+
+        .hero-copy {
+            display: grid;
+            align-content: center;
+            gap: 24px;
+            padding: calc(var(--header-h) + 40px) 56px 72px max(24px, calc((100vw - 1240px) / 2 + 24px));
+        }
+
+        .hero h1 {
+            margin: 0;
+            max-width: 15ch;
+            font-size: clamp(36px, 4.6vw, 60px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+        }
+
+        .hero h1 .w {
+            display: inline-block;
+            white-space: pre;
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(10px);
+            animation: blur-in 800ms var(--ease-out) forwards;
+            animation-delay: calc(150ms + var(--i) * 70ms);
+        }
+
+        .hero h1 .hl { color: var(--yellow); }
+
+        @keyframes blur-in { to { opacity: 1; filter: blur(0); transform: none; } }
+        @keyframes rise { to { opacity: 1; transform: none; } }
+
+        .hero p {
+            margin: 0;
+            max-width: 46ch;
+            color: rgb(255 255 255 / 0.78);
+            font-size: 18px;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: rise 700ms var(--ease-expo) 900ms forwards;
+        }
+
+        .hero-ctas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: rise 700ms var(--ease-expo) 1050ms forwards;
+        }
+
+        .hero-media {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.08);
+            animation: settle 2000ms var(--ease-expo) forwards;
+        }
+
+        @keyframes settle { to { transform: scale(1); } }
+
+        .hero-media::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--navy-deep), rgb(4 16 31 / 0) 30%);
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; min-height: 0; }
+            .hero-copy { padding: calc(var(--header-h) + 40px) 24px 48px; }
+            .hero-media { height: 260px; }
+            .hero-media::after { background: linear-gradient(180deg, var(--navy-deep), rgb(4 16 31 / 0) 40%); }
+        }
+
+        /* ---------- 고객사 띠 ---------- */
+        .clients {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .clients-inner {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .clients p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .clients ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 34px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            color: #2b3542;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 767px) {
+            .clients-inner { grid-template-columns: 1fr; gap: 12px; }
+            .clients ul { gap: 8px 20px; font-size: 14px; }
+        }
+
+        /* ---------- 스크롤 리빌 ---------- */
+        [data-reveal] > * {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+
+        [data-reveal].in > * {
+            animation: rise 700ms var(--ease-expo) forwards;
+            animation-delay: calc(var(--i, 0) * 90ms);
+        }
+
+        /* ---------- 제품 (비대칭 그리드) ---------- */
+        .products {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+
+        .product {
+            position: relative;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            text-decoration: none;
+            transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out), border-color 250ms var(--ease-out);
+        }
+
+        .product:hover {
+            transform: translateY(-4px);
+            border-color: transparent;
+            box-shadow: 0 18px 40px rgb(0 52 102 / 0.14);
+        }
+
+        .product.big { grid-row: 1 / 3; }
+
+        .product .img { overflow: hidden; background: #eef2f7; }
+
+        .product.big .img { aspect-ratio: 4 / 3; }
+        .product:not(.big) { grid-template-columns: 42% 1fr; grid-template-rows: 1fr; }
+        .product:not(.big) .img { height: 100%; min-height: 200px; }
+
+        .product img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 700ms var(--ease-expo);
+        }
+
+        .product:hover img { transform: scale(1.05); }
+
+        .product .body {
+            display: grid;
+            align-content: start;
+            gap: 10px;
+            padding: 24px 26px 26px;
+        }
+
+        .product h3 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: -0.01em;
+        }
+
+        .product p { margin: 0; color: var(--muted); font-size: 15px; }
+
+        .specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 4px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .specs li {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #eef3fa;
+            color: var(--navy);
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .more {
+            justify-self: start;
+            margin-top: 6px;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 700;
+            background: linear-gradient(var(--navy), var(--navy)) no-repeat 0 100% / 0% 2px;
+            padding-bottom: 2px;
+            transition: background-size 300ms var(--ease-out);
+        }
+
+        .product:hover .more,
+        .product:focus-visible .more { background-size: 100% 2px; }
+
+        @media (max-width: 900px) {
+            .products { grid-template-columns: 1fr; }
+            .product.big { grid-row: auto; }
+            .product:not(.big) { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+            .product:not(.big) .img { aspect-ratio: 16 / 9; min-height: 0; }
+        }
+
+        /* ---------- 숫자 띠 ---------- */
+        .numbers {
+            background: var(--navy-deep);
+            color: #fff;
+        }
+
+        .numbers .grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .stat {
+            display: grid;
+            align-content: start;
+            gap: 8px;
+            padding: 8px 28px;
+        }
+
+        .stat + .stat { border-left: 1px solid rgb(255 255 255 / 0.12); }
+
+        .stat .num {
+            font-size: clamp(36px, 4.2vw, 56px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat .num small { font-size: max(16px, 0.45em); margin-left: 4px; font-weight: 600; color: var(--yellow); }
+        .stat p { margin: 0; color: rgb(255 255 255 / 0.7); font-size: 15px; max-width: 24ch; }
+
+        @media (max-width: 900px) {
+            .numbers .grid { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+            .stat:nth-child(3) { border-left: 0; }
+        }
+
+        @media (max-width: 480px) {
+            .numbers .grid { grid-template-columns: 1fr; }
+            .stat + .stat { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.12); padding-top: 28px; }
+        }
+
+        /* ---------- 공정 단계 ---------- */
+        .process { background: var(--bg); }
+
+        .steps {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin: 0 0 28px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .steps::before,
+        .steps::after {
+            content: "";
+            position: absolute;
+            top: 21px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: var(--line);
+        }
+
+        .steps::after {
+            background: var(--navy);
+            transform: scaleX(var(--p, 0));
+            transform-origin: left center;
+            transition: transform 600ms var(--ease-out);
+        }
+
+        .steps button {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            justify-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 0 6px;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .steps .node {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            background: #fff;
+            font-weight: 800;
+            transition: background 250ms var(--ease-out), border-color 250ms var(--ease-out), color 250ms var(--ease-out);
+        }
+
+        .steps li.done .node,
+        .steps li.current .node { border-color: var(--navy); background: var(--navy); color: #fff; }
+        .steps li.current .node { animation: pop 420ms var(--ease-pop); }
+        .steps li.current button { color: var(--text); }
+
+        @keyframes pop { 40% { transform: scale(1.15); } }
+
+        .step-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+            gap: 16px;
+        }
+
+        .step-panel .frame {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: var(--radius);
+            background: #e3e8ef;
+        }
+
+        .step-panel .frame img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 450ms var(--ease-out), transform 800ms var(--ease-expo);
+        }
+
+        .step-panel .frame img.on { opacity: 1; transform: none; }
+
+        .step-text {
+            display: grid;
+            align-content: center;
+            padding: 8px 8px 8px 12px;
+        }
+
+        .step-text h3 { margin: 0 0 8px; font-size: 22px; }
+        .step-text p { margin: 0; color: var(--muted); }
+
+        @media (max-width: 900px) {
+            .step-panel { grid-template-columns: 1fr 1fr; }
+            .step-text { grid-column: 1 / -1; padding: 4px 0 0; }
+            .steps button { font-size: 12.5px; }
+        }
+
+        /* ---------- 품질 ---------- */
+        .quality-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 56px;
+            align-items: center;
+        }
+
+        .qa-list {
+            display: grid;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .qa-list button {
+            display: grid;
+            gap: 4px;
+            width: 100%;
+            padding: 18px 20px;
+            border: 0;
+            border-left: 3px solid var(--line);
+            background: none;
+            color: var(--muted);
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 200ms var(--ease-out), background 200ms var(--ease-out), color 200ms var(--ease-out);
+        }
+
+        .qa-list button:hover { background: var(--bg); }
+
+        .qa-list button[aria-selected="true"] {
+            border-left-color: var(--yellow);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .qa-list b { font-size: 18px; color: var(--text); }
+        .qa-list span { font-size: 15px; }
+
+        .qa-media {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            border-radius: var(--radius);
+            background: #e3e8ef;
+        }
+
+        .qa-media img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 450ms var(--ease-out);
+        }
+
+        .qa-media img.on { opacity: 1; }
+
+        @media (max-width: 900px) {
+            .quality-grid { grid-template-columns: 1fr; gap: 28px; }
+            .qa-media { aspect-ratio: 16 / 10; order: -1; }
+        }
+
+        /* ---------- 인증서 ---------- */
+        .certs-section { background: var(--bg); }
+
+        .certs {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .certs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 480px) {
+            .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        .cert {
+            display: grid;
+            gap: 10px;
+            padding: 0;
+            border: 0;
+            background: none;
+            font: inherit;
+            text-align: left;
+            cursor: zoom-in;
+        }
+
+        .cert .thumb {
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+        }
+
+        .cert:hover .thumb { transform: translateY(-4px); box-shadow: 0 14px 28px rgb(0 52 102 / 0.14); }
+
+        .cert img { width: 100%; height: 100%; object-fit: cover; }
+
+        .cert b { font-size: 15px; }
+        .cert span { display: block; color: var(--muted); font-size: 13px; }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: rgb(4 16 31 / 0);
+            transition: background 300ms var(--ease-out);
+        }
+
+        .lightbox[hidden] { display: none; }
+        .lightbox.open { background: rgb(4 16 31 / 0.86); }
+
+        .lightbox img {
+            max-width: min(560px, 90vw);
+            max-height: 86dvh;
+            border-radius: 6px;
+            box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+            transform-origin: top left;
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            min-width: 48px;
+            min-height: 48px;
+            border: 0;
+            border-radius: 999px;
+            background: rgb(255 255 255 / 0.14);
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ---------- 견적 요청 ---------- */
+        .quote-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: 56px;
+        }
+
+        @media (max-width: 900px) {
+            .quote-grid { grid-template-columns: 1fr; gap: 36px; }
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 18px;
+            margin: 32px 0 0;
+        }
+
+        .contact-list div { display: grid; gap: 2px; }
+        .contact-list dt { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+        .contact-list dd { margin: 0; font-size: 16px; font-weight: 600; }
+        .contact-list a { text-decoration-color: rgb(0 52 102 / 0.3); text-underline-offset: 3px; }
+
+        .catalog {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 28px;
+            color: var(--navy);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .catalog .arrow { display: inline-block; transition: transform 250ms var(--ease-out); }
+        .catalog:hover .arrow { transform: translateY(3px); }
+
+        .form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 16px;
+            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--surface);
+            box-shadow: 0 10px 30px rgb(0 52 102 / 0.06);
+        }
+
+        @media (max-width: 600px) {
+            .form { grid-template-columns: 1fr; padding: 22px; }
+        }
+
+        .field { display: grid; gap: 6px; }
+        .field.full { grid-column: 1 / -1; }
+
+        .field label { font-size: 14px; font-weight: 700; }
+        .field label span { color: var(--muted); font-weight: 500; }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border: 1.5px solid #c9d2de;
+            border-radius: 8px;
+            background: #fff;
+            color: var(--text);
+            font: inherit;
+            font-size: 16px;
+            transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+        }
+
+        .field textarea { min-height: 120px; resize: vertical; }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgb(0 52 102 / 0.15);
+        }
+
+        .field .error {
+            display: none;
+            color: #b42318;
+            font-size: 13px;
+        }
+
+        .field.invalid input { border-color: #b42318; animation: shake 360ms var(--ease-out); }
+        .field.invalid .error { display: block; }
+
+        @keyframes shake {
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        .form-foot {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .form-foot small { color: var(--muted); font-size: 13px; }
+
+        .submit { min-width: 168px; position: relative; }
+        .submit .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgb(11 26 44 / 0.25);
+            border-top-color: var(--navy-ink);
+            border-radius: 50%;
+            animation: spin 800ms linear infinite;
+        }
+
+        .submit.loading .spinner { display: inline-block; }
+        .submit.loading .label { opacity: 0.7; }
+        .submit[disabled] { cursor: progress; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .sent {
+            grid-column: 1 / -1;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: #eef6f1;
+            color: #14532d;
+            font-size: 15px;
+        }
+
+        .sent.show { display: flex; }
+
+        .sent svg { flex: none; width: 26px; height: 26px; }
+
+        .sent path {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            animation: draw 500ms var(--ease-out) 100ms forwards;
+        }
+
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+
+        /* ---------- 푸터 ---------- */
+        .site-footer {
+            padding: 48px 0 40px;
+            background: var(--navy-deep);
+            color: rgb(255 255 255 / 0.7);
+            font-size: 14px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .site-footer address { font-style: normal; line-height: 1.8; }
+        .site-footer .logo { margin-bottom: 16px; }
+
+        .sample-flag {
+            position: fixed;
+            left: 16px;
+            bottom: 16px;
+            z-index: 60;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgb(11 26 44 / 0.9);
+            color: #fff;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 1ms !important;
+                animation-delay: 0ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 1ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="mark" viewBox="0 0 64 64">
+            <rect x="8" y="10" width="11" height="44" rx="1.5" fill="currentColor"/>
+            <path d="M24 15.5 H33 A16.5 16.5 0 0 1 33 48.5 H24" fill="none" stroke="currentColor" stroke-width="11"/>
+            <circle cx="33" cy="32" r="5.5" fill="#f2b705"/>
+        </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="#top" aria-label="DAEYOUN home">
+                <svg aria-hidden="true"><use href="#mark"/></svg>
+                <span class="words"><b>DAEYOUN</b><small>PE Valves &amp; Fittings</small></span>
+            </a>
+            <nav class="gnav" aria-label="Main">
+                <a href="#products">Products</a>
+                <a href="#manufacturing">Manufacturing</a>
+                <a href="#quality">Quality</a>
+                <a href="#quote">Company</a>
+                <span class="gnav-ind" aria-hidden="true"></span>
+            </nav>
+            <div class="util">
+                <span class="lang" aria-label="Language"><a href="index.html" hreflang="ko" lang="ko">KR</a><a href="#top" aria-current="true" lang="en">EN</a></span>
+                <a class="btn btn-primary" href="#quote"><span class="q-long">Request a&nbsp;</span>Quote</a>
+                <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">Menu</button>
+            </div>
+        </div>
+        <div class="mega">
+            <div class="container mega-inner"></div>
+        </div>
+        <nav class="m-nav" aria-label="Mobile"></nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="hero-copy">
+                <h1 aria-label="PE ball valves and electrofusion fittings for gas and water lines"><span data-words>PE ball valves and electrofusion fittings for</span> <span class="hl" data-words data-offset="7">gas and water lines</span></h1>
+                <p>Designed, molded, machined and tested in-house in Asan, Korea. Supplying gas utilities in more than 20 countries.</p>
+                <div class="hero-ctas">
+                    <a class="btn btn-primary" href="#quote">Request a Quote</a>
+                    <a class="btn btn-ghost" href="#products">View Products</a>
+                </div>
+            </div>
+            <div class="hero-media">
+                <img src="../img/home/banner/visual_banner_01.jpg" alt="DAEYOUN manufacturing plant in Asan, Korea" fetchpriority="high">
+            </div>
+            <span class="sentinel" style="position:absolute;top:120px;height:1px;width:1px"></span>
+        </section>
+
+        <section class="clients" aria-label="US customers">
+            <div class="container clients-inner">
+                <p>Supplying US gas utilities, including</p>
+                <ul>
+                    <li>SoCalGas</li>
+                    <li>Atmos Energy</li>
+                    <li>Southwest Gas</li>
+                    <li>CenterPoint Energy</li>
+                    <li>Nicor Gas</li>
+                    <li>Consumers Energy</li>
+                    <li>PSE&amp;G</li>
+                    <li>Spire</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="products">
+            <div class="container">
+                <h2>Products</h2>
+                <p class="section-lead">Polyethylene valves and fittings for natural gas and potable water distribution, built to ASTM, ISO and EN standards.</p>
+                <div class="products" data-reveal>
+                    <a class="product big" href="#quote">
+                        <div class="img"><img loading="lazy" src="../img/home/solution/content_02_list_01.jpg" alt="DAEYOUN PE ball valve"></div>
+                        <div class="body">
+                            <h3>PE Ball Valves</h3>
+                            <p>Polyethylene ball valves for buried gas and water mains, with standard, no-purge, 1-purge and 2-purge configurations and an emergency operating adapter.</p>
+                            <ul class="specs"><li>20 to 400 mm</li><li>ISO / ASTM / JIS sizes</li><li>ASME B16.40</li></ul>
+                            <span class="more">View dimensions</span>
+                        </div>
+                    </a>
+                    <a class="product" href="#quote">
+                        <div class="img"><img loading="lazy" src="../img/home/solution/content_02_list_02.jpg" alt="DAEYOUN electrofusion coupling"></div>
+                        <div class="body">
+                            <h3>Electrofusion Fittings</h3>
+                            <p>Couplings, elbows and reducing fittings with embedded heating wire for fast, consistent field joints.</p>
+                            <ul class="specs"><li>1/2" CTS to 12" IPS</li><li>20 to 500 mm</li></ul>
+                            <span class="more">View dimensions</span>
+                        </div>
+                    </a>
+                    <a class="product" href="#quote">
+                        <div class="img"><img loading="lazy" src="../img/home/solution/content_02_list_03.jpg" alt="DAEYOUN heat fusion fitting"></div>
+                        <div class="body">
+                            <h3>Heat Fusion Fittings</h3>
+                            <p>Heat-fusion fittings in a wide range of standard sizes for permanent, leak-tight PE joints.</p>
+                            <span class="more">View dimensions</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section numbers" aria-label="DAEYOUN in numbers">
+            <div class="container grid" data-reveal>
+                <div class="stat"><span class="num">~<span data-count="80">0</span><small>%</small></span><p>Share of the Korean domestic market</p></div>
+                <div class="stat"><span class="num"><span data-count="20">0</span><small>+</small></span><p>Countries supplied, including the US, Japan and Australia</p></div>
+                <div class="stat"><span class="num"><span data-count="250">0</span><small>t</small></span><p>Full-scale tensile testing capacity</p></div>
+                <div class="stat"><span class="num"><span data-count="1000">0</span><small>mm</small></span><p>Maximum product OD we can test in-house</p></div>
+            </div>
+        </section>
+
+        <section class="section process" id="manufacturing">
+            <div class="container">
+                <h2>One-stop manufacturing</h2>
+                <p class="section-lead">Every step from mold design to final inspection happens under one roof, so we control quality and lead times end to end.</p>
+                <ol class="steps">
+                    <li><button type="button"><span class="node">1</span>Mold design</button></li>
+                    <li><button type="button"><span class="node">2</span>Injection molding</button></li>
+                    <li><button type="button"><span class="node">3</span>Precision machining</button></li>
+                    <li><button type="button"><span class="node">4</span>Assembly &amp; testing</button></li>
+                </ol>
+                <div class="step-panel">
+                    <div class="frame">
+                        <img src="../img/tech/production_img_02.jpg" alt="Mold manufacturing">
+                        <img src="../img/tech/production_img_04.jpg" alt="Injection molding machines">
+                        <img src="../img/tech/production_img_06.jpg" alt="CNC machining">
+                        <img src="../img/tech/production_img_08.jpg" alt="Valve assembly">
+                    </div>
+                    <div class="frame">
+                        <img src="../img/tech/production_img_03.jpg" alt="">
+                        <img src="../img/tech/production_img_05.jpg" alt="">
+                        <img src="../img/tech/production_img_07.jpg" alt="">
+                        <img src="../img/tech/production_img_09.jpg" alt="">
+                    </div>
+                    <div class="step-text" aria-live="polite">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="quality">
+            <div class="container quality-grid">
+                <div>
+                    <h2>Tested before it ships</h2>
+                    <p class="section-lead">Our in-house lab runs the same tests utilities ask for, on products up to 1,000 mm OD.</p>
+                    <ul class="qa-list" role="tablist" aria-label="Quality equipment">
+                        <li><button type="button" role="tab" aria-selected="true"><b>Full-scale tensile testing</b><span>Up to 250 tons of load on complete products up to 1,000 mm OD. The only rig of its kind among Korean PE valve and fitting makers.</span></button></li>
+                        <li><button type="button" role="tab" aria-selected="false"><b>Elevated-temperature pressure testing</b><span>20 to 100 °C, hoop stress from 4 to 12.4 MPa, 20 test ports.</span></button></li>
+                        <li><button type="button" role="tab" aria-selected="false"><b>X-ray inspection</b><span>Valve ends up to 630 mm. Critical items are 100% inspected.</span></button></li>
+                        <li><button type="button" role="tab" aria-selected="false"><b>Final inspection</b><span>Resistance, appearance and wire alignment are checked on every fitting before packing.</span></button></li>
+                    </ul>
+                </div>
+                <div class="qa-media">
+                    <img class="on" loading="lazy" src="../img/tech/quality_assurance_img_01.jpg" alt="Full-scale tensile testing machine">
+                    <img loading="lazy" src="../img/tech/quality_assurance_img_03.jpg" alt="Elevated-temperature pressure tester">
+                    <img loading="lazy" src="../img/tech/quality_assurance_img_05.jpg" alt="X-ray inspection equipment">
+                    <img loading="lazy" src="../img/tech/quality_assurance_img_07.jpg" alt="Final inspection and packing">
+                </div>
+            </div>
+        </section>
+
+        <section class="section certs-section" id="certifications">
+            <div class="container">
+                <h2>Certifications</h2>
+                <p class="section-lead">Select a certificate to view it larger.</p>
+                <div class="certs" data-reveal>
+                    <button class="cert" type="button"><span class="thumb"><img loading="lazy" src="../img/tech/certificate_img_03.jpg" alt=""></span><span><b>ASTM</b><span>United States</span></span></button>
+                    <button class="cert" type="button"><span class="thumb"><img loading="lazy" src="../img/tech/certificate_img_07.jpg" alt=""></span><span><b>EN 1555-4</b><span>TÜV, gas</span></span></button>
+                    <button class="cert" type="button"><span class="thumb"><img loading="lazy" src="../img/tech/certificate_img_08.jpg" alt=""></span><span><b>EN 12201-4</b><span>TÜV, water</span></span></button>
+                    <button class="cert" type="button"><span class="thumb"><img loading="lazy" src="../img/tech/certificate_img_06.jpg" alt=""></span><span><b>CE</b><span>European Union</span></span></button>
+                    <button class="cert" type="button"><span class="thumb"><img loading="lazy" src="../img/tech/certificate_img_04.jpg" alt=""></span><span><b>ISO 9001</b><span>Quality management</span></span></button>
+                    <button class="cert" type="button"><span class="thumb"><img loading="lazy" src="../img/tech/certificate_img_05.jpg" alt=""></span><span><b>ISO 14001</b><span>Environmental</span></span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="quote">
+            <div class="container quote-grid">
+                <div>
+                    <h2>Request a quote</h2>
+                    <p class="section-lead" style="margin-bottom:0">Tell us the product, size and quantity you need. Our export team will reply by email.</p>
+                    <dl class="contact-list">
+                        <div><dt>Email</dt><dd><a href="mailto:kevin@daeyoun.kr">kevin@daeyoun.kr</a></dd></div>
+                        <div><dt>Phone</dt><dd><a href="tel:+82415469966">+82 41 546 9966</a></dd></div>
+                        <div><dt>Fax</dt><dd>+82 41 546 9965</dd></div>
+                        <div><dt>Headquarters</dt><dd>23 Dosong-ro, Dogo-myeon, Asan-si,<br>Chungcheongnam-do, Republic of Korea</dd></div>
+                    </dl>
+                    <a class="catalog" href="http://www.daeyoun.kr/en/download/daeyoun_catalogue.pdf" target="_blank" rel="noopener">Download catalog (PDF) <span class="arrow" aria-hidden="true">↓</span></a>
+                </div>
+
+                <form class="form" novalidate>
+                    <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required><span class="error">Please enter your name.</span></div>
+                    <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required><span class="error">Please enter your company.</span></div>
+                    <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="error">Please enter a valid email address.</span></div>
+                    <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" autocomplete="country-name" value="United States"></div>
+                    <div class="field full"><label for="f-product">Product</label>
+                        <select id="f-product" name="product">
+                            <option>PE ball valves</option>
+                            <option>Electrofusion fittings</option>
+                            <option>Heat fusion fittings</option>
+                            <option>Not sure yet</option>
+                        </select>
+                    </div>
+                    <div class="field full"><label for="f-msg">Sizes and quantities <span>(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
+                    <div class="form-foot">
+                        <small>Sample form. Nothing is sent.</small>
+                        <button class="btn btn-primary submit" type="submit"><span class="spinner" aria-hidden="true"></span><span class="label">Send request</span></button>
+                    </div>
+                    <div class="sent" role="status">
+                        <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#16a34a"/><path pathLength="1" d="M7.5 13.5 L11 17 L18.5 9.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Thank you. In the live site, our export team would receive your request now.</span>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a class="logo" href="#top" aria-label="DAEYOUN home"><svg aria-hidden="true"><use href="#mark"/></svg><span class="words"><b>DAEYOUN</b><small>PE Valves &amp; Fittings</small></span></a>
+                <address>DAEYOUN Co., Ltd.<br>23 Dosong-ro, Dogo-myeon, Asan-si, Chungcheongnam-do, Republic of Korea</address>
+            </div>
+            <div style="align-self:end">© 2026 DAEYOUN Co., Ltd. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Certificate">
+        <img src="../img/tech/certificate_img_03.jpg" alt="">
+        <button class="close" type="button">Close</button>
+    </div>
+
+    <span class="sample-flag" aria-hidden="true">디자인 샘플</span>
+
+    <script>
+        (function () {
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            // 히어로 제목 단어 쪼개기
+            document.querySelectorAll("[data-words]").forEach(function (el) {
+                var offset = parseInt(el.dataset.offset || "0", 10);
+                var words = el.textContent.split(/(\s+)/).filter(Boolean);
+                el.textContent = "";
+                el.setAttribute("aria-hidden", "true");
+                var i = 0;
+                words.forEach(function (w) {
+                    var s = document.createElement("span");
+                    s.className = "w";
+                    s.textContent = w;
+                    s.style.setProperty("--i", i + offset);
+                    i++;
+                    el.appendChild(s);
+                });
+            });
+
+            // 헤더: 히어로를 벗어나면 배경
+            var header = document.querySelector(".site-header");
+            new IntersectionObserver(function (entries) {
+                header.classList.toggle("solid", !entries[0].isIntersecting);
+            }).observe(document.querySelector(".sentinel"));
+
+            // 스크롤 리빌 + 숫자 카운터
+            document.querySelectorAll("[data-reveal]").forEach(function (group) {
+                Array.from(group.children).forEach(function (c, i) { c.style.setProperty("--i", i); });
+            });
+
+            function countUp(el) {
+                var to = parseFloat(el.dataset.count);
+                var fmt = function (v) { return Math.round(v).toLocaleString("en-US"); };
+                if (reduce) {
+                    el.textContent = fmt(to);
+                    return;
+                }
+                var start = performance.now();
+                (function frame(now) {
+                    var t = Math.min((now - start) / 1400, 1);
+                    el.textContent = fmt(to * (1 - Math.pow(1 - t, 3)));
+                    if (t < 1) {
+                        requestAnimationFrame(frame);
+                    }
+                })(start);
+            }
+
+            var revealIo = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) {
+                        return;
+                    }
+                    e.target.classList.add("in");
+                    e.target.querySelectorAll("[data-count]").forEach(countUp);
+                    revealIo.unobserve(e.target);
+                });
+            }, { threshold: 0, rootMargin: "0px 0px -15% 0px" });
+            document.querySelectorAll("[data-reveal]").forEach(function (g) { revealIo.observe(g); });
+
+            // GNB (A+안): 메가 패널 + 모바일 아코디언
+            var MENU = [
+                ["Products", "Valves and fittings for gas and water", [["PE Ball Valves", "#products"], ["Electrofusion Fittings", "#products"], ["Heat-Fusion Fittings", "#products"], ["Dimensions & Specs", "#products"]]],
+                ["Manufacturing", "From resin to finished part", [["Production System", "#manufacturing"], ["One-Stop Process", "#manufacturing"], ["Facilities", "#manufacturing"]]],
+                ["Quality", "Tested to EN, KS and ASTM", [["Quality Assurance", "#quality"], ["Certifications", "#certifications"], ["Installation Guide", "#quality"]]],
+                ["Company", "Who we are and how to reach us", [["About DAEYOUN", "#top"], ["Global Customers", "#products"], ["Contact & Quote", "#quote"]]]
+            ];
+            var megaInner = header.querySelector(".mega-inner");
+            megaInner.innerHTML = MENU.map(function (m) {
+                return '<div class="mega-col"><h3>' + m[0] + "</h3><small>" + m[1] + "</small><ul>" + m[2].map(function (l) {
+                    return '<li><a href="' + l[1] + '">' + l[0] + "</a></li>";
+                }).join("") + "</ul></div>";
+            }).join("") + '<a class="mega-cta" href="#quote"><span><b>Product Catalog</b>Download PDF →</span></a>';
+
+            var mNav = header.querySelector(".m-nav");
+            mNav.innerHTML = MENU.map(function (m) {
+                return "<details><summary>" + m[0] + "</summary><div>" + m[2].map(function (l) {
+                    return '<a href="' + l[1] + '">' + l[0] + "</a>";
+                }).join("") + "</div></details>";
+            }).join("") + '<p class="m-lang"><a href="index.html" hreflang="ko" lang="ko">한국어</a><a href="#top" aria-current="true">English</a></p>';
+
+            var topLinks = Array.from(header.querySelectorAll(".gnav > a"));
+            var cols = megaInner.querySelectorAll(".mega-col");
+            var ind = header.querySelector(".gnav-ind");
+            var closeTimer = null;
+
+            function openMega(i) {
+                clearTimeout(closeTimer);
+                header.classList.add("open");
+                var a = topLinks[i];
+                var navBox = a.parentNode.getBoundingClientRect();
+                var r = a.getBoundingClientRect();
+                ind.style.transform = "translateX(" + (r.left - navBox.left + 12) + "px) scaleX(" + (r.width - 24) + ")";
+                cols.forEach(function (c, k) { c.classList.toggle("on", k === i); });
+            }
+
+            function closeMega(now) {
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(function () {
+                    header.classList.remove("open");
+                    cols.forEach(function (c) { c.classList.remove("on"); });
+                }, now ? 0 : 120);
+            }
+
+            topLinks.forEach(function (a, i) {
+                a.addEventListener("mouseenter", function () { openMega(i); });
+                a.addEventListener("focus", function () { openMega(i); });
+            });
+            cols.forEach(function (c, i) { c.addEventListener("mouseenter", function () { openMega(i); }); });
+            header.querySelector(".mega").addEventListener("mouseenter", function () { clearTimeout(closeTimer); });
+            header.querySelector(".util").addEventListener("mouseenter", function () { closeMega(); });
+            header.addEventListener("mouseleave", function () { closeMega(); });
+            header.addEventListener("focusout", function (e) { if (!header.contains(e.relatedTarget)) { closeMega(); } });
+            document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeMega(true); } });
+
+            var menuBtn = header.querySelector(".menu-btn");
+            function setMenu(open) {
+                header.classList.toggle("menu-open", open);
+                menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+                menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+                menuBtn.textContent = open ? "Close" : "Menu";
+            }
+            menuBtn.addEventListener("click", function () { setMenu(!header.classList.contains("menu-open")); });
+            header.querySelectorAll(".mega a, .m-nav a, .gnav > a").forEach(function (a) {
+                a.addEventListener("click", function () {
+                    setMenu(false);
+                    closeMega(true);
+                });
+            });
+
+            // 공정 단계
+            var STEPS = [
+                ["Mold design", "We design and build our own injection molds, so new sizes and custom requests do not wait on outside toolmakers."],
+                ["Injection molding", "Small, medium and large injection machines cover the full size range from 20 mm fittings to large-diameter valves."],
+                ["Precision machining", "CNC lathes and machining centers finish valve parts in-house for tight tolerances."],
+                ["Assembly & testing", "Valves are assembled and pressure-tested by our valve team before final inspection and packing."]
+            ];
+            var process = document.querySelector("#manufacturing");
+            var items = process.querySelectorAll(".steps li");
+            var list = process.querySelector(".steps");
+            var frames = process.querySelectorAll(".frame");
+            var stepTitle = process.querySelector(".step-text h3");
+            var stepBody = process.querySelector(".step-text p");
+            var stepTimer = null;
+
+            function go(n) {
+                items.forEach(function (li, i) {
+                    li.classList.toggle("done", i < n);
+                    li.classList.remove("current");
+                    if (i === n) {
+                        void li.offsetWidth;
+                        li.classList.add("current");
+                    }
+                    li.querySelector("button").setAttribute("aria-current", i === n ? "step" : "false");
+                });
+                list.style.setProperty("--p", n / (items.length - 1));
+                frames.forEach(function (f) {
+                    f.querySelectorAll("img").forEach(function (img, i) { img.classList.toggle("on", i === n); });
+                });
+                stepTitle.textContent = STEPS[n][0];
+                stepBody.textContent = STEPS[n][1];
+            }
+
+            items.forEach(function (li, i) {
+                li.querySelector("button").addEventListener("click", function () {
+                    clearTimeout(stepTimer);
+                    go(i);
+                });
+            });
+            go(0);
+
+            new IntersectionObserver(function (entries, io) {
+                if (!entries[0].isIntersecting) {
+                    return;
+                }
+                io.disconnect();
+                if (reduce) {
+                    return;
+                }
+                var n = 0;
+                (function tick() {
+                    go(n);
+                    if (n < items.length - 1) {
+                        n++;
+                        stepTimer = setTimeout(tick, 1800);
+                    }
+                })();
+            }, { threshold: 0, rootMargin: "0px 0px -25% 0px" }).observe(process.querySelector(".step-panel"));
+
+            // 품질 설비 탭
+            var qaTabs = document.querySelectorAll(".qa-list [role=tab]");
+            var qaImgs = document.querySelectorAll(".qa-media img");
+            qaTabs.forEach(function (tab, i) {
+                function pick() {
+                    qaTabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+                    qaImgs.forEach(function (img, j) { img.classList.toggle("on", j === i); });
+                }
+                tab.addEventListener("click", pick);
+                tab.addEventListener("mouseenter", pick);
+            });
+
+            // 인증서 확대 (FLIP)
+            var box = document.querySelector(".lightbox");
+            var big = box.querySelector("img");
+            var closeBtn = box.querySelector(".close");
+            var origin = null;
+
+            function flip(from, to) {
+                return "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + (from.width / to.width) + "," + (from.height / to.height) + ")";
+            }
+
+            function open(btn) {
+                origin = btn;
+                var thumb = btn.querySelector("img");
+                big.src = thumb.src;
+                big.alt = btn.querySelector("b").textContent + " certificate";
+                box.hidden = false;
+                var to = big.getBoundingClientRect();
+                if (!reduce) {
+                    big.style.transition = "none";
+                    big.style.transform = flip(thumb.getBoundingClientRect(), to);
+                    void big.offsetWidth;
+                    big.style.transition = "transform 380ms cubic-bezier(0.2, 0, 0, 1)";
+                }
+                big.style.transform = "none";
+                box.classList.add("open");
+                closeBtn.focus();
+            }
+
+            function close() {
+                if (box.hidden) {
+                    return;
+                }
+                box.classList.remove("open");
+                if (reduce) {
+                    box.hidden = true;
+                    origin.focus();
+                    return;
+                }
+                big.style.transition = "transform 260ms cubic-bezier(0.4, 0, 1, 1)";
+                big.style.transform = flip(origin.querySelector("img").getBoundingClientRect(), big.getBoundingClientRect());
+                setTimeout(function () {
+                    box.hidden = true;
+                    origin.focus();
+                }, 260);
+            }
+
+            document.querySelectorAll(".cert").forEach(function (btn) {
+                btn.addEventListener("click", function () { open(btn); });
+            });
+            closeBtn.addEventListener("click", close);
+            box.addEventListener("click", function (e) {
+                if (e.target === box) {
+                    close();
+                }
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    close();
+                }
+                if (e.key === "Tab" && !box.hidden) {
+                    e.preventDefault();
+                    closeBtn.focus();
+                }
+            });
+
+            // 견적 폼 (샘플: 전송하지 않음)
+            var form = document.querySelector(".form");
+            var submit = form.querySelector(".submit");
+            var sent = form.querySelector(".sent");
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                var firstBad = null;
+                form.querySelectorAll("[required]").forEach(function (input) {
+                    var field = input.closest(".field");
+                    field.classList.remove("invalid");
+                    if (!input.checkValidity() || !input.value.trim()) {
+                        void field.offsetWidth;
+                        field.classList.add("invalid");
+                        input.setAttribute("aria-invalid", "true");
+                        firstBad = firstBad || input;
+                    } else {
+                        input.removeAttribute("aria-invalid");
+                    }
+                });
+                if (firstBad) {
+                    firstBad.focus();
+                    return;
+                }
+                submit.disabled = true;
+                submit.classList.add("loading");
+                submit.querySelector(".label").textContent = "Sending";
+                setTimeout(function () {
+                    submit.disabled = false;
+                    submit.classList.remove("loading");
+                    submit.querySelector(".label").textContent = "Send request";
+                    sent.classList.remove("show");
+                    void sent.offsetWidth;
+                    sent.classList.add("show");
+                    form.reset();
+                }, 1200);
+            });
+        })();
+    </script>
+</body>
+</html>

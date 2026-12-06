@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>홈 추천안 | 대연 모션 샘플</title>
+    <link rel="stylesheet" href="assets/samples.css">
+    <style>
+        /* ---------- 1. 메인 비주얼: 슬라이드 제목 블러 리빌 + 진행형 인디케이터 ---------- */
+        .hero {
+            position: absolute;
+            inset: 0;
+            background: #1a1a1a;
+        }
+
+        .hero .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 1.2s ease-in-out, transform 6s linear;
+        }
+
+        .hero .slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgb(0 0 0 / 0.45);
+        }
+
+        .hero .slide.active { opacity: 1; transform: scale(1); }
+
+        .hero-copy {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: grid;
+            place-content: center;
+            padding: 0 24px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero-copy h3 {
+            margin: 0 0 10px;
+            font-size: clamp(24px, 3.6vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-copy p {
+            margin: 0;
+            font-size: clamp(12px, 1.3vw, 16px);
+            opacity: 0;
+        }
+
+        .hero-copy .w {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(8px);
+        }
+
+        .hero-copy.on .w {
+            animation: blur-in 700ms var(--ease-out) forwards;
+            animation-delay: calc(var(--i) * 90ms);
+        }
+
+        .hero-copy.on p { animation: fade-08 600ms var(--ease-out) 500ms forwards; }
+
+        @keyframes blur-in { to { opacity: 1; filter: blur(0); transform: none; } }
+        @keyframes fade-08 { to { opacity: 0.8; } }
+
+        .dots {
+            position: absolute;
+            left: 50%;
+            bottom: 22px;
+            z-index: 3;
+            display: flex;
+            gap: 8px;
+            transform: translateX(-50%);
+        }
+
+        .dots button {
+            position: relative;
+            width: 26px;
+            height: 4px;
+            padding: 0;
+            border: 0;
+            border-radius: 2px;
+            background: rgb(255 255 255 / 0.3);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* 터치 영역 확보 */
+        .dots button::after {
+            content: "";
+            position: absolute;
+            inset: -12px -2px;
+        }
+
+        .dots button i {
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            transform: scaleX(0);
+            transform-origin: left center;
+        }
+
+        .dots button.done i { transform: scaleX(1); }
+        .dots button.active i { animation: fill var(--dur, 4s) linear forwards; }
+
+        @keyframes fill { to { transform: scaleX(1); } }
+
+        /* ---------- 2. 헤더: 스크롤하면 투명 → 네이비 ---------- */
+        .scroller {
+            position: absolute;
+            inset: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .mock-header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            padding: 0 20px;
+            color: #fff;
+            background: rgb(4 16 31 / 0);
+            transition: background 250ms var(--ease-out), box-shadow 250ms var(--ease-out), height 250ms var(--ease-out);
+        }
+
+        .mock-header.solid {
+            background: rgb(4 16 31 / 0.94);
+            box-shadow: 0 6px 20px rgb(4 16 31 / 0.25);
+        }
+
+        .mock-header b { letter-spacing: 0.18em; }
+        .mock-header span { font-size: 12px; opacity: 0.8; }
+
+        .mock-visual {
+            height: 230px;
+            margin-top: -56px;
+            background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.35)), url("../img/home/banner/visual_banner_02.jpg") center / cover;
+        }
+
+        .mock-body {
+            display: grid;
+            gap: 10px;
+            padding: 18px 20px 120px;
+        }
+
+        .mock-body i {
+            display: block;
+            height: 12px;
+            border-radius: 6px;
+            background: #e3e8ef;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            right: 12px;
+            bottom: 10px;
+            z-index: 3;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgb(255 255 255 / 0.9);
+            color: var(--muted);
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        /* ---------- 3. 제품 카드 ---------- */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (max-width: 560px) {
+            .products { grid-template-columns: 1fr; }
+        }
+
+        .product {
+            display: block;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgb(0 52 102 / 0.06);
+            transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+        }
+
+        .product:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgb(0 52 102 / 0.14);
+        }
+
+        .product .img {
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .product img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 600ms var(--ease-expo);
+        }
+
+        .product:hover img { transform: scale(1.06); }
+
+        .product .info { padding: 12px 14px 14px; }
+        .product h4 { margin: 0 0 4px; font-size: 15px; }
+        .product p { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+
+        .more {
+            position: relative;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .more::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -3px;
+            height: 2px;
+            background: var(--navy);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 300ms var(--ease-out);
+        }
+
+        .product:hover .more::after,
+        .product:focus-visible .more::after { transform: scaleX(1); }
+
+        /* ---------- 4. 숫자로 보는 대연 ---------- */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            height: 100%;
+            align-content: center;
+        }
+
+        @media (max-width: 560px) {
+            .stats { grid-template-columns: 1fr; }
+        }
+
+        .stat { display: grid; gap: 4px; }
+
+        .stat .num {
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.1;
+        }
+
+        .stat .num small { font-size: 0.5em; font-weight: 700; margin-left: 2px; }
+        .stat .label { color: rgb(255 255 255 / 0.65); font-size: 13px; }
+
+        .stage.dark .stat + .stat { border-left: 1px solid rgb(255 255 255 / 0.12); padding-left: 16px; }
+
+        @media (max-width: 560px) {
+            .stage.dark .stat + .stat { border-left: 0; padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="topbar-brand" href="index.html">DAEYOUN</a>
+            <nav aria-label="샘플 목록">
+                <a href="index.html">개요</a>
+                <a href="splash.html">스플래시</a>
+                <a href="home.html">홈</a>
+                <a href="about.html">회사소개</a>
+                <a href="product.html">제품</a>
+                <a href="tech.html">기술</a>
+                <a href="contact.html">고객지원</a>
+                <a href="chatbot.html">챗봇</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <h1>홈 화면 추천안</h1>
+            <p>메인 비주얼, 헤더, 제품 카드에 짧은 모션을 더하고, 회사의 실제 실적을 숫자로 보여 주는 섹션을 새로 제안합니다.</p>
+        </header>
+
+        <section class="demos">
+            <article class="demo wide" data-demo="hero">
+                <div class="demo-head">
+                    <h2>메인 비주얼 제목 + 진행형 인디케이터 <span class="badge must">추천</span></h2>
+                    <p>슬라이드가 바뀔 때마다 제목이 단어 단위로 또렷해지고, 아래 점은 다음 슬라이드까지 남은 시간을 막대로 채워 보여 줍니다. 배경은 아주 천천히 줌아웃됩니다.</p>
+                </div>
+                <div class="stage ratio">
+                    <div class="hero">
+                        <div class="slide" style="background-image:url('../img/home/banner/visual_banner_01.jpg')"></div>
+                        <div class="slide" style="background-image:url('../img/home/banner/visual_banner_02.jpg')"></div>
+                        <div class="slide" style="background-image:url('../img/home/banner/visual_banner_03.jpg')"></div>
+                    </div>
+                    <div class="hero-copy"><h3 data-split="word">Connecting the World</h3><p>대연은 안전과 혁신, 신뢰를 통해 세상을 이어줍니다.</p></div>
+                    <div class="dots" role="group" aria-label="슬라이드 선택">
+                        <button type="button" aria-label="1번 슬라이드"><i></i></button>
+                        <button type="button" aria-label="2번 슬라이드"><i></i></button>
+                        <button type="button" aria-label="3번 슬라이드"><i></i></button>
+                    </div>
+                </div>
+                <div class="demo-foot"><code>46 블러 리빌 + 09 페이지 인디케이터 + 13 진행 바</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo" data-demo="header">
+                <div class="demo-head">
+                    <h2>헤더 배경 전환 <span class="badge rec">권장</span></h2>
+                    <p>메인 비주얼 위에서는 투명하다가, 내려가면 네이비 배경과 그림자가 생깁니다. 아래 화면 안에서 스크롤해 보세요.</p>
+                </div>
+                <div class="stage">
+                    <div class="scroller" tabindex="0" aria-label="헤더 전환 미리보기">
+                        <div class="mock-header"><b>DAEYOUN</b><span>ABOUT · PRODUCTS · TECHNOLOGY</span></div>
+                        <div class="mock-visual"></div>
+                        <div class="sentinel"></div>
+                        <div class="mock-body"><i></i><i style="width:80%"></i><i style="width:65%"></i><i></i><i style="width:72%"></i><i style="width:50%"></i><i></i><i style="width:85%"></i></div>
+                    </div>
+                    <span class="scroll-hint">안에서 스크롤</span>
+                </div>
+                <div class="demo-foot"><code>상태 전환 250ms · IntersectionObserver</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo" data-demo="products">
+                <div class="demo-head">
+                    <h2>핵심 제품 카드 <span class="badge rec">권장</span></h2>
+                    <p>섹션에 들어오면 카드가 차례로 올라오고, 마우스를 올리면 사진이 살짝 확대되며 "자세히 보기" 밑줄이 그려집니다.</p>
+                </div>
+                <div class="stage stage-pad">
+                    <div class="products" data-stagger>
+                        <a class="product reveal-item" href="#">
+                            <div class="img"><img src="../img/home/solution/content_02_list_01.jpg" alt="PE 볼밸브"></div>
+                            <div class="info"><h4>PE 볼밸브</h4><p>기밀성과 내구성을 갖춘 밸브</p><span class="more">자세히 보기</span></div>
+                        </a>
+                        <a class="product reveal-item" href="#">
+                            <div class="img"><img src="../img/home/solution/content_02_list_02.jpg" alt="EF 이음관"></div>
+                            <div class="info"><h4>EF 이음관</h4><p>정밀 시공, 안전한 연결</p><span class="more">자세히 보기</span></div>
+                        </a>
+                        <a class="product reveal-item" href="#">
+                            <div class="img"><img src="../img/home/solution/content_02_list_03.jpg" alt="HF 이음관"></div>
+                            <div class="info"><h4>HF 이음관</h4><p>열융착으로 견고한 접합</p><span class="more">자세히 보기</span></div>
+                        </a>
+                    </div>
+                </div>
+                <div class="demo-foot"><code>스크롤 리빌 스태거 80ms + 51 언더라인</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <article class="demo" data-demo="stats">
+                <div class="demo-head">
+                    <h2>숫자로 보는 대연 (신규 섹션) <span class="badge opt">선택</span></h2>
+                    <p>제품 섹션과 홍보 영상 사이에 회사 실적을 숫자로 보여 주는 띠를 넣는 안입니다. 수치는 회사연혁·인증서 페이지에 이미 있는 내용입니다.</p>
+                </div>
+                <div class="stage dark stage-pad">
+                    <div class="stats">
+                        <div class="stat"><span class="num"><span data-to="1000">0</span><small>만불</small></span><span class="label">수출의 탑 수상 (2014)</span></div>
+                        <div class="stat"><span class="num"><span data-to="22">0</span><small>건</small></span><span class="label">국내외 인증 보유</span></div>
+                        <div class="stat"><span class="num"><span data-to="2">0</span><small>곳</small></span><span class="label">아산 생산 공장</span></div>
+                    </div>
+                </div>
+                <div class="demo-foot"><code>29 숫자 카운터 1.2초</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="assets/samples.js"></script>
+    <script>
+        (function () {
+            var P = window.DemoPlayers;
+
+            // 1. 메인 비주얼
+            var heroTimer = null;
+            P.hero = function (demo, reduce) {
+                var slides = demo.querySelectorAll(".slide");
+                var dots = demo.querySelectorAll(".dots button");
+                var copy = demo.querySelector(".hero-copy");
+                var dur = 4000;
+                var index = 0;
+                demo.style.setProperty("--dur", dur + "ms");
+
+                function show(n) {
+                    index = n;
+                    slides.forEach(function (s, i) { s.classList.toggle("active", i === n); });
+                    dots.forEach(function (d, i) {
+                        d.classList.remove("active");
+                        d.classList.toggle("done", !reduce && i < n);
+                        if (i === n) {
+                            void d.offsetWidth;
+                            d.classList.add("active");
+                        }
+                    });
+                    copy.classList.remove("on");
+                    void copy.offsetWidth;
+                    copy.classList.add("on");
+                    clearTimeout(heroTimer);
+                    if (!reduce) {
+                        heroTimer = setTimeout(function () { show((index + 1) % slides.length); }, dur);
+                    }
+                }
+
+                dots.forEach(function (d, i) {
+                    d.onclick = function () { show(i); };
+                });
+                show(0);
+            };
+
+            // 2. 헤더
+            P.header = function (demo) {
+                var scroller = demo.querySelector(".scroller");
+                var header = demo.querySelector(".mock-header");
+                scroller.scrollTop = 0;
+                header.classList.remove("solid");
+                if (demo._io) {
+                    return;
+                }
+                demo._io = new IntersectionObserver(function (entries) {
+                    header.classList.toggle("solid", !entries[0].isIntersecting);
+                }, { root: scroller, rootMargin: "-56px 0px 0px 0px" });
+                demo._io.observe(demo.querySelector(".sentinel"));
+            };
+
+            // 4. 숫자 카운터
+            P.stats = function (demo, reduce) {
+                demo.querySelectorAll("[data-to]").forEach(function (el) {
+                    var to = parseFloat(el.dataset.to);
+                    var fmt = function (v) { return Math.round(v).toLocaleString("ko-KR"); };
+                    if (reduce) {
+                        el.textContent = fmt(to);
+                        return;
+                    }
+                    var start = performance.now();
+                    (function frame(now) {
+                        var t = Math.min((now - start) / 1200, 1);
+                        el.textContent = fmt(to * (1 - Math.pow(1 - t, 3)));
+                        if (t < 1) {
+                            requestAnimationFrame(frame);
+                        }
+                    })(start);
+                });
+            };
+        })();
+    </script>
+</body>
+</html>

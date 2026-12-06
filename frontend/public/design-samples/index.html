@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>대연 홈페이지 모션 추천 샘플</title>
+    <link rel="stylesheet" href="assets/samples.css">
+    <style>
+        .intro {
+            display: grid;
+            gap: 6px;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .intro b { color: var(--text); }
+
+        .section-title {
+            margin: 44px 0 0;
+            font-size: 20px;
+            letter-spacing: -0.01em;
+        }
+
+        .rec-table a {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .rec-table td:first-child { white-space: nowrap; }
+        .rec-table code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="topbar-brand" href="index.html">DAEYOUN</a>
+            <nav aria-label="샘플 목록">
+                <a href="index.html">개요</a>
+                <a href="splash.html">스플래시</a>
+                <a href="home.html">홈</a>
+                <a href="about.html">회사소개</a>
+                <a href="product.html">제품</a>
+                <a href="tech.html">기술</a>
+                <a href="contact.html">고객지원</a>
+                <a href="chatbot.html">챗봇</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <h1>대연 홈페이지 모션 추천 샘플</h1>
+            <p>oh-my-orchestra의 app-motion-patterns 스킬(텍스트 모션 샘플 10종 포함)을 기준으로, 지금 홈페이지에 넣으면 좋을 모션을 화면별로 골라 실제 사진과 데이터로 재현했습니다. 사이트 코드는 아직 바꾸지 않았습니다.</p>
+        </header>
+
+        <div class="intro">
+            <span><b>방향</b> B2B 제조사 기업 사이트이므로 신뢰가 먼저입니다. 움직임은 짧고 절제하며, 한 화면에 눈에 띄는 모션은 하나만 둡니다.</span>
+            <span><b>톤</b> 지금 사이트 색(네이비 #003466, 딥네이비 #04101f)과 Noto Sans KR을 그대로 씁니다.</span>
+            <span><b>공통 규칙</b> transform·opacity만 움직이고, 동작 줄이기 설정을 켜면 모든 모션이 완성 상태로 바로 보입니다.</span>
+        </div>
+
+        <p class="intro"><span><b>모아 보기</b> <a href="process.html">제조 공정도 모션</a> · <a href="gnb.html">GNB 제안</a> · <a href="로고시안.html">로고 리뉴얼 시안</a> · <a href="미국페이지.html">미국 페이지</a> · <a href="chatbot.html">챗봇 시안</a></span></p>
+
+        <h2 class="section-title">추천 목록</h2>
+        <div class="table-wrap">
+            <table class="rec-table">
+                <thead>
+                    <tr><th>우선</th><th>화면</th><th>위치</th><th>모션</th><th>효과</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="badge must">추천</span></td><td><a href="splash.html">스플래시</a></td><td>홈 첫 진입</td><td>A안 이음 연결 <code>라인 + 팝 + 44 + 46</code></td><td>슬로건과 제품을 한 장면으로, 3.7초 → 2.8초</td></tr>
+                    <tr><td><span class="badge must">추천</span></td><td><a href="home.html">홈</a></td><td>메인 비주얼</td><td>제목 블러 리빌 + 진행형 인디케이터 <code>46 + 09 + 13</code></td><td>슬라이드 전환이 또렷해지고 다음 슬라이드까지 시간이 보임</td></tr>
+                    <tr><td><span class="badge rec">권장</span></td><td><a href="home.html">홈</a></td><td>헤더</td><td>스크롤 시 투명 → 네이비</td><td>사진 위 가독성과 스크롤 후 구분감</td></tr>
+                    <tr><td><span class="badge rec">권장</span></td><td><a href="home.html">홈</a></td><td>핵심 제품 카드</td><td>스태거 리빌 + 사진 확대 + 밑줄 <code>51</code></td><td>누를 수 있는 카드임을 알림</td></tr>
+                    <tr><td><span class="badge opt">선택</span></td><td><a href="home.html">홈</a></td><td>신규 실적 띠</td><td>숫자 카운터 <code>29</code></td><td>수출의 탑·인증 수를 한눈에</td></tr>
+                    <tr><td><span class="badge must">추천</span></td><td><a href="about.html">서브 공통</a></td><td>서브비주얼</td><td>배경 줌아웃 + 스플릿 레터 <code>44</code></td><td>모든 서브 페이지 진입에 일관된 첫인상</td></tr>
+                    <tr><td><span class="badge rec">권장</span></td><td><a href="about.html">회사소개</a></td><td>회사연혁</td><td>타임라인 라인 드로우 + 스태거</td><td>시간 흐름이 보이는 연혁</td></tr>
+                    <tr><td><span class="badge opt">선택</span></td><td><a href="about.html">회사소개</a></td><td>CEO 인사말</td><td>마커 하이라이트 <code>50</code></td><td>핵심 문장 두 곳만 강조</td></tr>
+                    <tr><td><span class="badge must">추천</span></td><td><a href="product.html">제품</a></td><td>주요치수 표</td><td>규격 탭 인디케이터 <code>35</code></td><td>KR·US·JP 표를 한 자리에서 전환</td></tr>
+                    <tr><td><span class="badge rec">권장</span></td><td><a href="product.html">제품</a></td><td>주요치수 표</td><td>사이즈 칩 + 행 강조 <code>34</code></td><td>긴 표에서 원하는 사이즈로 바로 이동</td></tr>
+                    <tr><td><span class="badge must">추천</span></td><td><a href="tech.html">기술</a></td><td>생산시스템</td><td>원스탑 솔루션 단계 흐름 <code>15</code></td><td>4단계 공정이 흐름으로 읽힘</td></tr>
+                    <tr><td><span class="badge rec">권장</span></td><td><a href="tech.html">기술</a></td><td>품질보증시스템</td><td>설비 탭 + 사진 교차 전환 <code>35 + 46</code></td><td>설비 4종을 한 화면에서 비교 (미국 페이지와 같은 구성)</td></tr>
+                    <tr><td><span class="badge rec">권장</span></td><td><a href="tech.html">기술</a></td><td>인증서</td><td>갤러리 확대 <code>39 셰어드 엘리먼트</code></td><td>인증서를 페이지 이동 없이 크게 확인</td></tr>
+                    <tr><td><span class="badge must">추천</span></td><td><a href="contact.html">고객지원</a></td><td>지도 (홈·오시는 길)</td><td>스켈레톤 + 시머 <code>02 + 03</code></td><td>지도 로딩 중 빈칸 대신 자리 유지</td></tr>
+                    <tr><td><span class="badge rec">권장</span></td><td><a href="contact.html">고객지원</a></td><td>문의안내</td><td>연락처 복사 + 토스트 <code>22</code></td><td>전화·팩스·주소를 바로 가져감</td></tr>
+                    <tr><td><span class="badge opt">선택</span></td><td><a href="contact.html">고객지원</a></td><td>카다로그</td><td>다운로드 카드 호버</td><td>받을 수 있는 자료임을 알림</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="assets/samples.js"></script>
+</body>
+</html>

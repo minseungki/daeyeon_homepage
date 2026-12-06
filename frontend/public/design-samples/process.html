@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>제조 공정도 모션 시안 | 대연 모션 샘플</title>
+    <link rel="stylesheet" href="assets/samples.css">
+    <style>
+        .stage.white { background: #fff; }
+
+        /* =========================================================
+           공통: 파이프라인 흐름 (A안·B안)
+           ========================================================= */
+        .flow {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 56px 44px;
+            padding: 30px 46px;
+        }
+
+        .flow svg.pipe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        .pipe .track {
+            fill: none;
+            stroke: #e3e9f1;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .pipe .fill {
+            fill: none;
+            stroke: var(--navy);
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .pipe .dot {
+            fill: #f2b705;
+            stroke: #fff;
+            stroke-width: 3;
+        }
+
+        .pipe .end-label {
+            font: 700 13px "Noto Sans KR", sans-serif;
+            fill: var(--muted);
+        }
+
+        .node {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            align-content: start;
+            gap: 6px;
+            min-height: 132px;
+            padding: 16px 16px 14px;
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            transition: border-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out);
+        }
+
+        .node .no {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #eef2f7;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+            transition: background 300ms var(--ease-out), color 300ms var(--ease-out);
+        }
+
+        .node h3 {
+            margin: 2px 0 0;
+            font-size: 16px;
+            letter-spacing: -0.01em;
+            color: #5f6b7a;
+            transition: color 300ms var(--ease-out);
+        }
+
+        .node p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 12.5px;
+            line-height: 1.5;
+            transition: color 300ms var(--ease-out);
+        }
+
+        .node.lit {
+            border-color: var(--navy);
+            box-shadow: 0 10px 24px rgb(0 52 102 / 0.12);
+            transform: translateY(-2px);
+        }
+
+        .node.lit .no { background: var(--navy); color: #fff; animation: no-pop 420ms var(--ease-pop); }
+        .node.lit h3 { color: var(--text); }
+        .node.lit p { color: var(--muted); }
+
+        @keyframes no-pop { 40% { transform: scale(1.2); } }
+
+        /* 2행은 오른쪽에서 왼쪽으로 (원래 공정도와 같은 ㄹ자 흐름) */
+        .flow .node:nth-of-type(5) { grid-row: 2; grid-column: 4; }
+        .flow .node:nth-of-type(6) { grid-row: 2; grid-column: 3; }
+        .flow .node:nth-of-type(7) { grid-row: 2; grid-column: 2; }
+        .flow .node:nth-of-type(8) { grid-row: 2; grid-column: 1; }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            padding: 0 46px 22px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .legend i {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 6px;
+            border-radius: 50%;
+            vertical-align: -1px;
+        }
+
+        /* =========================================================
+           B안: 사진 카드
+           ========================================================= */
+        .flow.photo { gap: 60px 40px; }
+
+        .flow.photo .node {
+            gap: 0;
+            min-height: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .ph {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: var(--navy-deep);
+        }
+
+        .ph img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            transform: scale(1.14);
+            transition: transform 1100ms var(--ease-expo);
+        }
+
+        /* 아직 지나가지 않은 단계는 남색으로 덮어 둔다 */
+        .ph::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--navy-deep);
+            opacity: 0.78;
+            transition: opacity 600ms var(--ease-out);
+        }
+
+        .ph .no {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+            background: rgb(255 255 255 / 0.9);
+        }
+
+        .ph .tag {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            z-index: 1;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #f2b705;
+            color: var(--navy-ink);
+            font-size: 11.5px;
+            font-weight: 800;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 300ms var(--ease-out) 250ms, transform 400ms var(--ease-pop) 250ms;
+        }
+
+        .flow.photo .txt {
+            display: grid;
+            gap: 4px;
+            padding: 12px 14px 14px;
+        }
+
+        .flow.photo .node.lit .ph img { transform: scale(1); }
+        .flow.photo .node.lit .ph::after { opacity: 0; }
+        .flow.photo .node.lit .ph .tag { opacity: 1; transform: none; }
+        .flow.photo .node:hover .ph img { transform: scale(1.04); }
+
+        @media (max-width: 760px) {
+            .flow, .flow.photo { grid-template-columns: 1fr; gap: 22px; padding: 40px 18px 40px 56px; }
+            .flow .node:nth-of-type(n) { grid-row: auto; grid-column: 1; }
+            .node { min-height: 0; }
+            .flow.photo .node { grid-template-columns: 112px 1fr; }
+            .flow.photo .ph { aspect-ratio: auto; min-height: 100%; }
+            .ph .tag { display: none; }
+            .legend { padding: 0 18px 22px; }
+        }
+
+        .note {
+            margin: 14px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="topbar-brand" href="index.html">DAEYOUN</a>
+            <nav aria-label="샘플 목록">
+                <a href="index.html">개요</a>
+                <a href="process.html">제조 공정도</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <header class="page-head">
+            <h1>대연 제조 공정도 모션 시안</h1>
+            <p>생산시스템 페이지의 제조 공정도(수입 검사부터 포장까지 8단계)를 움직이는 그래픽으로 바꾸는 안입니다. 두 안 모두 입고에서 시작한 배관이 지금 공정도와 같은 ㄹ자 흐름으로 그려지고, 노란 점(제품)이 지나가는 단계마다 카드가 켜집니다. 공정 이름과 설명은 지금 공정도 문구를 그대로 썼습니다.</p>
+        </header>
+
+        <section class="demos">
+            <!-- A안 -->
+            <article class="demo wide" data-demo="flowA">
+                <div class="demo-head">
+                    <h2>A안. 파이프라인 흐름 <span class="badge must">추천</span></h2>
+                    <p>글과 번호만으로 전체 흐름을 한눈에 보여 줍니다. 가볍고 깔끔해서 공정도 하나만 따로 두는 자리에 맞습니다. 모바일에서는 세로 한 줄로 바뀝니다.</p>
+                </div>
+                <div class="stage white">
+                    <div class="flow" data-flow="a">
+                        <svg class="pipe" aria-hidden="true">
+                            <path class="track"/>
+                            <path class="fill"/>
+                            <circle class="dot" r="9"/>
+                            <text class="end-label in">입고</text>
+                            <text class="end-label out">출하</text>
+                        </svg>
+                    </div>
+                    <div class="legend"><span><i style="background:var(--navy)"></i>완료된 공정</span><span><i style="background:#f2b705"></i>현재 위치의 제품</span></div>
+                </div>
+                <div class="demo-foot"><code>약 6.5초 · 라인 드로우 + 경로 따라 이동 + 단계 점등</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+
+            <!-- B안 -->
+            <article class="demo wide" data-demo="flowB">
+                <div class="demo-head">
+                    <h2>B안. 사진이 섞인 파이프라인 <span class="badge rec">권장</span></h2>
+                    <p>A안과 같은 흐름에 단계마다 실제 공장 사진을 넣었습니다. 아직 지나지 않은 단계는 남색으로 덮여 있다가, 제품이 도착하면 사진이 걷히면서 살짝 당겨지고 핵심 수치(12시간, 100% 등)가 붙습니다. 지금 페이지 아래쪽에 따로 있는 공정 사진을 공정도 안으로 합치는 안입니다. 모바일에서는 사진이 왼쪽 작은 썸네일로 바뀝니다.</p>
+                </div>
+                <div class="stage white">
+                    <div class="flow photo" data-flow="b">
+                        <svg class="pipe" aria-hidden="true">
+                            <path class="track"/>
+                            <path class="fill"/>
+                            <circle class="dot" r="9"/>
+                            <text class="end-label in">입고</text>
+                            <text class="end-label out">출하</text>
+                        </svg>
+                    </div>
+                    <div class="legend"><span><i style="background:var(--navy)"></i>완료된 공정</span><span><i style="background:#f2b705"></i>현재 위치의 제품</span></div>
+                </div>
+                <div class="demo-foot"><code>약 8초 · 라인 드로우 + 사진 덮개 걷힘 + 1.14→1 줌 + 수치 태그 팝</code><button class="replay" type="button">다시 재생</button></div>
+            </article>
+        </section>
+
+        <p class="note">B안 사진은 지금 사이트의 생산·품질 사진 중 단계에 가장 가까운 것을 골랐습니다. 일부 사진은 아래쪽에 한글 설명이 박혀 있어 위쪽 위주로 잘라 보이게 했고, 실제 적용 때는 글자 없는 원본 사진이나 단계별 새 촬영본이 있으면 더 좋습니다.</p>
+    </main>
+
+    <script src="assets/samples.js"></script>
+    <script>
+        (function () {
+            // 지금 공정도(production_flow.svg)에 있는 문구 + B안 사진·태그
+            var IMG = "../img/tech/";
+            var STEPS = [
+                ["수입 검사", "자체 QA, LOT별 전수검사", "용융지수 · 수분함량 확인", "quality_assurance_img_06.jpg", "LOT 전수"],
+                ["사출 성형", "원재료 투입 → 초품 제작", "외관 · 치수 · 중량 검사", "production_img_04.jpg", "초품 검사"],
+                ["기계 가공", "사이즈별 정밀 가공", "12시간 냉각 후 재검사", "production_img_06.jpg", "12시간 냉각"],
+                ["사전 조립", "바디 · 엔드 · 볼 수동 조립", "작업자 100% 전수 육안검사", "production_img_09.jpg", "100% 육안"],
+                ["용착", "최신 용착기 자동 용착", "24시간 안정화 · 일련번호", "production_img_05.jpg", "24시간 안정화"],
+                ["공정 검사", "EN · KS · ASME 국제규격", "치수 · 기밀 · 정수압 검사", "quality_assurance_img_01.jpg", "정수압"],
+                ["최종 조립", "100% 전수검사 후 완제품", "QR 바코드 추적성 부착", "production_img_08.jpg", "QR 추적"],
+                ["포장", "발주 수량별 완제품 포장", "운송차량 적재 · 고객 출하", "production_img_03.jpg", "출하"]
+            ];
+            var P = window.DemoPlayers;
+            var reduce = window.DY_REDUCE;
+            var vertical = window.matchMedia("(max-width: 760px)");
+
+            function setupFlow(flow, withPhoto, dur) {
+                STEPS.forEach(function (s, i) {
+                    var el = document.createElement("div");
+                    el.className = "node";
+                    var text = "<h3>" + s[0] + "</h3><p>" + s[1] + "<br>" + s[2] + "</p>";
+                    if (withPhoto) {
+                        el.innerHTML = '<div class="ph"><img src="' + IMG + s[3] + '" alt="' + s[0] + ' 공정 사진" loading="lazy"><span class="no">' + (i + 1) + '</span><span class="tag">' + s[4] + '</span></div><div class="txt">' + text + "</div>";
+                    } else {
+                        el.innerHTML = '<span class="no">' + (i + 1) + "</span>" + text;
+                    }
+                    flow.appendChild(el);
+                });
+
+                var svg = flow.querySelector("svg");
+                var track = svg.querySelector(".track");
+                var fill = svg.querySelector(".fill");
+                var dot = svg.querySelector(".dot");
+                var labelIn = svg.querySelector(".in");
+                var labelOut = svg.querySelector(".out");
+                var nodes = Array.from(flow.querySelectorAll(".node"));
+                var stops = [];
+                var total = 0;
+                var raf = null;
+
+                function centerOf(el) {
+                    var b = flow.getBoundingClientRect();
+                    var r = el.getBoundingClientRect();
+                    return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, w: r.width, h: r.height };
+                }
+
+                function layout() {
+                    var c = nodes.map(centerOf);
+                    var d;
+                    if (vertical.matches) {
+                        var x = c[0].x - c[0].w / 2 - 24;
+                        d = "M" + x + " " + (c[0].y - c[0].h / 2 - 24);
+                        c.forEach(function (p) { d += " L" + x + " " + p.y; });
+                        d += " L" + x + " " + (c[7].y + c[7].h / 2 + 24);
+                        stops = c.map(function (p) { return { x: x, y: p.y }; });
+                        labelIn.setAttribute("x", x + 12); labelIn.setAttribute("y", c[0].y - c[0].h / 2 - 20);
+                        labelOut.setAttribute("x", x + 12); labelOut.setAttribute("y", c[7].y + c[7].h / 2 + 28);
+                    } else {
+                        var startX = c[0].x - c[0].w / 2 - 30;
+                        d = "M" + startX + " " + c[0].y;
+                        for (var i = 0; i < c.length; i++) {
+                            var p = c[i];
+                            if (i === 4) {
+                                // 4 → 5: 오른쪽으로 돌아 내려오는 U턴
+                                var bend = p.w / 2 + 30;
+                                d += " C" + (c[3].x + bend + 20) + " " + c[3].y + " " + (p.x + bend + 20) + " " + p.y + " " + p.x + " " + p.y;
+                            } else {
+                                d += " L" + p.x + " " + p.y;
+                            }
+                        }
+                        d += " L" + (c[7].x - c[7].w / 2 - 30) + " " + c[7].y;
+                        stops = c;
+                        labelIn.setAttribute("x", startX - 6); labelIn.setAttribute("y", c[0].y - 16);
+                        labelOut.setAttribute("x", c[7].x - c[7].w / 2 - 36); labelOut.setAttribute("y", c[7].y + 30);
+                    }
+                    track.setAttribute("d", d);
+                    fill.setAttribute("d", d);
+                    total = fill.getTotalLength();
+                    fill.style.strokeDasharray = total;
+                    // 각 단계 중심까지의 경로 길이
+                    stops = stops.map(function (s) {
+                        var best = 0, bestD = Infinity;
+                        for (var L = 0; L <= total; L += 4) {
+                            var pt = fill.getPointAtLength(L);
+                            var dd = (pt.x - s.x) * (pt.x - s.x) + (pt.y - s.y) * (pt.y - s.y);
+                            if (dd < bestD) { bestD = dd; best = L; }
+                        }
+                        return best;
+                    });
+                }
+
+                function setProgress(L) {
+                    fill.style.strokeDashoffset = total - L;
+                    var pt = fill.getPointAtLength(Math.min(L, total));
+                    dot.setAttribute("cx", pt.x);
+                    dot.setAttribute("cy", pt.y);
+                    nodes.forEach(function (n, i) { n.classList.toggle("lit", L >= stops[i] - 1); });
+                }
+
+                function play() {
+                    layout();
+                    cancelAnimationFrame(raf);
+                    if (reduce) {
+                        setProgress(total);
+                        return;
+                    }
+                    nodes.forEach(function (n) { n.classList.remove("lit"); });
+                    var start = performance.now();
+                    (function frame(now) {
+                        var t = Math.min((now - start) / dur, 1);
+                        // 단계마다 잠깐 머무는 느낌: 진행에 살짝 계단을 섞는다
+                        var eased = t < 1 ? t - Math.sin(t * Math.PI * 2 * 8) / (Math.PI * 2 * 8) * 0.6 : 1;
+                        setProgress(total * Math.max(0, Math.min(1, eased)));
+                        if (t < 1) {
+                            raf = requestAnimationFrame(frame);
+                        }
+                    })(start);
+                }
+
+                var resizeTimer = null;
+                window.addEventListener("resize", function () {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(function () {
+                        if (!total) {
+                            return;
+                        }
+                        cancelAnimationFrame(raf);
+                        layout();
+                        setProgress(total);
+                    }, 150);
+                });
+
+                // 사진이 늦게 뜨면 카드 높이가 바뀌므로 경로를 다시 잡는다
+                flow.querySelectorAll("img").forEach(function (img) {
+                    img.addEventListener("load", function () {
+                        if (total) {
+                            var lit = flow.querySelectorAll(".node.lit").length;
+                            layout();
+                            if (lit === nodes.length) {
+                                setProgress(total);
+                            }
+                        }
+                    });
+                });
+
+                return play;
+            }
+
+            P.flowA = setupFlow(document.querySelector('[data-flow="a"]'), false, 6500);
+            P.flowB = setupFlow(document.querySelector('[data-flow="b"]'), true, 8000);
+        })();
+    </script>
+</body>
+</html>
