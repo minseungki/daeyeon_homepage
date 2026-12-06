@@ -7,7 +7,6 @@ import { asset } from "@/lib/asset";
 import { useDesign } from "./DesignProvider";
 import LangSwitch from "./LangSwitch";
 import { NAV_GROUPS, PREFIX as PREFIXES, UI, type Lang } from "./i18n";
-import V2Logo from "./V2Logo";
 
 // GNB 시안의 짧은 메뉴 이름 (navGroups 와 같은 순서, 국문·영문 공통)
 const SHORT = ["ABOUT", "PRODUCTS", "TECHNOLOGY", "CONTACT"];
@@ -104,8 +103,9 @@ export default function V2Header({ lang = "ko" }: { lang?: Lang }) {
         <header className={headClass} data-gnb={gnb}>
             <div className="v2-head-bar">
                 <Link href={PREFIX} className="v2-head-logo" aria-label={t.home} onClick={closeAll}>
-                    {/* 로고는 C안(관 단면 워드마크)으로 확정. 국문은 "주식회사 대연", 영문은 해외용 문구를 아랫줄에 쓴다 */}
-                    <V2Logo id="c" tone={lightLogo ? "light" : "dark"} lang={lang} />
+                    {/* 로고는 레거시 CI 를 SVG 로 옮긴 것. 밝은 배경용(색)과 어두운 배경용(흰색)을 둘 다 불러 두고 바꿔 보여 준다 (전환 때 깜빡임 방지) */}
+                    <img className="v2-head-logo-img" src={asset("img/v2/logo-header.svg")} alt="" hidden={!lightLogo} />
+                    <img className="v2-head-logo-img" src={asset("img/v2/logo-header-dark.svg")} alt="" hidden={lightLogo} />
                 </Link>
 
                 {/* A / A+ : 메가 패널 */}

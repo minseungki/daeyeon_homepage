@@ -15,7 +15,7 @@ export default function V2Footer({ lang = "ko" }: { lang?: Lang }) {
     return (
         <footer className="v2-footer">
             <div className="container v2-footer-inner">
-                <img loading="lazy" decoding="async" className="v2-footer-logo" src={asset("img/home/footer_logo.gif")} alt="DAEYOUN Co.,Ltd."/>
+                <img loading="lazy" decoding="async" className="v2-footer-logo" src={asset("img/v2/logo-footer.svg")} alt="DAEYOUN Co.,Ltd."/>
                 <div className="v2-footer-info">
                     {en ? (
                         <>

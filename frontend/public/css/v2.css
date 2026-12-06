@@ -99,6 +99,9 @@
     padding: 0 32px;
 }
 .v2-head-logo { display: flex; align-items: center; }
+.v2-head-logo-img { height: 40px; width: auto; }
+.v2-head-logo-img[hidden] { display: none; }
+@media (max-width: 767px) { .v2-head-logo-img { height: 32px; } }
 
 /* 헤더 배경 전환 모션을 끄면 전환 없이 바로 바뀐다 */
 html[data-m-home-header="off"] .v2-head::before { transition: none; }
@@ -195,6 +198,7 @@ html[data-m-home-header="off"] .v2-head::before { transition: none; }
     backdrop-filter: blur(10px);
 }
 .v2-head-b .v2-logo { font-size: 18px; }
+.v2-head-b .v2-head-logo-img { height: 30px; }
 .v2-gb-menu { position: relative; display: flex; margin: 0 auto; }
 .v2-gb-menu > li { position: relative; }
 .v2-gb-menu > li > a {
@@ -570,7 +574,7 @@ html[data-m-home-header="off"] .v2-head::before { transition: none; }
 /* ---------- 푸터 ---------- */
 .v2-footer { padding: 72px 0; background: #1a1a1a; color: #888; font-size: 14px; text-align: center; }
 .v2-footer-inner { display: grid; justify-items: center; gap: 20px; }
-.v2-footer-logo { height: 30px; width: auto; filter: brightness(0.9); }
+.v2-footer-logo { height: 40px; width: auto; }
 .v2-footer-info { display: grid; gap: 6px; }
 .v2-footer-info a { text-decoration: underline; text-underline-offset: 3px; }
 .v2-footer-copy { color: #666; font-size: 13px; }
