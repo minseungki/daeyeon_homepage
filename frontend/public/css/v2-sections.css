@@ -324,9 +324,10 @@ html[data-m-tech-qa="off"] .v2-qa-extra { display: none; }
     .v2-scene .is-overview .v2-scene-badge .name { display: none; }
 }
 @container (max-width: 511px) {
-    .v2-scene-stage, .v2-scene.is-factory .v2-scene-stage { max-height: none; aspect-ratio: 1; }
-    .v2-scene.is-factory .v2-scene-stage { aspect-ratio: 4 / 3; }
+    .v2-scene-stage, .v2-scene.is-factory .v2-scene-stage { max-height: none; aspect-ratio: 4 / 3; }
     .v2-scene-controls { top: 8px; right: 8px; gap: 6px; }
+    /* 확대하면 이름표가 버튼에 가린다. 이름은 아래 버튼과 설명에 나온다 */
+    .v2-scene-stage:not(.is-overview) .v2-scene-badge { display: none; }
     .v2-scene .v2-scene-controls button { padding: 0 12px; }
     .v2-scene-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -917,8 +917,8 @@ export function createProcessScene(host, { onFrame } = {}) {
 
     /* ---------- 카메라 ---------- */
     const camera = new THREE.PerspectiveCamera(17, 2, 1, 400);
-    // 휴대폰 폭에서는 트럭·크레인 일부를 잘라 내고 건물을 크게 잡는다
-    const overview = () => (host.clientWidth < 480 ? { x: -0.4, y: 7.6, w: 22, h: 19 } : { x: -0.8, y: 8.75, w: 36, h: 19.6 });
+    // 휴대폰 폭에서도 크레인부터 트럭까지 모두 담는다. 남는 폭이 없어 가운데를 맞춘다
+    const overview = () => (host.clientWidth < 480 ? { x: 0, y: 8.75, w: 36, h: 19.6 } : { x: -0.8, y: 8.75, w: 36, h: 19.6 });
     const view = overview();
     let target = overview();
     let focused = null;

@@ -27,7 +27,6 @@ export const LOGO_OPTIONS = [
     { id: "e", label: "E안 EF 소켓", badge: "선택" },
 ] as const satisfies readonly Option<string>[];
 
-// 제조 공정도는 C안(3층 공장 3D)으로 확정되어 시안 패널에서 뺐다. ProcessFlow 가 A~D 를 그대로 갖고 있어, 바꾸려면 PROCESS_ID 만 고친다
 export const PROCESS_OPTIONS = [
     { id: "a", label: "A안 파이프라인", badge: "추천" },
     { id: "b", label: "B안 사진 섞인 파이프라인", badge: "권장" },
@@ -39,7 +38,6 @@ export type SplashId = (typeof SPLASH_OPTIONS)[number]["id"];
 export type GnbId = (typeof GNB_OPTIONS)[number]["id"];
 export type LogoId = (typeof LOGO_OPTIONS)[number]["id"];
 export type ProcessId = (typeof PROCESS_OPTIONS)[number]["id"];
-export const PROCESS_ID = "floors" as ProcessId;
 
 // 모션 항목: 키는 html 의 data-m-<키 점→하이픈> 속성으로 반영된다. on 기본값은 사용자가 확정한 시안 선택 결과를 따른다
 export const MOTION_ITEMS = [
@@ -73,12 +71,15 @@ export type MotionKey = (typeof MOTION_ITEMS)[number]["key"];
 export type DesignState = {
     splash: SplashId;
     gnb: GnbId;
+    // 제조 공정도. 기본값이 B안이던 때 저장된 process 값을 이어받지 않도록 키 이름을 flow 로 둔다
+    flow: ProcessId;
     motion: Record<MotionKey, boolean>;
 };
 
 export const DEFAULT_STATE: DesignState = {
     splash: "a",
     gnb: "a2",
+    flow: "floors",
     motion: Object.fromEntries(MOTION_ITEMS.map((m) => [m.key, m.on])) as Record<MotionKey, boolean>,
 };
 
@@ -106,6 +107,7 @@ export function parseState(raw: string | null): DesignState {
     return {
         splash: pick(d.splash, SPLASH_OPTIONS, DEFAULT_STATE.splash),
         gnb: pick(d.gnb, GNB_OPTIONS, DEFAULT_STATE.gnb),
+        flow: pick(d.flow, PROCESS_OPTIONS, DEFAULT_STATE.flow),
         motion: Object.fromEntries(
             MOTION_ITEMS.map((item) => [item.key, typeof m[item.key] === "boolean" ? m[item.key] : item.on])
         ) as Record<MotionKey, boolean>,
@@ -126,6 +128,7 @@ export function formatSelection(state: DesignState): string {
         "[대연 v2 시안 선택 결과]",
         `스플래시: ${labelOf(SPLASH_OPTIONS, state.splash)}`,
         `GNB: ${labelOf(GNB_OPTIONS, state.gnb)}`,
+        `제조 공정도: ${labelOf(PROCESS_OPTIONS, state.flow)}`,
         `모션 사용(${on.length}): ${on.length ? on.join(", ") : "없음"}`,
         `모션 미사용(${off.length}): ${off.length ? off.join(", ") : "없음"}`,
         `벤치마킹 시안: ${bench.join(", ")}`,

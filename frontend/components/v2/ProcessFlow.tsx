@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { asset } from "@/lib/asset";
-import { PROCESS_ID } from "./design";
+import { useDesign } from "./DesignProvider";
 import ProcessScene from "./ProcessScene";
 import type { Lang } from "./i18n";
 
@@ -94,8 +94,9 @@ function Pipeline({ lang, photo }: { lang: Lang; photo: boolean }) {
     );
 }
 
-// 확정한 공정도(PROCESS_ID)를 보여 준다. A·B안은 파이프라인, C·D안은 3D 장면이다
+// 시안 패널에서 고른 공정도를 보여 준다. A·B안은 파이프라인, C·D안은 3D 장면이다
 export default function ProcessFlow({ lang = "ko" }: { lang?: Lang }) {
-    if (PROCESS_ID === "floors" || PROCESS_ID === "factory") return <ProcessScene kind={PROCESS_ID} lang={lang} />;
-    return <Pipeline lang={lang} photo={PROCESS_ID === "b"} />;
+    const { flow } = useDesign().state;
+    if (flow === "floors" || flow === "factory") return <ProcessScene key={flow} kind={flow} lang={lang} />;
+    return <Pipeline lang={lang} photo={flow === "b"} />;
 }

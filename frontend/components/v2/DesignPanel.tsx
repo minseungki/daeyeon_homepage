@@ -2,16 +2,17 @@
 
 import { useRef, useState } from "react";
 import {
-    BENCH_GROUP, GNB_OPTIONS, MOTION_ITEMS, SPLASH_OPTIONS, formatSelection,
+    BENCH_GROUP, GNB_OPTIONS, MOTION_ITEMS, PROCESS_OPTIONS, SPLASH_OPTIONS, formatSelection,
     type DesignState,
 } from "./design";
 import { useDesign } from "./DesignProvider";
 
-type RadioKey = "splash" | "gnb";
+type RadioKey = "splash" | "gnb" | "flow";
 
 const GROUPS: { key: RadioKey; legend: string; options: readonly { id: string; label: string; badge: string }[] }[] = [
     { key: "splash", legend: "스플래시", options: SPLASH_OPTIONS },
     { key: "gnb", legend: "GNB(상단 메뉴)", options: GNB_OPTIONS },
+    { key: "flow", legend: "제조 공정도", options: PROCESS_OPTIONS },
 ];
 
 // 클립보드 API 를 쓸 수 없을 때(비보안 환경 등)의 대체 복사
