@@ -7,15 +7,15 @@ import {
 } from "./design";
 import { useDesign } from "./DesignProvider";
 
-type RadioKey = "splash" | "gnb" | "flow" | "chatBtn" | "chatWin" | "chatChar";
+type RadioKey = "splash" | "gnb" | "flow" | "chatOpen" | "chatView" | "chatChar";
 
 const GROUPS: { key: RadioKey; legend: string; options: readonly { id: string; label: string; badge: string }[] }[] = [
     { key: "splash", legend: "스플래시", options: SPLASH_OPTIONS },
     { key: "gnb", legend: "GNB(상단 메뉴)", options: GNB_OPTIONS },
     { key: "flow", legend: "제조 공정도", options: PROCESS_OPTIONS },
-    { key: "chatBtn", legend: "챗봇 여는 버튼", options: CHAT_BTN_OPTIONS },
-    { key: "chatWin", legend: "챗봇 대화창", options: CHAT_WIN_OPTIONS },
-    { key: "chatChar", legend: "챗봇 캐릭터 (지금 디자인에는 안 보임)", options: CHAT_CHAR_OPTIONS },
+    { key: "chatOpen", legend: "챗봇 여는 버튼", options: CHAT_BTN_OPTIONS },
+    { key: "chatView", legend: "챗봇 대화창", options: CHAT_WIN_OPTIONS },
+    { key: "chatChar", legend: "챗봇 캐릭터 (처음 디자인에는 안 보임)", options: CHAT_CHAR_OPTIONS },
 ];
 
 // 클립보드 API 를 쓸 수 없을 때(비보안 환경 등)의 대체 복사
@@ -62,7 +62,7 @@ export default function DesignPanel() {
     };
 
     const choose = (key: RadioKey, id: string) => {
-        if (key === "chatBtn") {
+        if (key === "chatOpen") {
             try {
                 window.localStorage.removeItem(CHAT_GREET_KEY);
             } catch {

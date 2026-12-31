@@ -284,8 +284,7 @@ async function askApi(q: string, lang: Lang, fallback: NewMsg[]): Promise<NewMsg
 export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
     const t: Text = TEXT[lang];
     const BASE = PREFIX[lang];
-    const { chatBtn, chatWin, chatChar } = useDesign().state;
-    const grow = chatBtn !== "now" || chatWin !== "now";
+    const { chatOpen: chatBtn, chatView, chatChar } = useDesign().state;
     const byId = (id: string) => entriesFor(lang).find((e) => e.id === id)!;
     const [open, setOpen] = useState(false);
     const [closing, setClosing] = useState(false);
@@ -301,6 +300,9 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
     const logRef = useRef<HTMLDivElement>(null);
     const panelRef = useRef<HTMLElement>(null);
     const wasOpen = useRef(false);
+    // 바텀시트형 + 메신저형: 대화를 시작하기 전에는 바텀시트형, 시작하면 메신저형으로 그린다 ("처음으로"를 누르면 바텀시트형으로 돌아간다)
+    const chatWin = chatView !== "combo" ? chatView : msgs.length === 0 && !typing ? "sheet" : "messenger";
+    const grow = chatBtn !== "now" || chatWin !== "now";
     const order = chatWin === "order";
     const home = chatWin === "sheet" && msgs.length === 0 && !typing;
 
@@ -406,6 +408,8 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
 
     const runTile = (id: TileId, label: string) => {
         if (typing) return;
+        // 누른 버튼이 사라지므로 초점을 대화창으로 옮긴다
+        panelRef.current?.focus();
         if (id === "size") return say(label, [welcome(lang)]);
         say(label, [
             { from: "bot", entry: byId(id), related: [] },

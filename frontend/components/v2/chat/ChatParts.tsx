@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { CHAT_GREET_KEY } from "../design";
 
 // 챗봇 시안에서 쓰는 작은 그림과 인사 말풍선 (원본: design-samples/chatbot.html). 캐릭터 그림은 CSS 의 --chat-char 로 바꾼다
@@ -41,15 +41,19 @@ export function markGreeted() {
     }
 }
 
-// 5안: 버튼 위 인사말. 닫거나 챗봇을 열면 다시 나오지 않는다
+const noSubscribe = () => () => {};
+
+// 5안: 버튼 옆 인사말. 닫거나 챗봇을 열면 다시 나오지 않는다
 export function Greet({ text, sub, closeLabel }: { text: string; sub: string; closeLabel: string }) {
-    const [shown, setShown] = useState(() => !greeted());
-    if (!shown) return null;
+    // 정적 HTML 에는 넣지 않고(이미 닫은 방문자와 어긋나지 않게) 브라우저에서 기록을 확인한 뒤에 보여 준다
+    const seen = useSyncExternalStore(noSubscribe, greeted, () => true);
+    const [closed, setClosed] = useState(false);
+    if (seen || closed) return null;
     return (
         <div className="v2-chat-greet">
             <Avatar/>
             <p>{text}<small>{sub}</small></p>
-            <button type="button" aria-label={closeLabel} onClick={() => { markGreeted(); setShown(false); }}><Icon name="close"/></button>
+            <button type="button" aria-label={closeLabel} onClick={() => { markGreeted(); setClosed(true); }}><Icon name="close"/></button>
         </div>
     );
 }

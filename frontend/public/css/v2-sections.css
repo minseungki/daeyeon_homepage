@@ -940,6 +940,7 @@ html:not([data-m-bench-chat="off"]) .v2-wide-inner { padding-bottom: 132px; }
 /* 챗봇 버전 고르기 (v1 기본 / v2 AI) */
 .v2-chat-ver { display: inline-flex; margin-top: 10px; padding: 2px; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 999px; }
 .v2-chat-ver button {
+    white-space: nowrap;
     min-height: 28px;
     padding: 0 12px;
     border: 0;
@@ -1020,10 +1021,10 @@ html:not([data-m-bench-chat="off"]) .v2-wide-inner { padding-bottom: 132px; }
 .v2-chat[data-btn="bubble"] .v2-chat-toggle:hover { background: #eaf2fd; }
 .v2-chat:is([data-btn="pill"], [data-btn="tab"]) .v2-chat-toggle:hover { background: #00284f; }
 .v2-chat[data-btn="phone"] .v2-chat-toggle:hover { background: #2160c4; }
-/* 새 버튼은 지금 버튼보다 커서, 홈 바로가기 패널 아래 여백을 더 준다 */
+/* 새 버튼은 처음 디자인보다 커서, 홈 바로가기 패널 아래 여백을 더 준다 */
 html:not([data-m-bench-chat="off"]) body:has(.v2-chat:not([data-btn="now"])) .v2-wide-inner { padding-bottom: 156px; }
 
-.v2-chat-greet { display: flex; align-items: flex-start; gap: 8px; width: 288px; padding: 12px 4px 12px 12px; border-radius: 14px 14px 4px 14px; background: #fff; box-shadow: 0 10px 24px rgb(4 16 31 / 0.3); font-weight: 700; }
+.v2-chat-greet { display: flex; align-items: flex-start; gap: 8px; position: absolute; right: 72px; bottom: 0; width: min(288px, calc(100vw - 96px)); padding: 12px 4px 12px 12px; border-radius: 14px 14px 4px 14px; background: #fff; box-shadow: 0 10px 24px rgb(4 16 31 / 0.3); font-weight: 700; }
 .v2-chat-greet p { flex: 1; margin: 0; line-height: 1.45; }
 .v2-chat-greet small { display: block; color: var(--v2-muted); font-size: 12px; font-weight: 400; }
 .v2-chat-greet button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -12px 0; border: 0; background: none; color: var(--v2-muted); cursor: pointer; }
@@ -1125,7 +1126,7 @@ html:not([data-m-bench-chat="off"]) body:has(.v2-chat:not([data-btn="now"])) .v2
 .v2-chat-switch input:checked::after { left: 21px; }
 .v2-chat .v2-chat-msg .v2-chat-sample { margin-top: 8px; padding: 0 2px; border: 0; background: none; color: var(--v2-muted); font-size: 12px; }
 
-/* 휴대폰 모양 테두리: 지금 디자인과 바텀시트형을 뺀 세 시안 */
+/* 휴대폰 모양 테두리: 처음 디자인과 바텀시트형을 뺀 세 시안 */
 .v2-chat:is([data-win="messenger"], [data-win="sms"], [data-win="order"]) .v2-chat-panel {
     position: relative;
     width: min(360px, calc(100vw - 24px));
@@ -1134,7 +1135,7 @@ html:not([data-m-bench-chat="off"]) body:has(.v2-chat:not([data-btn="now"])) .v2
     border-radius: 44px;
     box-shadow: 0 24px 60px rgb(4 16 31 / 0.35);
 }
-/* 지금 버튼은 창 아래에 계속 보이므로 그만큼 낮춘다 */
+/* 처음 디자인 버튼은 창 아래에 계속 보이므로 그만큼 낮춘다 */
 .v2-chat[data-btn="now"]:is([data-win="messenger"], [data-win="sms"], [data-win="order"]) .v2-chat-panel { height: min(700px, calc(100dvh - 142px)); }
 .v2-chat:is([data-win="messenger"], [data-win="sms"], [data-win="order"]) .v2-chat-panel::before { content: ""; position: absolute; top: 8px; left: 50%; z-index: 1; width: 84px; height: 22px; margin-left: -42px; border-radius: 11px; background: var(--v2-ink); }
 .v2-chat:is([data-win="messenger"], [data-win="sms"], [data-win="order"]) .v2-chat-head { padding-top: 42px; }
@@ -1171,7 +1172,9 @@ html:not([data-m-bench-chat="off"]) body:has(.v2-chat:not([data-btn="now"])) .v2
 }
 @keyframes v2-chat-sheet-in { from { transform: translateY(100%); } }
 @keyframes v2-chat-sheet-out { to { transform: translateY(100%); } }
-.v2-chat-greet { transform-origin: 90% 100%; animation: v2-chat-wiggle 700ms ease-in-out 500ms 1; }
+.v2-chat-greet { transform-origin: 100% 90%; animation: v2-chat-wiggle 700ms ease-in-out 500ms 1; }
+/* 스플래시가 끝난 뒤에 흔든다 */
+body:has(.v2-splash) .v2-chat-greet { animation: none; }
 @keyframes v2-chat-wiggle { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-3deg); } 40% { transform: rotate(3deg); } 60% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } }
 .v2-chat-toggle .v2-chat-av { animation: v2-chat-float 3.2s ease-in-out infinite alternate; }
 @keyframes v2-chat-float { from { transform: translateY(1.5px); } to { transform: translateY(-2.5px); } }
