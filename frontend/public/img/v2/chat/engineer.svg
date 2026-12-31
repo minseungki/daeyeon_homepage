@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+    <rect x="30" y="98" width="60" height="22" rx="11" fill="#2d6fd6"/>
+    <circle cx="60" cy="70" r="33" fill="#ffe3cc"/>
+    <path d="M25 62 A35 35 0 0 1 95 62 Z" fill="#003466"/>
+    <rect x="18" y="58" width="84" height="9" rx="4.5" fill="#003466"/>
+    <text x="60" y="53" fill="#fff" font-family="Arial, sans-serif" font-size="17" font-weight="800" text-anchor="middle">D</text>
+    <circle cx="48" cy="80" r="4.5" fill="#04101f"/>
+    <circle cx="72" cy="80" r="4.5" fill="#04101f"/>
+    <path d="M52 91 Q60 97 68 91" fill="none" stroke="#04101f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="39" cy="89" r="5" fill="#ffb4a8" opacity="0.6"/>
+    <circle cx="81" cy="89" r="5" fill="#ffb4a8" opacity="0.6"/>
+</svg>

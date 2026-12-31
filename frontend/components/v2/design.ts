@@ -34,10 +34,42 @@ export const PROCESS_OPTIONS = [
     { id: "factory", label: "D안 아산공장 투시 3D", badge: "신규" },
 ] as const satisfies readonly Option<string>[];
 
+// 챗봇 시안 (원본: design-samples/chatbot.html). 요청서형은 받는 서버가 없어 예시 화면까지만 보여 준다
+export const CHAT_BTN_OPTIONS = [
+    { id: "now", label: "지금 디자인", badge: "기본" },
+    { id: "circle", label: "1안 동그란 캐릭터", badge: "선택" },
+    { id: "pill", label: "2안 알약형 + 문구", badge: "추천" },
+    { id: "bubble", label: "3안 말풍선 모양", badge: "선택" },
+    { id: "tab", label: "4안 가장자리 탭", badge: "선택" },
+    { id: "phone", label: "5안 휴대폰 버튼 + 인사말", badge: "선택" },
+] as const satisfies readonly Option<string>[];
+
+export const CHAT_CHAR_OPTIONS = [
+    { id: "valve", label: "A안 밸비 (볼밸브)", badge: "추천" },
+    { id: "coupling", label: "B안 이음이 (EF 이음관)", badge: "선택" },
+    { id: "engineer", label: "C안 연이 (현장 담당자)", badge: "선택" },
+    { id: "drop", label: "D안 방울이 (물방울)", badge: "선택" },
+    { id: "bot", label: "E안 디봇 (로봇)", badge: "선택" },
+] as const satisfies readonly Option<string>[];
+
+export const CHAT_WIN_OPTIONS = [
+    { id: "now", label: "지금 디자인", badge: "기본" },
+    { id: "messenger", label: "1안 메신저형", badge: "추천" },
+    { id: "sms", label: "2안 문자형", badge: "선택" },
+    { id: "order", label: "3안 요청서형", badge: "선택" },
+    { id: "sheet", label: "4안 바텀시트형", badge: "선택" },
+] as const satisfies readonly Option<string>[];
+
+// 5안 인사말을 닫았는지 기억하는 localStorage 키. 패널에서 5안을 다시 고르면 지워서 또 볼 수 있게 한다
+export const CHAT_GREET_KEY = "dy_chat_greet";
+
 export type SplashId = (typeof SPLASH_OPTIONS)[number]["id"];
 export type GnbId = (typeof GNB_OPTIONS)[number]["id"];
 export type LogoId = (typeof LOGO_OPTIONS)[number]["id"];
 export type ProcessId = (typeof PROCESS_OPTIONS)[number]["id"];
+export type ChatBtnId = (typeof CHAT_BTN_OPTIONS)[number]["id"];
+export type ChatCharId = (typeof CHAT_CHAR_OPTIONS)[number]["id"];
+export type ChatWinId = (typeof CHAT_WIN_OPTIONS)[number]["id"];
 
 // 모션 항목: 키는 html 의 data-m-<키 점→하이픈> 속성으로 반영된다. on 기본값은 사용자가 확정한 시안 선택 결과를 따른다
 export const MOTION_ITEMS = [
@@ -73,6 +105,9 @@ export type DesignState = {
     gnb: GnbId;
     // 제조 공정도. 기본값이 B안이던 때 저장된 process 값을 이어받지 않도록 키 이름을 flow 로 둔다
     flow: ProcessId;
+    chatBtn: ChatBtnId;
+    chatChar: ChatCharId;
+    chatWin: ChatWinId;
     motion: Record<MotionKey, boolean>;
 };
 
@@ -80,6 +115,9 @@ export const DEFAULT_STATE: DesignState = {
     splash: "a",
     gnb: "a2",
     flow: "floors",
+    chatBtn: "now",
+    chatChar: "valve",
+    chatWin: "now",
     motion: Object.fromEntries(MOTION_ITEMS.map((m) => [m.key, m.on])) as Record<MotionKey, boolean>,
 };
 
@@ -108,6 +146,9 @@ export function parseState(raw: string | null): DesignState {
         splash: pick(d.splash, SPLASH_OPTIONS, DEFAULT_STATE.splash),
         gnb: pick(d.gnb, GNB_OPTIONS, DEFAULT_STATE.gnb),
         flow: pick(d.flow, PROCESS_OPTIONS, DEFAULT_STATE.flow),
+        chatBtn: pick(d.chatBtn, CHAT_BTN_OPTIONS, DEFAULT_STATE.chatBtn),
+        chatChar: pick(d.chatChar, CHAT_CHAR_OPTIONS, DEFAULT_STATE.chatChar),
+        chatWin: pick(d.chatWin, CHAT_WIN_OPTIONS, DEFAULT_STATE.chatWin),
         motion: Object.fromEntries(
             MOTION_ITEMS.map((item) => [item.key, typeof m[item.key] === "boolean" ? m[item.key] : item.on])
         ) as Record<MotionKey, boolean>,
@@ -129,6 +170,9 @@ export function formatSelection(state: DesignState): string {
         `스플래시: ${labelOf(SPLASH_OPTIONS, state.splash)}`,
         `GNB: ${labelOf(GNB_OPTIONS, state.gnb)}`,
         `제조 공정도: ${labelOf(PROCESS_OPTIONS, state.flow)}`,
+        `챗봇 버튼: ${labelOf(CHAT_BTN_OPTIONS, state.chatBtn)}`,
+        `챗봇 대화창: ${labelOf(CHAT_WIN_OPTIONS, state.chatWin)}`,
+        `챗봇 캐릭터: ${labelOf(CHAT_CHAR_OPTIONS, state.chatChar)}`,
         `모션 사용(${on.length}): ${on.length ? on.join(", ") : "없음"}`,
         `모션 미사용(${off.length}): ${off.length ? off.join(", ") : "없음"}`,
         `벤치마킹 시안: ${bench.join(", ")}`,

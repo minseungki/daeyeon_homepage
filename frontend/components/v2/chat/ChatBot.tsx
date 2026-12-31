@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useDesign } from "../DesignProvider";
 import { PREFIX, type Lang } from "../i18n";
+import { OrderForm } from "./ChatOrder";
+import { Avatar, Greet, Icon, markGreeted } from "./ChatParts";
 import { entriesFor, type Entry } from "./knowledge";
 import { search } from "./search";
 import { koreanNumbers, lookupSpec, productGroups, productInfo, productName, sizeGroups, specById, specFor, type SpecAnswer, type SpecResult } from "./specs";
@@ -12,14 +15,19 @@ import { koreanNumbers, lookupSpec, productGroups, productInfo, productName, siz
 // 챗봇 버전 (대화창 위에서 고르고 localStorage 에 남긴다)
 //   v1 기본: 브라우저 안에서만 찾는다 (서버 호출 없음)
 //   v2 AI: v1 으로 못 찾은 질문을 챗봇 API(chat-api/, 로컬 AI 모델)에 제품·규격·주제 해석만 맡기고, 답은 같은 데이터에서 꺼낸다
+// 여는 버튼·대화창·캐릭터 모양은 시안 패널에서 고르고(design.ts 의 CHAT_*), .v2-chat 의 data 속성으로 CSS 에 넘긴다
 // 켜고 끄기는 시안 패널의 data-m-bench-chat (v2-sections.css). 국문·영문 v2 레이아웃에 붙어 있고, lang 으로 문구·답변 데이터를 고른다
 // 모션: 대화창 열기·닫기, 새 메시지 등장, 답변 전 타이핑 표시, 칩 누름 반응 (동작 줄이기 설정이면 모두 끈다)
 const CLOSE_MS = 160;
+const GROW_CLOSE_MS = 210; // 새 시안: 버튼 자리로 줄어들며 닫힌다
 const TYPING_MS = 500;
 const CHAT_API = "https://daeyeon-chat.duckdns.org/daeyeon-chat/ask";
 const CHAT_API_TIMEOUT_MS = 10000;
 const VERSION_KEY = "dy_chat_ver";
 type ChatVer = "v1" | "v2";
+// 바텀시트형 첫 화면의 큰 버튼. size 는 상품 고르기로, 나머지는 같은 id 의 답변(knowledge.ts)으로 이어진다
+type TileId = "size" | "quote" | "manual" | "contact";
+const TILE_ICONS = { size: "find", quote: "doc", manual: "pipe", contact: "phone" } as const;
 const savedVersion = (): ChatVer => (typeof window !== "undefined" && localStorage.getItem(VERSION_KEY) === "v1" ? "v1" : "v2");
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -70,6 +78,20 @@ const TEXT = {
         send: "보내기",
         open: "챗봇에게 물어보세요",
         closeChat: "챗봇 닫기",
+        tab: "챗봇 문의",
+        today: "오늘",
+        greet: "제품 규격이 궁금하신가요?",
+        greetSub: "상품과 규격을 골라 바로 찾아보세요",
+        greetClose: "인사말 닫기",
+        sheetTitle: "무엇을 찾으시나요?",
+        orderTitle: "견적 요청 도우미",
+        orderSub: "제품, 규격, 수량만 골라 주세요",
+        tiles: [
+            { id: "size", label: "제품 규격 찾기", sub: "상품과 규격으로 치수 보기" },
+            { id: "quote", label: "견적 문의", sub: "요청 방법 안내" },
+            { id: "manual", label: "시공 방법", sub: "융착, 설치 방법" },
+            { id: "contact", label: "연락처", sub: "전화번호와 이메일" },
+        ] as { id: TileId; label: string; sub: string }[],
     },
     en: {
         title: "DAEYOUN Guide",
@@ -116,6 +138,20 @@ const TEXT = {
         send: "Send",
         open: "Ask our chatbot",
         closeChat: "Close chatbot",
+        tab: "Chatbot",
+        today: "Today",
+        greet: "Looking for product sizes?",
+        greetSub: "Pick a product and size to find it",
+        greetClose: "Dismiss greeting",
+        sheetTitle: "What are you looking for?",
+        orderTitle: "Quote request",
+        orderSub: "Just pick a product, size and quantity",
+        tiles: [
+            { id: "size", label: "Find sizes", sub: "Dimensions by product and size" },
+            { id: "quote", label: "Request a quote", sub: "How to send a request" },
+            { id: "manual", label: "Installation", sub: "Fusion and fitting" },
+            { id: "contact", label: "Contact", sub: "Phone and email" },
+        ] as { id: TileId; label: string; sub: string }[],
     },
 };
 type Text = (typeof TEXT)["ko"];
@@ -248,6 +284,8 @@ async function askApi(q: string, lang: Lang, fallback: NewMsg[]): Promise<NewMsg
 export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
     const t: Text = TEXT[lang];
     const BASE = PREFIX[lang];
+    const { chatBtn, chatWin, chatChar } = useDesign().state;
+    const grow = chatBtn !== "now" || chatWin !== "now";
     const byId = (id: string) => entriesFor(lang).find((e) => e.id === id)!;
     const [open, setOpen] = useState(false);
     const [closing, setClosing] = useState(false);
@@ -261,10 +299,18 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
     const inputRef = useRef<HTMLInputElement>(null);
     const toggleRef = useRef<HTMLButtonElement>(null);
     const logRef = useRef<HTMLDivElement>(null);
+    const panelRef = useRef<HTMLElement>(null);
+    const wasOpen = useRef(false);
+    const order = chatWin === "order";
+    const home = chatWin === "sheet" && msgs.length === 0 && !typing;
 
-    // 열면 입력칸으로, 새 메시지가 오면 맨 아래로
+    // 열면 입력칸으로(바텀시트는 키보드가 큰 버튼을 가리지 않게 창으로), 닫으면 여는 버튼으로, 새 메시지가 오면 맨 아래로
     useEffect(() => {
-        if (open) inputRef.current?.focus();
+        if (open) (chatWin === "sheet" || !inputRef.current ? panelRef : inputRef).current?.focus();
+        else if (wasOpen.current) toggleRef.current?.focus();
+        wasOpen.current = open;
+        // 열린 채로 시안만 바꿀 때는 초점을 옮기지 않는다
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [open]);
     useEffect(() => {
         const log = logRef.current;
@@ -280,19 +326,18 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
     // 닫을 때는 사라지는 모션이 끝난 뒤에 대화창을 뺀다
     const close = () => {
         if (closing) return;
-        toggleRef.current?.focus();
         setClosing(true);
         later(() => {
             setOpen(false);
             setClosing(false);
-        }, reduced() ? 0 : CLOSE_MS);
+        }, reduced() ? 0 : grow ? GROW_CLOSE_MS : CLOSE_MS);
     };
 
     // 사용자 말은 바로, 답은 타이핑 표시를 잠깐 보여 준 뒤에 붙인다 (API 를 기다리는 동안에도 타이핑 표시)
     const say = (userText: string, replies: NewMsg[] | Promise<NewMsg[]>) => {
         // 첫 안내는 대화가 비어 있을 때 화면에만 그려 두므로, 첫 선택 때 기록에 넣는다
         setMsgs((m) => [
-            ...(m.length === 0 ? [{ ...welcome(lang), id: ++seq.current } as Msg] : []),
+            ...(m.length === 0 && chatWin !== "sheet" ? [{ ...welcome(lang), id: ++seq.current } as Msg] : []),
             ...m,
             { id: ++seq.current, from: "user", text: userText },
         ]);
@@ -359,6 +404,20 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
         return say(choice.label, [{ from: "bot", entry: byId(a.intent === "catalog" ? "catalog" : "quote"), related: [] }, back]);
     };
 
+    const runTile = (id: TileId, label: string) => {
+        if (typing) return;
+        if (id === "size") return say(label, [welcome(lang)]);
+        say(label, [
+            { from: "bot", entry: byId(id), related: [] },
+            { from: "prompt", text: t.anythingElse, groups: [{ choices: [{ label: t.size, action: { t: "restart" } }] }] },
+        ]);
+    };
+
+    const openChat = () => {
+        if (chatBtn === "phone") markGreeted();
+        setOpen(true);
+    };
+
     // 마지막 안내의 버튼만 보여 준다. 지난 단계는 질문만 남긴다 (고른 값은 사용자 말풍선에 남아 있다)
     const lastPrompt = [...msgs].reverse().find((m) => m.from === "prompt")?.id;
 
@@ -379,29 +438,49 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
     );
 
     return (
-        <div className="v2-chat" onKeyDown={(e) => e.key === "Escape" && open && close()}>
+        <div
+            className={`v2-chat${open ? " is-open" : ""}${grow ? " is-grow" : ""}`}
+            data-btn={chatBtn}
+            data-win={chatWin}
+            data-char={chatChar}
+            onKeyDown={(e) => e.key === "Escape" && open && close()}
+        >
             {open && (
-                <section className={`v2-chat-panel${closing ? " is-closing" : ""}`} role="dialog" aria-modal="false" aria-labelledby="v2-chat-title">
+                <section ref={panelRef} tabIndex={-1} className={`v2-chat-panel${closing ? " is-closing" : ""}${home ? " is-home" : ""}`} role="dialog" aria-modal="false" aria-labelledby="v2-chat-title">
                     <header className="v2-chat-head">
+                        {chatWin !== "now" && <Avatar/>}
                         <div>
-                            <h2 id="v2-chat-title">{t.title}</h2>
-                            <p>{verInfo.sub}</p>
-                            <div className="v2-chat-ver" role="radiogroup" aria-label={t.verGroup}>
+                            <h2 id="v2-chat-title">{order ? t.orderTitle : home ? t.sheetTitle : t.title}</h2>
+                            <p>{order ? t.orderSub : verInfo.sub}</p>
+                            {!order && <div className="v2-chat-ver" role="radiogroup" aria-label={t.verGroup}>
                                 {t.versions.map((v) => (
                                     <button key={v.id} type="button" role="radio" aria-checked={ver === v.id} onClick={() => chooseVersion(v.id)}>
                                         {v.label}
                                     </button>
                                 ))}
-                            </div>
+                            </div>}
                         </div>
                         <div className="v2-chat-head-actions">
-                            {msgs.length > 0 && <button type="button" className="v2-chat-close" onClick={() => setMsgs([])}>{t.restart}</button>}
+                            {!order && msgs.length > 0 && <button type="button" className="v2-chat-close" onClick={() => setMsgs([])}>{t.restart}</button>}
                             <button type="button" className="v2-chat-close" onClick={close}>{t.close}</button>
                         </div>
                     </header>
 
-                    <div className="v2-chat-log" ref={logRef} role="log" aria-live="polite">
-                        {msgs.length === 0 && renderPrompt({ id: 0, ...welcome(lang) }, true)}
+                    {order && <OrderForm lang={lang} tr={(s) => tr(s, lang)} onNavigate={close}/>}
+                    {home && (
+                        <div className="v2-chat-tiles">
+                            {t.tiles.map((tile) => (
+                                <button key={tile.id} type="button" onClick={() => runTile(tile.id, tile.label)}>
+                                    <Icon name={TILE_ICONS[tile.id]}/>
+                                    <b>{tile.label}</b>
+                                    <small>{tile.sub}</small>
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    {!order && <div className="v2-chat-log" ref={logRef} role="log" aria-live="polite">
+                        {(chatWin === "messenger" || chatWin === "sms") && <p className="v2-chat-day">{t.today}</p>}
+                        {msgs.length === 0 && chatWin !== "sheet" && renderPrompt({ id: 0, ...welcome(lang) }, true)}
                         {msgs.map((m) => {
                             if (m.from === "user") {
                                 return <div key={m.id} className="v2-chat-msg is-user"><p>{m.text}</p></div>;
@@ -457,9 +536,9 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
                                 <p><span/><span/><span/></p>
                             </div>
                         )}
-                    </div>
+                    </div>}
 
-                    <form className="v2-chat-form" onSubmit={(e) => { e.preventDefault(); ask(text); }}>
+                    {!order && <form className="v2-chat-form" onSubmit={(e) => { e.preventDefault(); ask(text); }}>
                         <label htmlFor="v2-chat-input" className="v2-chat-sr">{t.inputLabel}</label>
                         <input
                             id="v2-chat-input"
@@ -470,19 +549,25 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
                             autoComplete="off"
                             maxLength={100}
                         />
-                        <button type="submit" disabled={!text.trim() || typing}>{t.send}</button>
-                    </form>
-                    <p className="v2-chat-note">{verInfo.note}</p>
+                        <button type="submit" disabled={!text.trim() || typing} aria-label={t.send}>{chatWin === "now" ? t.send : <Icon name="send"/>}</button>
+                    </form>}
+                    {!order && <p className="v2-chat-note">{verInfo.note}</p>}
                 </section>
             )}
+            {chatBtn === "phone" && !open && <Greet text={t.greet} sub={t.greetSub} closeLabel={t.greetClose}/>}
             <button
                 ref={toggleRef}
                 type="button"
                 className="v2-chat-toggle"
                 aria-expanded={open && !closing}
-                onClick={() => (open ? close() : setOpen(true))}
+                aria-label={open ? t.closeChat : t.open}
+                onClick={() => (open ? close() : openChat())}
             >
-                {open ? t.closeChat : t.open}
+                {chatBtn === "now" && (open ? t.closeChat : t.open)}
+                {chatBtn === "pill" && <><Avatar/>{t.open}</>}
+                {(chatBtn === "circle" || chatBtn === "bubble") && <Avatar/>}
+                {chatBtn === "tab" && <><Avatar/><span className="label">{t.tab}</span></>}
+                {chatBtn === "phone" && <Icon name="phone"/>}
             </button>
         </div>
     );
