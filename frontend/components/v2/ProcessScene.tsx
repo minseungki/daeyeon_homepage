@@ -86,7 +86,7 @@ async function openScene(kind: SceneKind, host: HTMLElement, onFrame: (points: P
     });
 }
 
-// 제조 공정도 B안(3층 공장)·C안(아산공장 3개 동). 공정을 누르면 그 작업으로 다가가고 설명이 바뀐다
+// 제조 공정도 C안(3층 공장)·D안(아산공장 3개 동). 공정을 누르면 그 작업으로 다가가고 설명이 바뀐다
 export default function ProcessScene({ kind, lang }: { kind: SceneKind; lang: Lang }) {
     const t = TEXT[lang];
     const [current, setCurrent] = useState<number | null>(null);

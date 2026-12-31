@@ -164,7 +164,7 @@ html:not([data-m-product-tabs="off"]) .v2-spec:not(.v2-finder) .v2-dim-table tbo
 .v2-finder .v2-dim-table tr.is-hit td { background: rgb(126 179 255 / 0.28); color: var(--v2-navy); font-weight: 700; }
 
 /* ---------- 기술: 공정도 · 원스탑 단계 · 품질보증 탭 · 인증서 ---------- */
-/* v1 의 공정도 이미지 자리는 움직이는 공정도(시안 A~D)가 대신한다 */
+/* v1 의 공정도 이미지 자리는 움직이는 공정도(ProcessFlow)가 대신한다 */
 .v2-stack .tech-section:has(> .process-diagram) { display: none; }
 html:not([data-m-tech-steps="off"]) .v2-stack .step-title,
 html:not([data-m-tech-steps="off"]) .v2-stack .img-grid-2 { display: none; }
@@ -241,7 +241,7 @@ html[data-m-tech-qa="off"] .v2-qa-extra { display: none; }
     .v2-flow-node.is-lit > .v2-flow-link::after { transform: scale(1); }
 }
 
-/* 공정도 B·C안: 3D 장면. 장면부터 설명까지 한 화면에 들어오도록 높이를 제한한다 */
+/* 공정도 C·D안: 3D 장면. 장면부터 설명까지 한 화면에 들어오도록 높이를 제한한다 */
 .v2-scene { container-type: inline-size; padding-top: 24px; }
 .v2-scene-stage {
     position: relative;
