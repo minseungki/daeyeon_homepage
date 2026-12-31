@@ -37,7 +37,7 @@ const TEXT = {
         title: "대연 안내",
         versions: [
             { id: "v1", label: "v1 기본", sub: "상품과 규격을 골라 찾아보세요", note: "챗봇 시안입니다. 입력한 내용은 저장하거나 전송하지 않습니다." },
-            { id: "v2", label: "v2 AI", sub: "편하게 물어보시면 AI가 찾아 드려요", note: "챗봇 시안입니다. 사이트에서 못 찾은 질문만 해석을 위해 서버로 보내며, 저장하지 않습니다." },
+            { id: "v2", label: "v2 AI", sub: "편하게 물어보시면 챗봇이 찾아 드려요", note: "" },
         ] as { id: ChatVer; label: string; sub: string; note: string }[],
         verGroup: "챗봇 버전",
         restart: "처음으로",
@@ -551,7 +551,7 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
                         />
                         <button type="submit" disabled={!text.trim() || typing} aria-label={t.send}>{chatWin === "now" ? t.send : <Icon name="send"/>}</button>
                     </form>}
-                    {!order && <p className="v2-chat-note">{verInfo.note}</p>}
+                    {!order && verInfo.note && <p className="v2-chat-note">{verInfo.note}</p>}
                 </section>
             )}
             {chatBtn === "phone" && !open && <Greet text={t.greet} sub={t.greetSub} closeLabel={t.greetClose}/>}

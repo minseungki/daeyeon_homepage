@@ -1140,6 +1140,7 @@ html:not([data-m-bench-chat="off"]) body:has(.v2-chat:not([data-btn="now"])) .v2
 .v2-chat:is([data-win="messenger"], [data-win="sms"], [data-win="order"]) .v2-chat-head { padding-top: 42px; }
 .v2-chat[data-win="sms"] .v2-chat-head-actions { top: 42px; }
 .v2-chat:is([data-win="messenger"], [data-win="sms"], [data-win="order"]) .v2-chat-note { padding: 0 18px 16px; }
+.v2-chat:is([data-win="messenger"], [data-win="sms"]) .v2-chat-form:last-child { padding-bottom: 18px; }
 
 /* 밝은 머리말 위의 버튼 색 */
 .v2-chat:is([data-win="sms"], [data-win="sheet"], [data-win="order"]) .v2-chat-close { border-color: #c3ccd8; background: #fff; color: var(--v2-navy); }
