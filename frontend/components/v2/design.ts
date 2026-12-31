@@ -62,9 +62,6 @@ export const CHAT_WIN_OPTIONS = [
     { id: "combo", label: "5안 바텀시트형 + 메신저형", badge: "기본" },
 ] as const satisfies readonly Option<string>[];
 
-// 5안 인사말을 닫았는지 기억하는 localStorage 키. 패널에서 5안을 다시 고르면 지워서 또 볼 수 있게 한다
-export const CHAT_GREET_KEY = "dy_chat_greet";
-
 export type SplashId = (typeof SPLASH_OPTIONS)[number]["id"];
 export type GnbId = (typeof GNB_OPTIONS)[number]["id"];
 export type LogoId = (typeof LOGO_OPTIONS)[number]["id"];

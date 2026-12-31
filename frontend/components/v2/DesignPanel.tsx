@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import {
-    BENCH_GROUP, CHAT_BTN_OPTIONS, CHAT_CHAR_OPTIONS, CHAT_GREET_KEY, CHAT_WIN_OPTIONS, GNB_OPTIONS, MOTION_ITEMS, PROCESS_OPTIONS, SPLASH_OPTIONS, formatSelection,
+    BENCH_GROUP, CHAT_BTN_OPTIONS, CHAT_CHAR_OPTIONS, CHAT_WIN_OPTIONS, GNB_OPTIONS, MOTION_ITEMS, PROCESS_OPTIONS, SPLASH_OPTIONS, formatSelection,
     type DesignState,
 } from "./design";
 import { useDesign } from "./DesignProvider";
@@ -62,13 +62,6 @@ export default function DesignPanel() {
     };
 
     const choose = (key: RadioKey, id: string) => {
-        if (key === "chatOpen") {
-            try {
-                window.localStorage.removeItem(CHAT_GREET_KEY);
-            } catch {
-                // 저장소를 못 쓰면 지울 것도 없다
-            }
-        }
         update({ [key]: id } as Partial<Pick<DesignState, RadioKey>>);
         if (key === "splash") replaySplash();
     };

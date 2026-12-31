@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useDesign } from "../DesignProvider";
 import { PREFIX, type Lang } from "../i18n";
 import { OrderForm } from "./ChatOrder";
-import { Avatar, Greet, Icon, markGreeted } from "./ChatParts";
+import { Avatar, Greet, Icon } from "./ChatParts";
 import { entriesFor, type Entry } from "./knowledge";
 import { search } from "./search";
 import { koreanNumbers, lookupSpec, productGroups, productInfo, productName, sizeGroups, specById, specFor, type SpecAnswer, type SpecResult } from "./specs";
@@ -284,6 +285,7 @@ async function askApi(q: string, lang: Lang, fallback: NewMsg[]): Promise<NewMsg
 export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
     const t: Text = TEXT[lang];
     const BASE = PREFIX[lang];
+    const pathname = usePathname();
     const { chatOpen: chatBtn, chatView, chatChar } = useDesign().state;
     const byId = (id: string) => entriesFor(lang).find((e) => e.id === id)!;
     const [open, setOpen] = useState(false);
@@ -417,10 +419,7 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
         ]);
     };
 
-    const openChat = () => {
-        if (chatBtn === "phone") markGreeted();
-        setOpen(true);
-    };
+    const openChat = () => setOpen(true);
 
     // 마지막 안내의 버튼만 보여 준다. 지난 단계는 질문만 남긴다 (고른 값은 사용자 말풍선에 남아 있다)
     const lastPrompt = [...msgs].reverse().find((m) => m.from === "prompt")?.id;
@@ -558,7 +557,7 @@ export default function ChatBot({ lang = "ko" }: { lang?: Lang }) {
                     {!order && verInfo.note && <p className="v2-chat-note">{verInfo.note}</p>}
                 </section>
             )}
-            {chatBtn === "phone" && !open && <Greet text={t.greet} sub={t.greetSub} closeLabel={t.greetClose}/>}
+            {chatBtn === "phone" && !open && <Greet key={pathname} text={t.greet} sub={t.greetSub} closeLabel={t.greetClose}/>}
             <button
                 ref={toggleRef}
                 type="button"
