@@ -164,7 +164,7 @@ html:not([data-m-product-tabs="off"]) .v2-spec:not(.v2-finder) .v2-dim-table tbo
 .v2-finder .v2-dim-table tr.is-hit td { background: rgb(126 179 255 / 0.28); color: var(--v2-navy); font-weight: 700; }
 
 /* ---------- 기술: 공정도 · 원스탑 단계 · 품질보증 탭 · 인증서 ---------- */
-/* v1 의 공정도 이미지 자리는 움직이는 공정도(시안 A·B)가 대신한다 */
+/* v1 의 공정도 이미지 자리는 움직이는 공정도(시안 A~D)가 대신한다 */
 .v2-stack .tech-section:has(> .process-diagram) { display: none; }
 html:not([data-m-tech-steps="off"]) .v2-stack .step-title,
 html:not([data-m-tech-steps="off"]) .v2-stack .img-grid-2 { display: none; }
@@ -239,6 +239,96 @@ html[data-m-tech-qa="off"] .v2-qa-extra { display: none; }
     }
     .v2-flow-node > .v2-flow-link::after { transform: scaleY(0); transform-origin: top center; }
     .v2-flow-node.is-lit > .v2-flow-link::after { transform: scale(1); }
+}
+
+/* 공정도 B·C안: 3D 장면. 장면부터 설명까지 한 화면에 들어오도록 높이를 제한한다 */
+.v2-scene { container-type: inline-size; padding-top: 24px; }
+.v2-scene-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 36 / 19.6;
+    max-height: max(340px, calc(100dvh - 410px));
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(#c5def7, #e6f0f8);
+}
+.v2-scene.is-factory .v2-scene-stage { aspect-ratio: 2.3; }
+.v2-scene-canvas { position: absolute; inset: 0; }
+.v2-scene-canvas canvas { display: block; width: 100%; height: 100%; }
+.v2-scene button { color: inherit; font: inherit; cursor: pointer; }
+.v2-scene button:focus-visible { outline: 3px solid var(--v2-gold); outline-offset: 2px; }
+.v2-scene .no { display: grid; flex: none; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--v2-navy); color: #fff; font-size: 13px; font-weight: 700; }
+.v2-scene .is-on .no, .v2-scene [aria-pressed="true"] .no { background: var(--v2-gold); color: var(--v2-text); }
+.v2-scene .v2-scene-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 2px 11px 2px 3px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(0 52 102 / 0.22);
+    color: var(--v2-text);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: opacity 250ms var(--v2-ease-out);
+}
+.v2-scene-badge::after { content: ""; position: absolute; inset: -6px; }
+.is-outside .v2-scene-badge { opacity: 0; pointer-events: none; }
+.v2-scene-controls { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; }
+.v2-scene .v2-scene-controls button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--v2-navy); color: #fff; font-size: 14px; font-weight: 700; }
+.v2-scene-controls button:active { transform: scale(0.97); }
+.v2-scene-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; color: var(--v2-text); text-align: center; }
+.v2-scene-steps { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.v2-scene .v2-scene-steps button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 46px;
+    padding: 6px 10px;
+    border: 1px solid var(--v2-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--v2-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+    transition: background-color 200ms var(--v2-ease-out), border-color 200ms var(--v2-ease-out);
+}
+.v2-scene .v2-scene-steps button:hover { background: #f3f6fa; }
+.v2-scene .v2-scene-steps button[aria-pressed="true"] { border-color: var(--v2-navy); background: #eaf2fb; }
+.v2-scene-detail { min-height: 84px; margin-top: 14px; }
+.v2-scene-detail h3 { margin-bottom: 4px; color: var(--v2-navy); font-size: 18px; font-weight: 700; }
+.v2-scene-detail p { color: var(--v2-muted); font-size: 15px; line-height: 1.6; }
+/* 이름이 긴 영문과 낮은 화면에서는 이름표가 겹치므로 번호만 보인다 */
+.v2-scene:lang(en) .is-overview .v2-scene-badge { min-height: 0; padding: 2px; }
+.v2-scene:lang(en) .is-overview .v2-scene-badge .no { width: 20px; height: 20px; font-size: 12px; }
+.v2-scene:lang(en) .is-overview .v2-scene-badge .name { display: none; }
+@media (max-height: 800px) {
+    .v2-scene .is-overview .v2-scene-badge { min-height: 0; padding: 2px; }
+    .v2-scene .is-overview .v2-scene-badge .no { width: 20px; height: 20px; font-size: 12px; }
+    .v2-scene .is-overview .v2-scene-badge .name { display: none; }
+}
+@container (max-width: 1000px) {
+    .v2-scene-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .v2-scene .is-overview .v2-scene-badge { min-height: 0; padding: 2px; }
+    .v2-scene .is-overview .v2-scene-badge .no { width: 20px; height: 20px; font-size: 12px; }
+    .v2-scene .is-overview .v2-scene-badge .name { display: none; }
+}
+@container (max-width: 511px) {
+    .v2-scene-stage, .v2-scene.is-factory .v2-scene-stage { max-height: none; aspect-ratio: 1; }
+    .v2-scene.is-factory .v2-scene-stage { aspect-ratio: 4 / 3; }
+    .v2-scene-controls { top: 8px; right: 8px; gap: 6px; }
+    .v2-scene .v2-scene-controls button { padding: 0 12px; }
+    .v2-scene-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* 원스탑 단계 */
@@ -345,7 +435,8 @@ html:not([data-m-contact-map="off"]) .v2-map-loading::after {
 /* ---------- 동작 줄이기: 모든 요소를 완성 상태로 ---------- */
 @media (prefers-reduced-motion: reduce) {
     .v2-hero-slide, .v2-tab-ink, .v2-steps::after, .v2-step-view img, .v2-qa-media img, .v2-flow-link::after,
-    .v2-flow-photo img, .v2-flow-photo::after, .v2-flow-photo .tag, .v2-chip, .v2-copy-row, .v2-toast {
+    .v2-flow-photo img, .v2-flow-photo::after, .v2-flow-photo .tag, .v2-chip, .v2-copy-row, .v2-toast,
+    .v2-scene .v2-scene-badge, .v2-scene .v2-scene-steps button {
         transition: none;
     }
     .v2-hero-slide { transform: none; }

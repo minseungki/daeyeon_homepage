@@ -29,7 +29,10 @@ export const LOGO_OPTIONS = [
 
 export const PROCESS_OPTIONS = [
     { id: "a", label: "A안 파이프라인", badge: "추천" },
-    { id: "b", label: "B안 사진 섞인 파이프라인", badge: "권장" },
+    { id: "floors", label: "B안 3층 공장 3D", badge: "신규" },
+    { id: "factory", label: "C안 아산공장 투시 3D", badge: "신규" },
+    // 원래 B안. 저장된 선택과 기본값이 그대로 이어지도록 id 는 바꾸지 않는다
+    { id: "b", label: "D안 사진 섞인 파이프라인", badge: "권장" },
 ] as const satisfies readonly Option<string>[];
 
 export type SplashId = (typeof SPLASH_OPTIONS)[number]["id"];

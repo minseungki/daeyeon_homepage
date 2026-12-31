@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { asset } from "@/lib/asset";
 import { useDesign } from "./DesignProvider";
+import ProcessScene from "./ProcessScene";
 import type { Lang } from "./i18n";
 
 // 제조 공정도 8단계 (문구는 production_flow.svg·시안과 같다). 사진은 시안이 고른 생산·품질 사진
@@ -32,11 +33,9 @@ const STEP_COUNT = 8;
 
 // 입고에서 시작한 제품(노란 점)이 단계마다 도착하며 카드가 켜지고, 앞 단계와 이어진 배관이 그려진다.
 // 화면에 처음 들어올 때 한 번 재생하고, 동작 줄이기를 켠 사용자에게는 모든 단계가 켜진 상태로 보여 준다
-export default function ProcessFlow({ lang = "ko" }: { lang?: Lang }) {
+function Pipeline({ lang, photo }: { lang: Lang; photo: boolean }) {
     const STEPS = STEPS_BY_LANG[lang];
     const en = lang === "en";
-    const { state } = useDesign();
-    const photo = state.process === "b";
     const [lit, setLit] = useState(0);
     const rootRef = useRef<HTMLDivElement>(null);
 
@@ -59,7 +58,7 @@ export default function ProcessFlow({ lang = "ko" }: { lang?: Lang }) {
             io.disconnect();
             if (timer) clearTimeout(timer);
         };
-        // 시안(A·B)을 바꾸면 처음부터 다시 재생한다
+        // 시안(A·D)을 바꾸면 처음부터 다시 재생한다
     }, [photo]);
 
     return (
@@ -93,4 +92,11 @@ export default function ProcessFlow({ lang = "ko" }: { lang?: Lang }) {
                 : <p className="v2-flow-legend"><span className="navy" />완료된 공정 <span className="gold" />현재 위치의 제품 · 입고 → 출하</p>}
         </div>
     );
+}
+
+// 시안 패널에서 고른 공정도를 보여 준다. A·D안은 파이프라인, B·C안은 3D 장면이다
+export default function ProcessFlow({ lang = "ko" }: { lang?: Lang }) {
+    const { process } = useDesign().state;
+    if (process === "floors" || process === "factory") return <ProcessScene key={process} kind={process} lang={lang} />;
+    return <Pipeline lang={lang} photo={process === "b"} />;
 }
