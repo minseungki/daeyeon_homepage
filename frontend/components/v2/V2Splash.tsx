@@ -74,7 +74,7 @@ export default function V2Splash({ lang = "ko" }: { lang?: Lang }) {
                             <span className="v2-sp-ch" aria-hidden="true" key={i} style={{ "--i": i } as CSSProperties}>{ch}</span>
                         ))}
                 </p>
-                <p className="v2-sp-tagline">Connecting the World</p>
+                <p className="v2-sp-tagline">{UI[lang].tagline}</p>
                 {variant === "b" && <div className="v2-sp-bar" aria-hidden="true"><i /></div>}
             </div>
             <button type="button" className="v2-sp-skip" onClick={() => setVisible(false)}>{UI[lang].skip}</button>
